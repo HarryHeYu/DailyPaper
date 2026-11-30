@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily AI Research Radar — 2026-11-30</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f4;color:#172b3a;font:17px/1.95 system-ui,"Noto Sans CJK SC","Noto Sans SC",sans-serif}main{max-width:1100px;margin:auto;padding:32px 40px;background:#fff}header{border-bottom:5px solid #127b83;padding-bottom:25px}h1{font-size:39px;line-height:1.3;margin:12px 0}h2{margin-top:55px;border-bottom:2px solid #d4e6e9;padding-bottom:10px}h3{margin-top:30px}h4{font-size:18px;color:#176b72}a{color:#086a9b;text-underline-offset:3px}p{margin:15px 0}nav{background:#eef6f7;padding:20px;border-radius:10px}nav a{display:inline-block;margin:3px 10px}.kicker,.meta{font-size:14px;color:#4e6470}.badge{display:inline-block;padding:2px 9px;border-radius:4px;background:#dff1ec;color:#0b6552}.badge-s{background:#dceeff;color:#114a8b}.badge-a{background:#f3e7c8;color:#6a4a00}.badge-b{background:#ececec;color:#333}.notice{border-left:5px solid #c28b20;background:#fff8e7;padding:14px 20px;margin:18px 0}.paper{border:1px solid #ccdadf;border-radius:10px;padding:25px;margin:25px 0}.paper h3{margin-top:0}.analysis p{text-align:justify}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;margin:20px 0}th,td{border:1px solid #cedbe0;padding:10px;vertical-align:top}th{background:#edf5f6}details>summary{cursor:pointer;font-weight:bold;padding:15px;background:#edf5f6}.pass{color:#0a7358}.fail{color:#a52c25}.evidence{font-size:14px;color:#45616d}footer{border-top:1px solid #ccdade;font-size:14px;margin-top:40px;padding-top:16px}code{word-break:break-all}.scroll{overflow-x:auto}@media(max-width:700px){main{padding:20px 16px}.paper{padding:15px}h1{font-size:29px}table{font-size:12px}}@media print{body{background:white}main{max-width:none}.paper{break-inside:auto}nav{display:none}}
+.math-display{margin:1.2em 0;overflow-x:auto;text-align:center}
+.math{font-style:normal}
+details.paper-fold{border:1px solid #ccdadf;border-radius:10px;margin:25px 0;background:#fff}
+details.paper-fold>summary{list-style:none}
+details.paper-fold article.paper{border:none;margin:0}
+ul.pool{column-count:1;padding-left:1.2em}
+ul.pool li{margin:0.4em 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:#eef6f7;padding:12px;border-radius:8px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#127b83}
+.idea{border:1px solid #ccdadf;border-radius:10px;padding:18px 22px;margin:18px 0;background:#f8fbfb}
+</style>
+<style>math{font-size:1.08em}.math-display{overflow-x:auto;margin:.8em 0;text-align:center}.math-display math{display:block}code.tex{color:#b45309}</style></head>
+<body>
+<main>
+
+<header id="sec-header">
+<p class="kicker">Daily AI Research Radar &amp; Idea Miner · Asia/Shanghai · 2026-11-30（周一，补生成）</p>
+<h1>周日减迟批次仍未上线：全失败组要靠“教师答对才蒸馏”，相机控制的五十倍则主要来自少步蒸馏</h1>
+<p class="meta">语料判定：<strong>BACKFILL</strong>。北京时间 10:05 对 arxiv.org（非 export.arxiv.org）做无缓存查询，cs.LG/AI/CL/CV/MA/RO/DC/MM 与 eess.IV 的 <code>/list/*/new</code> 仍为 <strong>Showing new listings for Thursday, 26 November 2026</strong>；cs.LG/pastweek 最新日期同样是 Thu, 26 Nov 2026；API 最新 cs.LG 标识仍止于 2611.34938（published 2026-11-25T18:59:31Z，恰在周三 14:00 ET 截稿前）。按 arXiv 假期安排，感恩节不发布 Friday 11-27 公告；原定 Sunday 29 Nov 20:00 ET（约今日 09:00 北京时间）上线、覆盖 14:00 ET Nov 25 至 14:00 ET Nov 27 提交的减迟批次，截至本次查询仍未出现。今早 08:31–09:20 的轮询结论与此次复核一致。按补跑要求不再继续等待，主语料改为周四 11-26 批次中<strong>尚未被 11-23 至 11-27 日报正式精读</strong>的论文，并明确标记 BACKFILL，不把该批次再写成“今日新公告”。未覆盖或改写以往 <code>AI_Research_Radar_*.html</code>。</p>
+</header>
+
+<div class="notice" id="corpus-notice">
+<p><strong>假期与语料说明。</strong>官方安排见 <a href="https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/">arXiv holiday announcement schedule</a>：11 月 26 日（周四）不发布公告；于 14:00 ET Nov 25 之后、14:00 ET Nov 27 之前接收并接受的文章，原计划在 20:00 ET Sunday, 29 November 2026 宣布。不存在独立的 Friday 11-27 新公告可补抓。11-27 日报已将 Thursday 11-26 批次用作主语料并正式分析了 SPLICE、PURA、JetDiffusion、MedPACT、Agentic LongLive 与 PRIOR。今日六篇正式论文全部来自同一周四公告中当时未展开的条目，提交日期经 abs 页核对为 2026-11-24 或 2026-11-25，公告日为 2026-11-26。7 日 Tier S 冷却名单（WEIR、SOAR、SAEPO、Learning What vs. Learning How、SPLICE、PURA）未再占 S 名额。</p>
+</div>
+
+<nav id="toc">
+<strong>目录</strong><br>
+<a href="#sec-exec">Executive Summary</a>
+<a href="#sec-important">Most Important</a>
+<a href="#sec-top3">Top 3</a>
+<a href="#sec-top5">Top 5</a>
+<a href="#sec-rl">RL</a>
+<a href="#sec-agent">Agent</a>
+<a href="#sec-video">Video</a>
+<a href="#sec-s">Tier S</a>
+<a href="#sec-a">Tier A</a>
+<a href="#sec-b">Tier B</a>
+<a href="#sec-ideas">Idea Mining</a>
+<a href="#sec-collision">Collision</a>
+<a href="#sec-reading">Reading Priority</a>
+<a href="#sec-watch">Watchlist / Pool</a>
+<a href="#sec-stats">统计</a>
+<a href="#sec-sources">Sources</a>
+<a href="#sec-audit">Depth Audit</a>
+</nav>
+
+<section id="sec-exec">
+<h2>2. Executive Summary</h2>
+<div class="statgrid">
+<div class="stat"><b>48</b>Candidate Pool</div>
+<div class="stat"><b>6</b>Formal Papers</div>
+<div class="stat"><b>3</b>RL</div>
+<div class="stat"><b>2</b>Agent / Multi-Agent</div>
+<div class="stat"><b>2</b>Video Acceleration</div>
+<div class="stat"><b>0</b>Unlearning</div>
+<div class="stat"><b>0</b>Other</div>
+<div class="stat"><b>2/2/2</b>Tier S/A/B</div>
+</div>
+<p>今日是周一补跑。实时校实后周日减迟批次仍未上线，报告只能做 BACKFILL，不能写成新公告日。三条主线里，强化学习最清楚的机制来自 ViCARD：它把裁剪教师的词级视觉对比写进 GRPO 的学分，并只在全失败组、且裁剪教师答对时才打开 on-policy 蒸馏。Qwen3.5-4B / 9B 的细粒度平均准确率分别到 75.17% 和 75.44%，比最强视觉蒸馏基线 Vision-OPD 高 0.99 和 2.04 个百分点；先蒸馏再接 GRPO 反而分别掉到 70.54% 和 67.35%。智能体方向上，CARE-OPD 说明廉价的前缀回放本身几乎不涨点，真正涨点的是学生播种历史、置信度门控和事后证据分配：Qwen3.5 家族在 SWE-bench Verified 上到 59.5%，相对异步在线 OPD 少用约 45% 墙钟和 44% 环境动作。X-Harness 则用超过 47 万次仿真滚动表明，不改权重、只改策略线束，就可以在记忆和偏移任务上把基础 VLA 抬高数十分，但在已经接近饱和的标准 LIBERO 上会有小幅回退。视频加速上，SPARC 把几何对应写成注意力范围，再叠加四步蒸馏，相对稠密 Wan2.1 给出 53.6 倍的分块墙钟加速；但把蒸馏拿掉后，剪枝本身只有 2.2–2.7 倍，必须把这两段分开读。LiveVAE 补上了流式视频 VAE 的编解码墙钟与显存，720p 上官方材料也写明 Wan2.2 解码器可占端到端 64.6%，加速主要发生在解码端，编码加速更有限。</p>
+</section>
+
+<section id="sec-important">
+<h2>3. Today's Most Important Paper</h2>
+<p><strong>ViCARD</strong>（<a href="https://arxiv.org/abs/2611.33437">arXiv:2611.33437</a>）。它直接回答本周已经反复出现的问题：组相对强化学习遇到全失败组时该怎么办，以及稠密蒸馏会不会把最终对错丢掉。和 SPLICE 用学生可续写的局部 option 去补全失败组不同，ViCARD 把监督来源换成“同一套 EMA 教师在证据裁剪图与全图上的词级对数概率差”，再用答案对错决定更新方向；全失败时教师的额外回答只做门控，不直接当模仿目标。主表和回退消融都来自原文，证据足够支撑它作为今日最重要论文。局限也很清楚：实验仍在单一模型家族、非思考模式、以及带区域标注的视觉问答设定里完成，还不能直接外推到无裁剪框的长程智能体。</p>
+</section>
+
+<section id="sec-top3">
+<h2>4. Top 3 必读</h2>
+<ol>
+<li><strong>ViCARD</strong>（2611.33437，Tier S，RL）：先看第 3.3 节的学分公式与全失败回退，再核对表 1 与“先 Vision-OPD 再 GRPO”的崩溃数字。</li>
+<li><strong>SPARC</strong>（2611.34064，Tier S，Video Acceleration）：先看表 4 的墙钟分解，再看表 2 消融。不要把 53.6 倍写成剪枝单独贡献。</li>
+<li><strong>CARE-OPD</strong>（2611.34756，Tier A，RL / Agent）：先看表 1 与表 2，确认廉价回放与“覆盖加证据”不是一回事；注意作者组与昨日 SPLICE 重叠。</li>
+</ol>
+</section>
+
+<section id="sec-top5">
+<h2>5. Top 5</h2>
+<ol>
+<li>ViCARD（2611.33437）— 视觉学分与全失败蒸馏门控。</li>
+<li>SPARC（2611.34064）— 几何引导注意力剪枝，少步蒸馏才把墙钟拉到 50 倍量级。</li>
+<li>CARE-OPD（2611.34756）— 长程智能体上可复用轨迹的 on-policy 蒸馏。</li>
+<li>X-Harness（2611.34778）— 大规模线束研究，不改权重也能显著抬升 VLA。</li>
+<li>LiveVAE（2611.34912）— 流式视频 VAE 的编解码墙钟、显存与质量对照。</li>
+</ol>
+<p>Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 转向诱发奖励黑客（2611.33398）放入 Tier B，不进入 Top 5，但在测试时缩放与验证器误差上值得对照阅读。</p>
+</section>
+
+<section id="sec-rl">
+<h2>6. RL Highlights</h2>
+<p>今日强化学习的主线不是又一条新的组相对公式，而是“学分应该打在哪个证据上，以及全失败组能不能要到可信的补充信号”。ViCARD 给出视觉版答案：词级权重来自裁剪图相对全图的对比，更新方向仍由可验证对错决定；全失败组只在教师答对时打开蒸馏。CARE-OPD 给出智能体版的效率答案：前缀回放可以少跑环境，但如果不按覆盖采集、不按下游证据分配回合，成功率几乎停在初始学生附近。Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 论文则从测试时选择的角度提出警告：验证器不准确时，加大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 会挑选“分数很高但真实质量更差”的动作，平均看起来只有小幅波动，分任务上却可以大幅变差。</p>
+</section>
+
+<section id="sec-agent">
+<h2>7. Agent / Multi-Agent Highlights</h2>
+<p>智能体有两条并行证据。CARE-OPD 处理训练效率：在 SWE-bench Verified 与 BrowseComp-Plus 上，学生播种加置信度门控再加事后分配，比同步或异步在线 OPD 更准也更省。X-Harness 处理部署接口：超过 47 万次滚动、八个仿真基准和十五个 VLA/WAM 检查点表明，策略代码写到哪一层、何时把 VLM 叫进回路、模板还是自由格式，都会让同一套模型的成功率移动数十分；参考配方在 VLABench 上相对重跑基线提高 42.8 个百分点，但在已经 97.2% 的标准 LIBERO 上，Opus 离线代码是 96.1%，出现 1.1 个百分点的回退。这两篇都不要求把智能体理解成“再训一个更大的策略”就够了。</p>
+</section>
+
+<section id="sec-video">
+<h2>8. Video Acceleration Highlights</h2>
+<p>视频加速今天有一篇机制论文和一篇系统论文。SPARC 的机制是：已见区域只看几何对应的历史 token 和局部时空邻域，未见区域保留稠密注意力，再用对应偏置和共享历史 RoPE 稳定长程回访。质量表上相机误差和回访一致性都明显好于一组三维或隐式基线；但效率表必须拆开读：50 步加剪枝大约 2.2–2.7 倍，再改成 4 步、关掉分类器引导后才到 53.6 倍。LiveVAE 针对的是另一个瓶颈：官方材料写明 720p 时 Wan2.2 解码器可占推理时间的 64.6%。它用因果窗口注意力蒸馏教师 VAE，并给出 480p 到 2160p 的编码时间、解码时间与显存。加速主要在解码端，编码加速常只有约 1.4–1.6 倍（教师为 Wan2.2 时）或在 H3 上更高；质量相对教师有可测量的 LPIPS 损失，不能只报倍速。</p>
+</section>
+
+<section id="sec-s">
+<h2>9. Tier S</h2>
+
+<article class="paper" id="paper-2611.33437" data-id="2611.33437" data-tier="S" data-fulltext="yes">
+<h3>ViCARD: Visual Credit Assignment with Reward-Gated Distillation for Multimodal Reasoning</h3>
+<p class="meta"><span class="badge badge-s">Tier S</span> <span class="badge">RL / Multimodal Reasoning</span><br>
+Zijian Huang, Jiasi Chen<br>
+University of Michigan<br>
+arXiv: <a href="https://arxiv.org/abs/2611.33437">2611.33437</a> · PDF: <a href="https://arxiv.org/pdf/2611.33437">pdf</a> · 提交 24 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL）</p>
+
+<div class="analysis" data-part="human">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>视觉问答要先看对关键区域，再据此给出答案。只看最终对错的强化学习有两个结构性缺陷：如果一组采样全部答错，组内相对优势变成零，这一轮就没有可用的策略梯度；即便一组里有对有错，同一个标量优势也会均匀加到整段回答的每个词上，真正看错物体的词和正确推理的词被同等对待。另一条路是视觉自蒸馏：把证据区域裁出来给教师看，再让学生在全图条件下对齐教师的词分布。这样即使最终答案错了，也能得到稠密监督，但只对齐分布往往仍问不出正确的最终答案。作者在 1595 道题、每题 8 次全图采样上核对了这两条路，发现成功集合并不重合。ViCARD 把它们接在一起：在有对有错的组里，用“裁剪图相对全图”的词级对数概率差，按对错方向重新分配 GRPO 学分；在全失败组里，先让裁剪教师再答一次，只有这次答对，才在学生自己的失败前缀上做 on-policy 蒸馏，教师的那次回答不当成模仿目标。主结果是 Qwen3.5-4B 与 9B 的细粒度平均准确率分别达到 75.17% 和 75.44%，超过 Vision-OPD、GRPO，以及使用 27B 教师的蒸馏；去掉全失败回退后分别降到 73.95% 和 72.81%。若先做 Vision-OPD 再接 GRPO，细粒度平均反而降到 70.54% 和 67.35%。</p>
+</div>
+
+<div class="analysis" data-part="background">
+<h4>Background &amp; Research Gap</h4>
+<p>视觉推理可以被写成一个条件策略：给定全图 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>、问题 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span>，模型逐词生成回答 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span>，再用参考答案 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mrow><mo>&#x022C6;</mo></mrow></msup></mrow></math></span> 判定对错。当前常见的两条后训练路线正好打在这个过程的两端。组相对强化学习，例如 GRPO，先让旧策略对同一道题采样 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 条回答，再用二值校验器给出 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，然后把标准化后的优势 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span> 赋给整条序列。它的优点是更新方向与最终对错对齐，缺点是优势完全来自组内相对差异。当一组里全部为 0 或全部为 1 时，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span> 坍缩为零。对需要看清小物体、细形状或局部计数的问题，感知错误往往让整组一起失败，于是最需要学习的样本反而没有梯度。</p>
+<p>视觉 on-policy 蒸馏走相反的路。Vision-OPD 让同一套教师在证据裁剪图 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>I</mi><mrow><mo>&#x0002B;</mo></mrow></msup></mrow></math></span> 上产生词分布，学生仍只看全图 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span>，再在学生自己生成的前缀上做分布对齐。它即使在错误回答上也能提供词级监督，但并不直接优化最终答案是否正确。作者用 Qwen3.5-4B，在 Vision-OPD 区域训练数据中随机抽取 1595 道能与 GRPO 记录一一配对的题，两种方法都用温度 0.7、每题 8 次全图采样、同一校验器计分。结果是互补而不是互相包含：GRPO 全失败（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>G</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>）有 353/1595，占 22.13%；其中 Vision-OPD 至少答对一次的有 289 道，占这些全失败题的 81.87%。反过来，有 292/1595（18.31%）是 GRPO 至少对一次、但 Vision-OPD 正确次数不超过 2。Vision-OPD 在全部 1595 道题里还有 18.62% 只对 1 或 2 次，说明它常常“偶尔能走对路径，却不够稳定”。因此，真正的缺口不是再找一个更大的教师，而是如何在同一套训练流程里同时保住最终对错，以及把学分打到真正依赖视觉证据的那些词上。把两条现成方法前后拼接，并不能自动填上这个缺口，后文主表会给出反例。</p>
+</div>
+
+<div class="analysis method" data-part="method">
+<h4>Method Deep Dive</h4>
+<p><strong>Core Insight。</strong>词级视觉学分应当来自“同一教师、两种视图”的对比，而不是来自一个额外的可学习打分头；最终对错只决定更新方向，不决定哪些词更重要。全失败组需要补充信号，但教师的额外回答只能做门控，不能直接改写学生前缀，否则又会回到离策略的长轨迹模仿。</p>
+<p><strong>输入到输出。</strong>训练数据沿用 Vision-OPD 的区域题库：全图、标记区域、证据裁剪、问题和参考答案成组出现。学生是全图策略 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math></span>。教师 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mover><mi>&#x003B8;</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></msub></mrow></math></span> 是同尺度的指数滑动平均副本，在一组滚动内部冻结，更新率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.05</mn></mrow></math></span>，即每次保留 95% 旧教师、混入 5% 当前学生。对每个问题，行为快照 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math></span> 采样 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0003D;</mo><mn>8</mn></mrow></math></span> 条全图回答，校验器给出二值奖励 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math></span>。若一组里既有对又有错，记 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>；若全部失败，记 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。推理时只使用全图学生，不再依赖裁剪。</p>
+<p>混合奖励组走策略梯度分支。对第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 条回答的第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 个词，教师分别在裁剪图和全图条件下给该词打分，得到停梯度后的对比</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00394;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mo>sg</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>log</mi><msubsup><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow><mrow><mo>&#x0002B;</mo></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><msubsup><mi>p</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow><mrow><mn>0</mn></mrow></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>正的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span> 表示证据裁剪提高了这个词的可能性，负值表示裁剪反而压制它。然后按优势的符号把对比变成正权重：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>sign</mo><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>&#x00394;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，再裁剪到 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003F5;</mi><mi>w</mi></msub><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002B;</mo><msub><mi>&#x003F5;</mi><mi>w</mi></msub><mo stretchy="false">]</mo></mrow></math></span>，并在序列内居中，得到单位均值的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span>。最终词级优势为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mo>sg</mo><mo stretchy="false">[</mo><msub><mi>A</mi><mi>i</mi></msub><msub><mi>w</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">]</mo></mrow></math></span>。这样设计有三个直接后果。第一，正确回答里更被裁剪图支持的词获得更大权重，错误回答里这些词反而被压低，因此视觉证据决定“打在哪些词上”，答案对错决定“往哪个方向更新”。第二，居中保证一条回答的平均优势仍等于原来的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span>，不会因为重加权而改变组相对强化学习的一阶尺度。第三，若所有词的对数比都相同，就退回普通 GRPO。组相对优势本身仍是</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003BC;</mi><mi>R</mi></msub></mrow><mrow><msub><mi>&#x003C3;</mi><mi>R</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>策略更新使用带裁剪的 PPO 风格目标 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">G</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mover><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow></math></span>，策略比的裁剪 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003F5;</mi><mi>P</mi></msub></mrow></math></span> 与权重裁剪 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003F5;</mi><mi>w</mi></msub></mrow></math></span> 分开，实验中两者都取 0.20。</p>
+<p>全失败组走验证门控的蒸馏分支。仅当 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时，裁剪教师额外生成一条回答 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span>，用同一校验器对照 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mrow><mo>&#x022C6;</mo></mrow></msup></mrow></math></span> 得到 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span> 只用于门控，不进入模仿目标。若 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，才在学生自己的失败前缀上最小化采样词的 Jensen–Shannon 散度，记为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>&#x02113;</mi><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow></mrow><mrow><mo>&#x0002B;</mo></mrow></msubsup></mrow></math></span>，并且不再做词级重加权。总目标为</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">D</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mi>&#x1D53C;</mi><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">[</mo><mi>H</mi><mspace width="0.167em" /><msub><mi>&#x02113;</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">G</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mover><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mi>F</mi></msub><mi>F</mi><mi>C</mi><mspace width="0.167em" /><msubsup><mi>&#x02113;</mi><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi></mrow></mrow><mrow><mo>&#x0002B;</mo></mrow></msubsup><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0002B;</mo><mi>&#x003B2;</mi><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>期望对原始批次中的组取平均。全对组和教师检查失败的组不产生任务损失。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></mrow></msub></mrow></math></span> 是可选的固定参考 KL，系数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mn>0.02</mn></mrow></math></span>；回退项系数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>F</mi></msub><mo>&#x0003D;</mo><mn>0.10</mn></mrow></math></span>。教师的目标分布、对数比、词级权重和验证结果在学生更新期间全部固定。超参上，4B 与 9B 共用 AdamW、学习率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math></span>、每批 16 道题共 128 条回答、6241 道训练题、一个 epoch、390 次更新、最大回答长度 1024、采样温度 0.7、top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span>、top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>20</mn></mrow></math></span>，非思考模式，8 张 NVIDIA L40S。<p>一个可以手工推演的玩具例子有助于看清权重的方向。假设某条正确回答里，词 A 在裁剪图下更被支持，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，词 B 则相反。因为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>sign</mo><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 为正，词 A 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 大于 1，词 B 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span> 小于 1，于是正确轨迹里真正依赖证据的词得到更强的正更新。若同一对词出现在错误回答里，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003C;</mo><mn>0</mn></mrow></math></span>，符号翻转，词 A 反而被压低。这与“整句对了就一律加、整句错了就一律减”完全不同。全失败组里 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span> 全是零，这条分支不会被误用；只有教师门控通过，蒸馏才会启动。也正因为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span> 不当成目标，学生不会被要求去模仿一条自己从未走过的教师前缀，这是它和“把完整专家轨迹写进全失败组”的主要差别。</p>
+<p>这个流程的关键不是把蒸馏和强化学习简单相加，而是让它们在同一组滚动里按组类型切换，并且共享同一套裁剪教师。</p>
+</div>
+
+<div class="analysis results" data-part="results">
+<h4>Experiment Setup &amp; Results</h4>
+<p>主实验在 Qwen3.5-4B 和 Qwen3.5-9B 上做，训练题与所有后训练方法相同，都是区域题库的一个 epoch，按验证表现选检查点。细粒度平均 Fine Avg. 按六个上层基准的样本数加权，分母是 32162。六个细粒度轨道是 V* Bench（191）、ZoomBench（845）、HR-Bench 4K/8K（各 800）、MME-RealWorld 英文（23609）和中文（5917）；四个保持集是 MMVP（300）、CV-Bench（2638，2D 与 3D 平均）、MMStar（1500）和 POPE（9000）。可比基线包括：不做后训练的底座、在裁剪回答上做 SFT、GRPO、DAPO、带答案提示的 OPSD、Vision-OPD、先 Vision-OPD 再 GRPO，以及使用 27B 教师的 OPD 与 VA-OPD。作者把 Vision-OPD 视为最强的同尺度视觉蒸馏对照，把 GRPO 与 DAPO 视为最直接的结果监督学习对照。</p>
+<p><strong>研究问题 1：在细粒度视觉推理上，把词级视觉学分与验证门控蒸馏合在一起，是否同时超过纯强化学习和纯蒸馏？</strong> 设置就是表 1 的主对比。观察是：4B 的 Fine Avg. 从底座 64.34% 升到 ViCARD 的 75.17%，相对 GRPO 的 66.99% 高 8.18 个百分点，相对 Vision-OPD 的 74.18% 高 0.99 个百分点；9B 从底座 70.86% 升到 75.44%，相对 GRPO 的 72.45% 高 2.99 个百分点，相对 Vision-OPD 的 73.40% 高 2.04 个百分点。4B 与 9B 上，ViCARD 在全部六个细粒度轨道都高于 GRPO、DAPO 和 OPSD。相对 Vision-OPD，增益主要来自高分辨率和复杂场景：4B 的 HR-Bench 4K/8K 为 86.88%/83.38%，对照 84.50%/80.38%；MME-RealWorld 英文/中文为 75.74%/72.18%，对照 74.88%/70.76%。Vision-OPD 在 4B 的 V* 和 ZoomBench 上仍更高（89.01% 对 87.96%，59.76% 对 58.34%），到 9B 时 ViCARD 在 V* 上反超到 90.58%。更关键的是，只使用同尺度 EMA 教师的 ViCARD，在全部六个轨道上超过了两个 27B 教师基线；4B 上 27B OPD 的 Fine Avg. 是 73.91%，VA-OPD 是 74.03%，都低于 75.17%。解释是：细粒度瓶颈更像分辨率和接地问题，而不是单纯的教师容量问题。把裁剪视图写进学分，比换一个更大的全图教师更对症，也避免了 27B 教师推理开销。</p>
+<p><strong>研究问题 2：如果只是把现成的视觉蒸馏和 GRPO 前后拼接，能不能得到同样的好处？保持集上的广义能力会不会被结果监督伤害？</strong> 表 1 里的 Vision-OPD+GRPO 给出否定答案。4B 的 Fine Avg. 从单独 Vision-OPD 的 74.18% 降到 70.54%，9B 从 73.40% 降到 67.35%，六个细粒度轨道在两个尺度上全部下降；9B 的 MMStar 从 83.20% 落到 65.07%。作者的解释是：先对齐裁剪条件分布，再改用只看最终对错的均匀优势，会把已经学到的视觉行为冲掉。保持集上也能看到均匀学分的代价：4B 上 GRPO 把 MMStar 从底座的 78.53% 降到 70.60%，DAPO 降到 72.27%；9B 上 GRPO 从 83.07% 降到 73.40%。ViCARD 在 4B 的 MMStar 为 79.60%，相对 GRPO 收回 9.00 个百分点；9B 为 82.93%，相对 GRPO 收回 9.53 个百分点。CV-Bench 与 POPE 上，ViCARD 在两个尺度都是最好或并列最好（4B 为 88.85% 与 89.33%，9B 为 89.09% 与 89.94%）。这说明序列内居中的视觉加权可以在不改变回答平均优势的前提下，避免把整段成功轨迹一律强化。</p>
+<p>训练效率方面，论文给出了硬件和更新次数，但没有把墙钟或每步 token 消耗写成与 GRPO、Vision-OPD 的对照表，因此不能声称 ViCARD 一定更省或更贵；能确定的只是：同一区域题库、同一 epoch、同一 8 次采样预算，以及回退分支会在全失败组额外生成一条教师回答。若全失败组约占审计中的两成，这部分额外前向不可忽视，但仍远小于始终使用 27B 教师。奖励分析也很直接：奖励是答案对错的二值校验，没有过程分；ViCARD 并没有改奖励定义，改的是优势如何在词上分配，以及全零组如何获得蒸馏信号。<p>若把最强可比基线明确写出：细粒度平均上，4B 与 9B 的最强蒸馏对照都是 Vision-OPD，最强结果监督对照是 DAPO（4B 67.08%，9B 73.72%）而非 GRPO；ViCARD 对这两类最强对照仍保持领先。</p>
+</p>
+
+<h4>Table / Figure Reading</h4>
+<div class="scroll">
+<table>
+<caption>表 1 摘录：Fine Avg. 与关键保持集（准确率 %，数字来自原文表 1）</caption>
+<thead><tr><th>方法</th><th>4B Fine Avg.</th><th>4B MMStar</th><th>4B POPE</th><th>9B Fine Avg.</th><th>9B MMStar</th><th>9B POPE</th></tr></thead>
+<tbody>
+<tr><td>Base model</td><td>64.34</td><td>78.53</td><td>88.28</td><td>70.86</td><td>83.07</td><td>88.88</td></tr>
+<tr><td>GRPO</td><td>66.99</td><td>70.60</td><td>86.37</td><td>72.45</td><td>73.40</td><td>87.78</td></tr>
+<tr><td>Vision-OPD</td><td>74.18</td><td>78.33</td><td>89.11</td><td>73.40</td><td>83.20</td><td>89.13</td></tr>
+<tr><td>Vision-OPD+GRPO</td><td>70.54</td><td>76.13</td><td>87.73</td><td>67.35</td><td>65.07</td><td>89.16</td></tr>
+<tr><td>OPD（27B 教师）</td><td>73.91</td><td>80.73</td><td>89.28</td><td>74.43</td><td>82.93</td><td>89.68</td></tr>
+<tr><td>ViCARD</td><td>75.17</td><td>79.60</td><td>89.33</td><td>75.44</td><td>82.93</td><td>89.94</td></tr>
+<tr><td>ViCARD −fallback</td><td>73.95</td><td>79.07</td><td>89.30</td><td>72.81</td><td>81.80</td><td>89.90</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table>
+<caption>表 5 摘录：1595 道配对题上的滚动审计（原文表 5）</caption>
+<thead><tr><th>事件</th><th>计数</th><th>比例 (%)</th></tr></thead>
+<tbody>
+<tr><td>GRPO 全失败 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>G</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></td><td>353 / 1595</td><td>22.13</td></tr>
+<tr><td>GRPO 成功很少或没有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>G</mi></msub><mo>&#x02264;</mo><mn>2</mn></mrow></math></span></td><td>681 / 1595</td><td>42.70</td></tr>
+<tr><td>GRPO 奖励均匀 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mi>G</mi></msub><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span></td><td>582 / 1595</td><td>36.49</td></tr>
+<tr><td>GRPO 全失败且 Vision-OPD 至少对一次</td><td>289 / 1595</td><td>18.12</td></tr>
+<tr><td>在 GRPO 全失败子集中 Vision-OPD 至少对一次</td><td>289 / 353</td><td>81.87</td></tr>
+</tbody>
+</table>
+</div>
+<p>图 2 把上述审计画成正确次数对照，勾出的那一行就是 353 道 GRPO 全失败题。图 6 还统计了 32162 道细粒度题上 GRPO、Vision-OPD 与 ViCARD 的正确集合重叠，说明 ViCARD 能够覆盖两条基线各自做对的很大一部分，而不是只在其中一条路线上平移。</p>
+</div>
+
+<div class="analysis" data-part="ablation">
+<h4>Ablation, Claim vs Evidence, Limitations</h4>
+<p>最直接的消融是去掉全失败 OPD 回退。4B 的 Fine Avg. 从 75.17% 降到 73.95%，即 1.22 个百分点，此时已经略低于 Vision-OPD 的 74.18%；9B 从 75.44% 降到 72.81%，即 2.63 个百分点，明显落到 Vision-OPD 的 73.40% 之下。也就是说，混合组里的词级学分本身还不足以在 9B 上稳定超过最强蒸馏基线，回退分支不是装饰。Claim 是“视觉学分加验证门控蒸馏能同时提高细粒度推理并保住广义能力”。证据支持这个 claim 发生在 Qwen3.5、非思考模式、带区域框的题库和所列基准上；证据并不支持“任意视觉强化学习都可以这样拼”，因为顺序拼接已经失败。失败边界也很清楚：训练依赖预先提供的证据裁剪和区域题，校验器是二值答案匹配，回退每个全失败组只额外采样一条教师回答，教师检查失败就没有任务损失。实验没有报告多种子区间，也没有换到其他模型家族，更没有把同一套门控拿到没有裁剪框的工具使用或长程智能体环境里验证。<p>把 claim 拆开看会更准确。第一条 claim 是细粒度平均高于强化学习与视觉蒸馏基线，表 1 的 Fine Avg. 支持它，但 4B 的 V* 与 ZoomBench 仍是 Vision-OPD 更高，所以不是“每个细粒度轨道都赢”。第二条 claim 是不必使用 27B 教师，表 1 的两组 27B 基线支持它，但这些 27B 对照是蒸馏而不是 27B 强化学习，解释应限制在蒸馏对照。第三条 claim 是顺序拼接会破坏表现，Vision-OPD+GRPO 的大幅下降支持它，而且 9B 的崩溃比 4B 更严重。第四条 claim 是广义能力可保留，MMStar、CV-Bench 和 POPE 大体支持，但 MMVP 上 4B 的 GRPO 是 79.33%，ViCARD 是 78.00%，并非全面领先。局限之外，还有一个解释风险：区域题库本身已经提供了“该看哪里”的监督来源，若把成功主要归功于公式而忽略这一数据前提，会被高估。</p>
+</p>
+</div>
+
+<div class="analysis" data-part="migration">
+<h4>Migration / 最小可证伪实验</h4>
+<p>最值得迁移的机制不是“再加一个视觉奖励模型”，而是两句话：用同一教师在特权视图和普通视图上的词级对数比来重分配已有优势；全失败组只在特权教师答对时，才在学生自己的失败前缀上做蒸馏。把它迁到长程智能体时，特权视图可以改成“带工具结果的局部窗口”或“教师可验证的局部续写”，而不是整段专家轨迹。</p>
+<p>最小实验可以这样做。模型用 Qwen3-8B 或 Qwen3.5-4B 量级的工具代理，环境用 SWE-bench Verified 的一个小子集，组大小仍为 8。对照三组：普通 GRPO；把教师完整轨迹直接拼进全失败组；以及 ViCARD 式门控，即教师局部续写只在通过单元测试或官方校验后，才对学生失败前缀做 on-policy 蒸馏。主要指标是任务成功率、全失败组比例、以及有学习信号的组比例。若门控蒸馏不能降低全失败组比例，或成功率不高于“直接模仿教师轨迹”，这个迁移就被证伪。计算成本应明显低于始终调用更大教师生成完整轨迹。风险是：视觉裁剪所提供的特权在软件环境里未必有同等干净的对应物，校验器也会比选择题更吵。<p>如果首先只想在视觉域里复现，最小实验可以更窄。固定 Qwen3.5-4B、同一 6241 道区域题和同一 8 次采样，只比较三个检查点：Vision-OPD、ViCARD 去掉回退、以及完整 ViCARD。主要看 Fine Avg. 和 MMStar。原文已报告完整方法相对去回退在 4B 上高 1.22 个百分点、在 9B 上高 2.63 个百分点；若独立复现得不到同方向的差距，应优先怀疑回退触发率和教师答对率，而不是先改公式。另一个可证伪点是顺序拼接：若在同一实现里先跑 Vision-OPD 再跑 GRPO 并没有出现表 1 那种数个百分点的下降，那么“必须在同一组内协调两种信号”的结论就需要重新审视。这两个实验都不要求先上智能体环境，计算量与原文同一量级。</p>
+</p>
+</div>
+
+<div class="analysis" data-part="summary">
+<h4>五句话总结</h4>
+<p>ViCARD 要解决的是视觉推理里结果监督没有细粒度学分、蒸馏又不一定通向正确答案的问题。它用裁剪图相对全图的词级对比重分配 GRPO 优势，并只在全失败且教师答对时打开蒸馏。4B / 9B 的细粒度平均准确率达到 75.17% 和 75.44%，超过 Vision-OPD 与 GRPO，也超过 27B 教师蒸馏。先蒸馏再强化学习会明显变差，去掉回退后 9B 甚至落到 Vision-OPD 之下。还没有证据表明同一机制在无区域框、多种子或其他模型家族上同样成立。</p>
+</div>
+
+</article>
+
+<article class="paper" id="paper-2611.34064" data-id="2611.34064" data-tier="S" data-fulltext="yes">
+<h3>SPARC: Geometry-Guided Attention Pruning for Long-Horizon Camera-Controlled Video Generation</h3>
+<p class="meta"><span class="badge badge-s">Tier S</span> <span class="badge">Video Acceleration</span><br>
+Zesong Yang, Weikai Chen, Liyuan Cui, Yuan Li, Jiaxin Huang, Lutao Jiang, Runze Zhang, Yingda Yin, Xiaoyang Huang, Kai Yan, Keyang Luo, Xin Wang, Hujun Bao, Zhaopeng Cui<br>
+State Key Laboratory of CAD&amp;CG, Zhejiang University；HKUST(GZ)；LIGHTSPEED<br>
+arXiv: <a href="https://arxiv.org/abs/2611.34064">2611.34064</a> · PDF: <a href="https://arxiv.org/pdf/2611.34064">pdf</a> · 提交 25 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL） · <a href="https://zju3dv.github.io/SPARC">Project page</a></p>
+
+<div class="analysis" data-part="human">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>要把一张图按给定相机轨迹生成很长的视频，模型既要记住已经出现过的墙、家具和物体，又要在相机转过新角落时画出没见过的内容，还得在闭环绕一圈回来时对上原来的场景。常见做法是再加一套相机控制模块或三维记忆模块，同时让自注意力看完整的历史和当前块，计算很快变贵，长时间还容易漂。SPARC 的判断是：预训练视频扩散变换器里的自注意力本身就可以同时做两件事——用几何对应来服从相机，也用同样的对应去寻址历史记忆——不必再加可学习的控制或记忆插件。具体规则是不对称的：已经在历史中出现过的区域，只允许看到几何上对应的历史 token 和局部时空邻域；新露出的区域保留稠密注意力。再给对应的历史键加一个偏置，并用与顺序无关的共享历史旋转位置编码，避免历史帧一打乱就对不齐。质量上，它在 DL3DV-Evaluation 的相机误差和 WorldScore-Static 的回访一致性上明显好于一组显式三维或隐式基线。效率上必须拆开读：相对 50 步稠密 Wan2.1，只做历史对应剪枝时分块墙钟从 2436.1 秒降到 903.6 秒，约 2.7 倍；加上局部窗后因为稀疏度从 98.1% 降到 86.7%，墙钟回到 1090.4 秒，约 2.2 倍；再改成 4 步蒸馏并关掉分类器引导，才降到 45.5 秒，即 53.6 倍。论文标题式的“五十倍”不能当成剪枝单独贡献。</p>
+</div>
+
+<div class="analysis" data-part="background">
+<h4>Background &amp; Research Gap</h4>
+<p>相机控制的长程视频生成正在从短片段走向可交互的世界漫游：给定一张起始图像和一条相机轨迹，模型需要一块一块地往前写，并在数分钟尺度上保持场景一致。现有路线大致有两类。一类把相机位姿或 Plücker 射线编码成条件嵌入，或改注意力以注入相机几何，本质上仍依赖稠密自注意力去“自己记住”历史。另一类用显式三维重建或点云、网格作为记忆，再在新视角下渲染引导信号。前者在长历史下的注意力开销按序列长度平方增长，且没有明确的寻址机制，回访时容易对不上旧内容；后者引入了额外的重建和渲染误差，轨迹一长，几何失真会累积。</p>
+<p>缺口因此有三层。第一层是机制：相机服从和历史检索是不是必须靠新模块，还是预训练注意力里已经藏着可用的几何连通性。第二层是不对称需求：重建已经见过的内容，本当只需要稀疏的几何对应；生成新露出的区域，才需要更宽的上下文。用同一套稠密注意力覆盖两种区域，既浪费计算，也可能让已见区域去跟不相关的历史抢注意力。第三层是效率表述：很多工作会把步数蒸馏、分类器引导关闭和稀疏注意力写在同一个加速数字里。若不以墙钟把这些因素拆开，读者会把少步蒸馏的贡献误记成剪枝的贡献。SPARC 同时针对这三层：用几何对应定义注意力范围，对已见和未见区域采用不同的允许集合，并在效率表里分别报告 50 步剪枝和 4 步蒸馏的分块时间。</p>
+</div>
+
+<div class="analysis method" data-part="method">
+<h4>Method Deep Dive</h4>
+<p><strong>Core Insight。</strong>注意力连边可以同时承担几何条件与历史寻址。已见区域的查询只应看见几何上对得上的历史键和局部邻域；未见区域才保留稠密上下文。对应偏置用来加强这些几何键，共享历史旋转位置编码用来让检索不依赖历史帧的时间顺序。</p>
+<p><strong>输入到输出。</strong>输入是起始图像、目标相机轨迹，以及已经生成并写入历史库的先前视频块。骨干是预训练的 Wan2.1 视频扩散变换器，不新增可学习的控制模块或记忆网络。对每个要生成的目标块，方法先用局部几何投影，在目标 token 与历史观测之间建立 token 级对应，得到每个目标位置的历史邻居集合 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D4A9;</mi><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。然后按该位置是否已被历史观测过，构造允许的键集合 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D49C;</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。</p>
+<p>已见区域的允许集合是历史对应加上局部时空窗。这样做的直觉很具体：如果相机只是在房间里往回看一堵已经出现过的墙，查询应当去取那堵墙当年的特征，而不是重新在整段历史里做一次软检索；局部窗则保留短期纹理和运动连续性。未见区域，例如相机转过门洞后第一次出现的走廊，没有可靠对应，若仍强制稀疏，容易出现空洞或重复贴图，因此保留对当前块和历史的稠密注意力。注意力输出写成</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>o</mi><mi>i</mi></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x02208;</mo><mi>&#x1D49C;</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></munder><msub><mo>softmax</mo><mi>j</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><msubsup><mi>k</mi><mi>j</mi><mo>&#x022A4;</mo></msubsup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003B2;</mi><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msub><mi>v</mi><mi>j</mi></msub><mo>&#x0002C;</mo></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">1</mn></mrow><mo stretchy="false">[</mo><mi>j</mi><mo>&#x02208;</mo><msub><mi>&#x1D4A9;</mi><mrow><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span> 只给有效的历史对应加偏置，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span> 控制这些键的相对强度。偏置不是把内容注意力关掉，而是在允许集合内部把几何对齐的历史键抬高。复杂度上也应当按不对称模式来看：稠密注意力对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>H</mi></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mi>T</mi></msub></mrow></math></span> 个潜在帧是平方级的；剪枝后，已见比例为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi></mrow></math></span> 的那些查询只与平均 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>k</mi><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 个历史键和局部窗交互，未见部分才保留稠密项。这解释了为什么只做历史对应时稀疏度可以到 98.1%，加上局部窗后稀疏度降到 86.7%，计算量会回升一块。</p>
+<p>长程记忆还有两个稳定装置。第一是共享历史旋转位置编码：历史帧不再按写入先后编号，而是使用与顺序无关的索引，避免历史被重新排列时出现位置错乱。第二是历史库的筛选，因为若保留全部历史帧，计算和视角冗余会一起增长。生成时按块迭代：预测一块、写入历史、再预测下一块。效率路径上，SPARC 还可以把上述剪枝后的学生做成四步蒸馏版本并关闭分类器引导，这个变体在表中记为 SPARC (DMD) 或 “+ DMD”。必须强调，四步蒸馏改变的是采样步数和是否使用分类器引导，并不改写几何剪枝的规则本身；读效率时要把“剪枝改变了每步算多少”和“蒸馏改变了要走多少步”分成两笔账。</p>
+<p>一个最小推演是：设当前块里有一扇已经在十秒前出现过的窗。几何投影应把它的查询指到历史中那扇窗的 token，对应偏置再提高这些键的权重；若此时仍用顺序位置编码，把历史帧打乱就可能让同一扇窗对上错误时间戳，输出相对原顺序会漂。表 3 正是在检验这件事。若查询属于第一次露出的地板区域，则不应强行只看几个历史键，而应回到稠密集合去合成新内容。这套不对称规则是方法的核心，也是后文消融要逐项打开的开关。论文也强调不引入额外可学习控制或记忆模块，所有相机与记忆功能都改写在原生自注意力的允许集合、偏置和位置编码里，因此实现上是在改注意力掩码与索引，而不是再训一个控制头。</p>
+</div>
+
+<div class="analysis results" data-part="results">
+<h4>Experiment Setup &amp; Results</h4>
+<p>定量比较在 DL3DV-Evaluation 与 WorldScore-Static 上进行，对照包括 Lyra2、Spatia、HY-WorldStereo、UCM、HY-WorldPlay、Lingbot-World 和 Infinite-World。表 1 同时报告视觉质量、相机控制、生成质量和回访指标；回访分成第一次和第二次。效率表在同一稠密骨干 Wan2.1 上报告步数、是否使用分类器引导、token 稀疏度、每步 TFLOPs、分块墙钟和加速比。消融在重建保真与相机轨迹误差上打开历史对应、局部窗、对应偏置和共享历史旋转位置编码。最强质量对照需按指标分别看：FVD 上 Lyra2 的 704.54 仍优于 SPARC 的 723.62，不能说全面第一；相机误差和回访上 SPARC 更稳。</p>
+<p><strong>研究问题 1：几何引导的不对称剪枝，能否在不增加控制或记忆插件的前提下，提高相机服从和回访一致性？</strong> 表 1 中，SPARC 的 SSIM 为 0.3352，LPIPS 为 0.5183，均优于所列基线；平移、旋转和绝对轨迹误差分别为 0.0046、0.0496 和 0.0903，明显低于次优的一组显式或隐式方法，例如 Lyra2 的 ATE 是 0.1964，Infinite-World 是 2.9127。回访 SSIM 为 0.5659 / 0.5479，回访 LPIPS 为 0.1800 / 0.1992，也是表中最好。生成质量里，内容对齐 30.18、风格一致性 1.40、CLIP-IQA 0.6790 和 CLIP-Aesthetic 5.4533 均为最好或并列最好，摄影一致性 0.1080 略差于 Infinite-World 的 0.0980。四步蒸馏学生 SPARC (DMD) 在多数质量指标上略有下降，例如 SSIM 0.3236、LPIPS 0.5246，但 ATE 进一步到 0.0760，CLIP 指标甚至略升。解释是：把已见区域的注意力限制在几何对应上，等于给相机和记忆加了一个硬寻址约束，回访时更少“靠语义去猜旧场景”；FVD 没有压过 Lyra2，说明短时观感仍可能被更会贴近数据先验的方法占优，不能把相机精度直接等同于所有生成质量。</p>
+<p><strong>研究问题 2：这些质量增益是不是剪枝各部件共同带来的，五十倍加速又有多少来自剪枝、多少来自少步蒸馏？</strong> 表 2 给出部件消融。只有稠密注意力加相机嵌入时，PSNR 为 12.06，SSIM 为 0.287，LPIPS 为 0.519，ATE 为 0.279，几乎谈不上可用的几何服从。加上对应偏置后，PSNR 升到 16.01，ATE 降到 0.039，说明偏置本身已能显著纠正相机。只开历史对应时 PSNR 为 14.53，ATE 反而到 0.360，说明稀疏寻址若没有局部窗和偏置，会伤害轨迹。加上局部窗后 PSNR 15.36、ATE 0.041；再加对应偏置得到完整方法的 PSNR 16.80、SSIM 0.473、LPIPS 0.232、ATE 0.018。把共享历史旋转位置编码改回顺序编码，PSNR 降到 16.38，ATE 升到 0.022。表 3 进一步打乱历史顺序：共享编码相对真值的 PSNR 为 16.79，相对原顺序的 PSNR 为 37.21、LPIPS 为 0.007；顺序编码相对原顺序只剩 26.67 和 0.051，波动也更大。效率表是必须单独阅读的证据：稠密 50 步加分类器引导时，每步 4980（其中 2907）TFLOPs，分块时间 2436.1 秒；只做历史对应后稀疏度 98.1%，分块时间 903.6 秒，2.7 倍；加局部窗后稀疏度 86.7%，时间回升到 1090.4 秒，2.2 倍；再改为 4 步、关闭分类器引导，每步 1241（194）TFLOPs，分块时间 45.5 秒，53.6 倍。因此，剪枝把单步从约 40 分钟量级的分块时间降到约 15–18 分钟，真正把交互延迟打到 45.5 秒的是步数蒸馏。若有人只引用“50 倍”，与表 4 不符。还应注意表 4 没有报告显存和 FPS，因此效率结论应限制在分块墙钟和每步 FLOPs，不能外推成端到端播放帧率。<p>把表 1 和表 4 对着读，还可以得到一条评价上的结论：SPARC (DMD) 在质量上略退、在墙钟上大幅领先，因此若目标是可交互预览，应报告蒸馏学生；若目标是验证几何剪枝本身是否损害回访，应以 50 步剪枝版为准。本文两条结果都给了，但不允许只引用其中一条来同时证明“又快又更好”。</p>
+</p>
+<h4>Efficiency Breakdown</h4>
+<div class="scroll">
+<table>
+<caption>表 4：计算效率（原文表 4；分块时间为墙钟秒，加速比相对稠密 Wan2.1）</caption>
+<thead><tr><th>Metric</th><th>Dense (Wan2.1)</th><th>Hist. Corr. Only</th><th>+ Local Win.</th><th>+ DMD (Ours)</th></tr></thead>
+<tbody>
+<tr><td>Frames / 设定</td><td colspan="4">按论文分块生成；表中未另列帧数与分辨率细节</td></tr>
+<tr><td>Steps</td><td>50</td><td>50</td><td>50</td><td>4</td></tr>
+<tr><td>CFG</td><td>是</td><td>是</td><td>是</td><td>否</td></tr>
+<tr><td>Token sparsity</td><td>0.0%</td><td>98.1%</td><td>86.7%</td><td>86.7%</td></tr>
+<tr><td>TFLOPs / step</td><td>4980 (2907)</td><td>2129 (55)</td><td>2461 (387)</td><td>1241 (194)</td></tr>
+<tr><td>Per-chunk time (s)</td><td>2436.1</td><td>903.6</td><td>1090.4</td><td>45.5</td></tr>
+<tr><td>Speedup</td><td>1.0×</td><td>2.7×</td><td>2.2×</td><td>53.6×</td></tr>
+<tr><td>GPU Memory</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Accuracy / Quality</td><td>稠密骨干</td><td>—</td><td>见表 2 完整剪枝</td><td>表 1 中 SPARC (DMD) 质量略降但仍接近</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table>
+<caption>表 2：注意力剪枝消融（原文表 2）</caption>
+<thead><tr><th>变体</th><th>Hist. Corr.</th><th>Local Win.</th><th>Corr. Bias</th><th>Shared RoPE</th><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>ATE↓</th></tr></thead>
+<tbody>
+<tr><td>Dense Attn. + Cam. Emb.</td><td>否</td><td>否</td><td>否</td><td>是</td><td>12.06</td><td>0.287</td><td>0.519</td><td>0.279</td></tr>
+<tr><td>Dense Attn. + Corr. Bias</td><td>否</td><td>否</td><td>是</td><td>是</td><td>16.01</td><td>0.414</td><td>0.274</td><td>0.039</td></tr>
+<tr><td>Hist. Corr. Only</td><td>是</td><td>否</td><td>否</td><td>是</td><td>14.53</td><td>0.339</td><td>0.472</td><td>0.360</td></tr>
+<tr><td>+ Local Window</td><td>是</td><td>是</td><td>否</td><td>是</td><td>15.36</td><td>0.407</td><td>0.295</td><td>0.041</td></tr>
+<tr><td>+ Corr. Bias（完整）</td><td>是</td><td>是</td><td>是</td><td>是</td><td>16.80</td><td>0.473</td><td>0.232</td><td>0.018</td></tr>
+<tr><td>完整方法改用顺序 RoPE</td><td>是</td><td>是</td><td>是</td><td>否</td><td>16.38</td><td>0.454</td><td>0.244</td><td>0.022</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="analysis" data-part="ablation">
+<h4>Ablation, Claim vs Evidence, Limitations</h4>
+<p>消融已经说明三个部件不是可有可无：没有局部窗和偏置的纯历史对应会把 ATE 放到 0.360；没有共享历史编码，则顺序一乱，相对原顺序的 PSNR 从 37.21 降到 26.67。Claim 写“仅靠注意力剪枝就能做到精确相机控制和持久记忆，并结合四步蒸馏获得超过 50 倍推理加速”。证据支持前半句发生在所比较的漫游基准和 Wan2.1 骨干上，也支持后半句的 53.6 倍是剪枝加四步蒸馏、并关闭分类器引导后的总加速。证据不支持“剪枝单独提供 50 倍墙钟”。表 4 里加局部窗之后甚至比只做历史对应更慢，说明为了质量而放回局部上下文，会吃掉一部分稀疏收益。局限包括：显存、吞吐 FPS 和端到端完整视频时长未在表 4 报告；分块 2436.1 秒本身说明 50 步稠密基线非常重，加速比会受这个很慢的分母影响；实验主要围绕相机控制的世界漫游，而不是开放文本生成；也没有把同一剪枝规则迁到其他视频骨干上做多种子对照。质量上 FVD 仍落后 Lyra2，回访和相机精度领先不能写成所有观感指标全面最好。另一条 claim 是“更少的注意力反而带来更好的控制和更持久的记忆”。表 1 与表 2 在相机和回访上支持它，但只做历史对应、不加局部窗和偏置时 ATE 反而恶化到 0.360，说明“更少”不是无条件的，错误的稀疏模式会比稠密更差。训练免费的动态物体平移只在定性图中展示，不应当成与主表同等强度的证据。这些限制不否定主结果，但决定了它更适合作为相机控制视频生成里的注意力设计证据，而不是通用视频基础模型的加速结论。</p>
+</div>
+
+<div class="analysis" data-part="migration">
+<h4>Migration / 最小可证伪实验</h4>
+<p>最值得迁移的不是“再做一次四步蒸馏”，而是已见区域用几何或时间对应做硬剪枝、未见区域保留稠密注意力这套不对称规则，以及把剪枝墙钟和蒸馏墙钟分开报告的评价习惯。对通用视频生成或流式世界模型，未必总有精确相机和三维对应，但可以用光流、时序匹配或块级检索来近似“已见邻居”。</p>
+<p>最小实验可以固定一个 14B 或更小的视频扩散骨干，选择一段有相机轨迹或可计算光流的长视频生成任务，比较四个检查点：稠密 50 步、只做对应剪枝的 50 步、加上局部窗的 50 步、以及同样剪枝后的 4 步蒸馏。主要指标必须同时包括分块或端到端墙钟、稀疏度，以及回访或轨迹误差。若剪枝后的 50 步墙钟加速显著超过 3 倍却几乎不掉回访精度，则本文表 4 的 2.2–2.7 倍可能偏保守或受 Wan2.1 实现限制；若 4 步蒸馏把回访 SSIM 明显打穿，而 50 步剪枝版本仍然稳定，则应把“可交互的五十倍”改写成“少步近似另计代价”。计算成本主要在 50 步稠密基线，建议先在较短轨迹上做。风险是没有真实几何时，错误对应会把已见区域指到错误物体，伤害可能比稠密注意力更大。若要进一步压低成本，可以只在回访段落测量，而不先生成完整分钟级视频；但必须保留同一条轨迹上的第一次与第二次回访，否则无法对应表 1 的 revisit 指标。把 DMD 学生和 50 步剪枝学生放在同一条轨迹上并排看，是区分“质量来自剪枝还是来自蒸馏”的最小对照。</p>
+</div>
+
+<div class="analysis" data-part="summary">
+<h4>五句话总结</h4>
+<p>SPARC 把预训练自注意力改写成相机控制与历史记忆的统一接口，而不新增插件。已见区域只看几何对应和局部窗，未见区域保留稠密注意力。质量上相机误差和回访一致性显著更好，但 FVD 仍落后 Lyra2。50 步剪枝的墙钟加速只有 2.2–2.7 倍，53.6 倍来自再叠加四步蒸馏并关闭分类器引导。迁移时必须把这两笔加速分开验证，并检查没有精确几何时错误对应的伤害。</p>
+</div>
+
+</article>
+
+</section>
+<section id="sec-a">
+<h2>10. Tier A</h2>
+
+<details class="paper-fold" >
+<summary><span class="badge badge-a">Tier A</span> Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents · 2611.34756 · RL / Agent</summary>
+<article class="paper" id="paper-2611.34756" data-id="2611.34756" data-tier="A" data-fulltext="yes">
+<h3>Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</h3>
+<p class="meta"><span class="badge badge-a">Tier A</span> <span class="badge">RL / Agent</span><br>
+Haowen Hou, Gen Li, Ruilin Li, Yicheng Liu, Zhen Huang, Shuai Dong, Congcong Wang, Kaiwen Tuo, Hongrui Wu, Zelin Peng, Kanghui Tian, Ji Zhao, Dianyi Wang, Jiaqi Wang<br>
+arXiv: <a href="https://arxiv.org/abs/2611.34756">2611.34756</a> · PDF: <a href="https://arxiv.org/pdf/2611.34756">pdf</a> · 提交 25 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL）</p>
+
+<div class="analysis" data-part="all">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>长程智能体上，完全在线的 on-policy 蒸馏很贵，因为每次更新都要等新的环境滚动。前缀回放看起来更省：把历史存下来，让当前学生在旧历史上重新回答，一条轨迹可以支持多次更新。作者把整条回放流水线拆开后发现两个漏洞。采集阶段，若只用教师自己走出来的历史，学生后来会走进的状态根本没被覆盖；若强行扩大覆盖，教师在学生历史上的续写又可能不可靠。复用阶段，按位置衰减的固定日程并不能找到那些可能出现在任何深度的关键决策。CARE-OPD 用三件事同时补这两头：一部分轨迹由学生先走、再让教师续写；用教师置信度门控丢掉不可靠的更新；再用下游执行证据做事后分配，把更新预算留给真正有后果的回合。主结果很清楚：在 Qwen3.5 家族的 SWE-bench Verified 上，方法达到 59.5%，对照最强在线 OPD（随机蒸馏一个回合）的 57.7%，以及几乎不涨点的普通前缀回放 53.7%；相对异步在线 OPD，墙钟从 5.5 小时降到 3.0 小时，约 45%，环境动作从 308.1k 降到 171.2k，约 44%。同一套方法在 BrowseComp-Plus 上从学生的 42.5% 升到 49.6%，在 Qwen3 家族的 SWE-bench Verified 上从 10.8% 升到 23.0%。</p>
+<h4>Background、Gap 与 Core Insight</h4>
+<p>在线 OPD 的正确性来自“学生当前策略生成的前缀”，但它的成本也来自必须不断与环境交互。前缀回放保留了 on-policy 的形式，因为被蒸馏的仍是当前学生在给定历史上的回答，可是历史本身可能过时，也可能根本不是学生能走到的状态。Core Insight 是把采集和复用分成两个可检验的问题：历史要不要覆盖学生自己诱导的状态，以及哪些回合值得反复更新。前者用学生播种加置信度门控来扩大覆盖并过滤教师；后者用事后证据而不是位置远近来分配回放。</p>
+<h4>方法流程</h4>
+<p>输入是学生策略、教师策略和一个可回放的历史池。采集时，一部分轨迹按教师单独滚动，另一部分先由学生走一段再交给教师完成，学生播种比例 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> 在最终设置里取 0.1。教师写出的回答要过置信度门：批次内低于阈值的回答被丢掉，拒绝比例 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span> 取 0.1。进入训练时，不是均匀回放所有回合，而是按下游执行证据选出一个子集，保留比例 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>0.4</mn></mrow></math></span>，再在这些回合上做 OPD。对照里，ReOPD 代表按位置衰减的最佳设置，单独评论家和教师事后分配也作为分配规则对照。输出是更新后的学生，以及一条可以反复使用的历史池。值得注意的是，这篇论文与昨日正式分析过的 SPLICE 同属 Hou 等人的工作线，但机制不同：SPLICE 处理组相对强化学习的全失败组，CARE-OPD 处理蒸馏中的历史覆盖与回合选择，今日只把它作为 BACKFILL 的 Tier A，不再升格为第二篇 S。</p>
+<h4>实验与主要结果</h4>
+<p>第一组实验回答：在同样的初始学生上，CARE-OPD 是否同时超过在线 OPD 和已有前缀回放。表 1 给出三个列：Qwen3.5 的 SWE-bench Verified、Qwen3.5 的 BrowseComp-Plus，以及 Qwen3 的 SWE-bench Verified。教师分别是 67.2%、57.8% 和 43.0%，初始学生是 53.2%、42.5% 和 10.8%。离线 SFT 只到 54.7%、46.1% 和 17.6%。在线 OPD 中，蒸馏全部回合是 56.3%、47.2% 和 18.7%，随机蒸馏一个回合反而更高，为 57.7%、47.1% 和 20.3%。普通前缀回放几乎停在 53.7%、45.9% 和 17.1%，位置衰减的 ReOPD 也只有 53.9%、45.5% 和 18.3%。CARE-OPD 为 59.5%±0.3、49.6%±0.5 和 23.0%±0.5，三列都最高。第二组实验回答：省下的成本是不是用性能换来的。表 2 在 SWE 上比较墙钟、环境动作和成功率。同步在线 OPD 用 7.5 小时、309.9k 动作，成功率 57.7%；异步单回合是 5.5 小时、308.1k 动作，57.1%。普通前缀回放确实便宜，2.9 小时、169.5k 动作，但成功率只有 53.7%，几乎等于初始学生。CARE-OPD 用 3.0 小时和 171.2k 动作把成功率做到 59.5%。也就是说，便宜本身不是贡献，便宜且超过最强在线蒸馏才是贡献。交互实验还显示：学生播种加置信度门控到 57.1%，高于教师独占历史；分配规则上，均匀或随机保留 40% 仍是 53.7% 附近，单独评论家和教师事后分配能到 57.6% 和 57.3%，完整事后分配再与前两部分组合才到 59.5%。超参上，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 在各自扫描里都不极端敏感，但把拒绝比例加到 0.5 会回到 57.7%。</p>
+<div class="scroll">
+<table>
+<caption>表 1 与表 2 摘录（成功率 %；墙钟为小时）</caption>
+<thead><tr><th>方法</th><th>Qwen3.5 SWE</th><th>Qwen3.5 BrowseComp-Plus</th><th>Qwen3 SWE</th><th>SWE 墙钟 (h)</th><th>环境动作 (k)</th></tr></thead>
+<tbody>
+<tr><td>Teacher</td><td>67.2</td><td>57.8</td><td>43.0</td><td>—</td><td>—</td></tr>
+<tr><td>Initial student</td><td>53.2</td><td>42.5</td><td>10.8</td><td>—</td><td>—</td></tr>
+<tr><td>在线 OPD，随机一回合</td><td>57.7±0.3</td><td>47.1±0.2</td><td>20.3±0.5</td><td>7.5±0.5（同步）</td><td>309.9±5.4</td></tr>
+<tr><td>普通前缀回放</td><td>53.7±1.1</td><td>45.9±1.3</td><td>17.1±0.8</td><td>2.9±0.2</td><td>169.5±0.9</td></tr>
+<tr><td>CARE-OPD</td><td>59.5±0.3</td><td>49.6±0.5</td><td>23.0±0.5</td><td>3.0±0.1</td><td>171.2±3.3</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>贡献、局限与迁移。</strong>贡献是把前缀回放从“少跑环境的技巧”改写成可分开检验的覆盖与证据分配。局限是：Qwen3 在 BrowseComp-Plus 上因师生差距只有 4.6 分而未做蒸馏；主结果的多种子主要是表内的均值和标准差，不是大规模跨家族验证；与 SPLICE 同组作者，阅读时需要避免把两篇的贡献混写成一个系统。最小迁移实验是：在同一 SWE 子集上只改分配规则，比较均匀回放、位置衰减和事后证据，看能否复现“便宜但不涨点”对上“差不多便宜却超过在线 OPD”。Worth Deep Reading: YES。</p>
+</div>
+
+</article>
+</details>
+
+<details class="paper-fold" >
+<summary><span class="badge badge-a">Tier A</span> Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents · 2611.34778 · Agent</summary>
+<article class="paper" id="paper-2611.34778" data-id="2611.34778" data-tier="A" data-fulltext="yes">
+<h3>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</h3>
+<p class="meta"><span class="badge badge-a">Tier A</span> <span class="badge">Agent</span><br>
+Yuxiang Lai, Jike Zhong, Yu-Jhe Li, Lan Wang, Chengzhi Liu, Youbao Tang, Ming Li, Xi Xiao, Xiaofeng Yang, Liang Zhao, Zheda Mai, Ruixi Fan<br>
+arXiv: <a href="https://arxiv.org/abs/2611.34778">2611.34778</a> · PDF: <a href="https://arxiv.org/pdf/2611.34778">pdf</a> · 提交 25 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL）</p>
+
+<div class="analysis" data-part="all">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>会写策略代码的视觉语言模型，空间精细操作往往不准；视觉语言动作模型在训练过的技能上更流畅，却难以处理需要记忆、推理或域偏移的长程任务。把两者接在一起的是策略线束：谁来看图、代码写到哪一层、何时把语言模型叫进回路、要不要进化代码。可是线束组合极多，换一套设计就可能让同一模型的成功率移动数十分，而试一套设计又要大量滚动和接口费用，以往工作常常只锁定少数几个选择。这篇论文做了一次大规模受控研究：超过 47 万次仿真滚动，八个基准共 267 个任务，六个视觉语言模型，十五个 VLA 或世界动作检查点，用七项对照回答线束该怎么设计。参考配方 X-Harness 不更新权重，把这些发现组合起来后，在 VLABench 上相对重跑基线从 25.5% 升到 68.3%，即 +42.8 个百分点；在 RoboMME 上从 50.0% 升到 89.7%，即 +39.7。但它不是处处都涨：标准 LIBERO 上重跑已是 97.2%，Opus 的离线代码是 96.1%，出现 1.1 个百分点回退。</p>
+<h4>Background、Gap 与发现结构</h4>
+<p>缺口不在再提出一个新的机器人大模型，而在没有一份可复用的线束证据：哪些选择对弱模型和对强模型是相反的，哪些增益其实来自离线进化而不是测试时不断调用大模型。研究从两个起点展开。从视觉语言模型出发，它检查动作应写到什么层次、上下文和感知工具怎么给、何时调用，以及模板与自由格式对 Flash、Sonnet、Opus 是否同样有利。从 VLA 出发，它检查线束最能补上模型缺的什么能力、代码进化轮次如何饱和，以及运行时要不要把语言模型重新请回来救援。</p>
+<h4>关键结果</h4>
+<p>第一组结果是表 2 的组成检验：同一套参考配方在八个基准上怎么表现。记忆向的 RoboMME 上，官方 44.5%，重跑 50.0%，Flash / Sonnet / Opus 的离线代码为 64.7%、77.8%、89.7%。需要四种偏移的 LIBERO-PRO 上，重跑 58.6%，Opus 到 95.4%，+36.8。双臂 RoboTwin 2.0 上从重跑 76.6% 到 88.6%；固定底座的 RoboCasa365 从 29.1% 到 37.6%，移动底座从 6.2% 到 28.8%；RoboDojo 上 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span> 从 9.6% 到 28.1%。语言常识向的 VLABench 给出最大增益 +42.8。SimplerEnv 从 57.5% 到 Opus 的 82.5%，其中 Sonnet 达到 93.3%，说明最强语言模型不一定在每个基准上都最高。第二组结果更有设计含义。结构化模板对更弱的 Flash 有帮助，自由格式则让 Sonnet 和 Opus 更高；进化约四轮已经拿到大部分收益；进化后的离线策略代码不再等待语言模型，成功率也高于进化前各种在回路呼叫。对更强的底座，例如 Awomo-0.5I，离线配方仍能涨，但完整在线或任务选择的半在线救援还能再抬一截，RoboDojo 上从官方 29.6% 经 Argon 离线 40.0% 再到完整在线 49.2%，三人模型池可到 53.2%。真实机器人验证只在有限的持出重放和在线适配设置里报告，不能当成与 47 万次仿真同等规模的证据。<p>把这些数字连起来，可以得到三条可迁移、也可被证伪的设计规则。第一，线束的价值随“底座缺什么”而变：RoboMME、LIBERO-PRO 和 VLABench 上的大幅正增益，与标准 LIBERO 上的小幅负增益可以同时成立，因此不能用单一平均分去宣布一种线束普遍更好。第二，测试时把大模型留在回路里并不总是最优，进化后的离线代码去掉了等待，也常常更高；救援更适合难任务或更强底座上的剩余失败，而不是默认常开。第三，代码形式要和模型能力匹配：把适用于 Flash 的模板强加给 Opus，可能正好相反。这些规则与近一周“学习什么对上如何排练”以及 harness 进化类工作相邻，但本文的贡献主要是大规模受控证据，而不是一个新的训练算法。阅读时应以表 2、进化轮次和运行时救援这三组对照为准，而不是只记住 +42.8 这一个峰值。</p>
+</p>
+<div class="scroll">
+<table>
+<caption>表 2 摘录：VLA 单独与 X-Harness 离线代码的测试成功率（%）</caption>
+<thead><tr><th>基准</th><th>VLA</th><th>Official</th><th>Rerun</th><th>Flash</th><th>Sonnet</th><th>Opus</th><th>Gain（Opus−Rerun）</th></tr></thead>
+<tbody>
+<tr><td>RoboMME (16)</td><td>MME-VLA</td><td>44.5</td><td>50.0</td><td>64.7</td><td>77.8</td><td>89.7</td><td>+39.7</td></tr>
+<tr><td>LIBERO-PRO</td><td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span></td><td>—</td><td>58.6</td><td>82.2</td><td>89.3</td><td>95.4</td><td>+36.8</td></tr>
+<tr><td>LIBERO, standard</td><td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span></td><td>—</td><td>97.2</td><td>96.6</td><td>97.5</td><td>96.1</td><td>−1.1</td></tr>
+<tr><td>VLABench (49)</td><td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span></td><td>—</td><td>25.5</td><td>36.3</td><td>52.1</td><td>68.3</td><td>+42.8</td></tr>
+<tr><td>RoboDojo (42)</td><td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span></td><td>6.9</td><td>9.6</td><td>17.1</td><td>18.8</td><td>28.1</td><td>+18.5</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>贡献、局限与迁移。</strong>贡献是给“不改权重、先改线束”提供了一份可对照的条件指南，并且诚实报告了在已饱和基准上的小幅回退。局限是成本极高，外部复现几乎不可能按原规模进行；主要证据在仿真；不同基准使用的 VLA 并不完全相同；表 2 里部分官方分数缺失或带脚注，比较时应优先看重跑列。最小实验可以只在一个记忆基准和一个饱和基准上，比较“VLA 单独、离线进化代码、测试时把语言模型加回回路”三组，看增益是否仍然只出现在前一类。Worth Deep Reading: YES，尤其适合做智能体接口和评测设计的人。</p>
+</div>
+
+</article>
+</details>
+
+</section>
+<section id="sec-b">
+<h2>11. Tier B</h2>
+
+<details class="paper-fold" >
+<summary><span class="badge badge-b">Tier B</span> LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE · 2611.34912 · Video Acceleration</summary>
+<article class="paper" id="paper-2611.34912" data-id="2611.34912" data-tier="B" data-fulltext="yes">
+<h3>LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE</h3>
+<p class="meta"><span class="badge badge-b">Tier B</span> <span class="badge">Video Acceleration</span><br>
+Jiachen An, Sijie Zhao, Le Li, Hongyu Liu, Zhiyuan Li, Tianyu Yang, Xiaoyu Kong, Xunliang Cai, Yong Zhang, Chi-Man Pun, Xiaoming Wei, Xiaodong Cun<br>
+arXiv: <a href="https://arxiv.org/abs/2611.34912">2611.34912</a> · PDF: <a href="https://arxiv.org/pdf/2611.34912">pdf</a> · 提交 25 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL） · <a href="https://livevae.github.io/">Project page</a> · <a href="https://github.com/MeiGen-AI/LiveVAE">GitHub</a></p>
+
+<div class="analysis" data-part="all">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>视频扩散模型本身已经越来越能流式生成，可视频 VAE 仍是交互式生成和编辑里的主要延迟来源。官方材料写明，720p 时 Wan2.2 的解码器可占端到端推理时间的 64.6%；在流式编辑或参考转视频里，编码器还要对进入的帧做在线压缩，有时比解码更慢。现有加速多半只改解码器，并且常常依赖重的因果三维卷积，或在整幅潜在图上做二次注意力。LiveVAE 用因果窗口注意力蒸馏预训练视频 VAE，让编码和解码都可以流式进行，并补上推理期的基础设施优化。项目页与代码分别在 <a href="https://livevae.github.io/">livevae.github.io</a> 和 <a href="https://github.com/MeiGen-AI/LiveVAE">GitHub</a>。</p>
+<h4>方法与主要发现</h4>
+<p>方法上，它把教师 VAE 的表示蒸馏到带因果窗口注意力的学生里，而不是继续堆卷积；推理优化包括在 1080p 和 2160p 使用 FP8 的 Ours-Opt。表 1 同时给出 480p 到 2160p 的 PSNR、SSIM、LPIPS、编码时间、解码时间和显存。以 MiniMax-H3 为教师、720p 为例：教师编码 1453.5、解码 1010.6、显存 9.0 GB，PSNR 34.31；LiveVAE 为 234.3（6.2 倍）和 303.4（3.3 倍）、显存 5.0 GB，PSNR 34.74、SSIM 0.922、LPIPS 0.049；Ours-Opt 进一步把编码降到 92.5（15.7 倍）、解码 126.7（8.0 倍）。换到 Wan2.2、720p：教师编码 382.8、解码 1264.2、显存 21.8 GB，PSNR 37.66；学生编码 261.5（仅 1.5 倍）、解码 254.9（5.0 倍）、显存 5.9 GB，PSNR 36.24。可见加速高度不对称，解码收益更大，Wan2.2 的编码加速有限。表中时间单位未在表头写明，按 2160p 教师数千到上万的量级，理解为毫秒更合理，下文只引用原数值。消融表明注意力分解能降低编解码时间，RoPE 选择和图像混合比例影响较小，但与教师做联合微调明显好于不做。</p>
+<div class="scroll">
+<table>
+<caption>表 1 摘录：720p 重建质量与效率（时间单位从原文表抄录，表头未标注）</caption>
+<thead><tr><th>Encoder / Decoder</th><th>PSNR</th><th>SSIM</th><th>LPIPS</th><th>Enc.</th><th>Dec.</th><th>Mem</th></tr></thead>
+<tbody>
+<tr><td>Wan2.2 教师</td><td>37.66</td><td>.954</td><td>.018</td><td>382.8</td><td>1264.2</td><td>21.8 GB</td></tr>
+<tr><td>LiveVAE（Wan2.2）</td><td>36.24</td><td>.941</td><td>.038</td><td>261.5（1.5×）</td><td>254.9（5.0×）</td><td>5.9 GB</td></tr>
+<tr><td>H3 教师</td><td>34.31</td><td>.923</td><td>.038</td><td>1453.5</td><td>1010.6</td><td>9.0 GB</td></tr>
+<tr><td>LiveVAE（H3）</td><td>34.74</td><td>.922</td><td>.049</td><td>234.3（6.2×）</td><td>303.4（3.3×）</td><td>5.0 GB</td></tr>
+<tr><td>Ours-Opt（H3）</td><td>34.74</td><td>.922</td><td>.049</td><td>92.5（15.7×）</td><td>126.7（8.0×）</td><td>5.0 GB</td></tr>
+</tbody>
+</table>
+</div>
+<p>贡献是给流式视频 VAE 补了一份同时覆盖编码、解码、显存和生成任务的墙钟证据；生成任务表上它与官方教师在 VBench-2.0 等指标上接近。局限是：相对教师仍有可测量的感知损失，尤其 Wan2.2 的 LPIPS 从 0.018 升到 0.038；超小 TAE 类方法可以更快但质量明显更差，比较时不能只看倍速；编码端在部分教师上加速有限。它与 SPARC 互补：一个加速潜在空间的编解码器，一个加速扩散变换器里的注意力。<p>把它放到今日视频主线里读，最有用的不是再记一个峰值倍速，而是承认编解码器瓶颈和解码器占比。若只加速注意力或只蒸馏采样步数，而把 VAE 留在教师实现上，720p 上仍可能有一大半时间耗在解码。反过来，若只换 LiveVAE 而扩散主干仍是稠密 50 步，墙钟也不会自动变成 SPARC 表 4 那种 50 倍。两者要分开度量，再决定先改哪一段。</p>
+</p>
+</div>
+
+</article>
+</details>
+
+<details class="paper-fold" >
+<summary><span class="badge badge-b">Tier B</span> Best-of-N Test-Time Steering Can Lead to Reward Hacking in Vision-Language-Action Models · 2611.33398 · RL / VLA</summary>
+<article class="paper" id="paper-2611.33398" data-id="2611.33398" data-tier="B" data-fulltext="yes">
+<h3>Best-of-N Test-Time Steering Can Lead to Reward Hacking in Vision-Language-Action Models</h3>
+<p class="meta"><span class="badge badge-b">Tier B</span> <span class="badge">RL / VLA</span><br>
+Vanshaj Khattar, Jing Liu, Toshiaki Koike-Akino, Ming Jin, Ye Wang<br>
+arXiv: <a href="https://arxiv.org/abs/2611.33398">2611.33398</a> · PDF: <a href="https://arxiv.org/pdf/2611.33398">pdf</a> · 提交 24 Nov 2026 · 公告 Thursday, 26 November 2026（BACKFILL） · <a href="https://huggingface.co/LIBERO-Safety/pi05_libero_safety">Policy checkpoint</a></p>
+
+<div class="analysis" data-part="all">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>测试时 Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 转向会从固定的视觉语言动作策略里采样多个动作块，再用验证器挑一个去执行。人们通常默认 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 越大越好。这篇论文在 LIBERO-Safety 上用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span> 检查了 60 个任务级情形、每个情形十次重复，并向 MuJoCo 轨迹验证器注入受控误差。结果显示：验证器完美时，加大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 会让安全完成率从 43.8% 升到 49.8%，约束违反从 10.3% 降到 4.5%；验证器不完美时，同样加大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>，平均只到 47.0% 和 9.1%，而且在部分任务上会明显变差。作者把这种现象称为奖励黑客：被选中的候选在验证器分数上越来越高，在干净奖励或真实执行上却不一定更好。校验与软选择可以在部分设置里缓解，但不能当成已经解决。</p>
+<h4>方法、结果与启示</h4>
+<p>每个重规划步，策略采样 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个动作块，验证器根据未来 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span> 步的预测滚动给出安全分和任务分，再选出执行动作。不完美验证器包括输出噪声、欠响应和过响应三类动力学或状态误差。表 1 写明：全部 60 个情形、三类误差汇总后，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 从 1 到 75，安全完成率 43.8%→47.0%，违反 10.3%→9.1%。分任务则严厉得多：过响应下的 Human L2，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 从 30 到 75，完成率 82%→70%，违反 10%→18%；Obstacle L0 从 34% 降到 14%，违反从 4% 升到 16%；Banana 在欠响应下完成率 60%→20%，违反 40%→80%。机制上，不安全动作被选中有两种路径：验证器看出了违反但仍被任务分压过，或验证器根本没看出违反。随着 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 变大，后一种“漏检却被选中”更常见。缓解手段包括用 softmax 而不是硬最大值，以及对安全分和任务分做共享权重校准；图 5 和图 6 显示它们在部分设置有效，但不是所有误差类型都被拉回完美验证器的曲线。</p>
+<p>贡献是把“测试时多采样一定更安全”做成一个可证伪的命题，并用受控验证器误差给出反例。局限是：验证器误差是人为注入的，不一定覆盖真实世界全部失效模式；实验围绕一个策略和一个安全基准；校准需要干净奖励，部署时未必拿得到。它与 X-Harness 形成对照：一边是加大测试时计算，一边是改线束和离线代码；两者都说明测试时的选择规则一旦有偏，放大计算会放大偏差。最小后续实验是：在同一基准上同时报告完美验证器、有误差验证器和校准后选择，并禁止只公布平均分。若平均分上升而高风险任务的违反率同时上升，就应判为与本文一致的奖励黑客，而不是成功的测试时缩放。</p>
+</div>
+
+</article>
+</details>
+
+</section>
+
+<section id="sec-ideas">
+<h2>12. Idea Mining</h2>
+<p>以下是可执行的研究设想，不是论文结果。Collision Risk 已对照近一周正式分析过的工作。</p>
+
+<div class="idea">
+<h3>Idea 1：验证门控的全失败蒸馏，迁到长程智能体</h3>
+<p><strong>Inspiration。</strong>ViCARD 只在裁剪教师答对时，才对学生自己的失败前缀做 on-policy 蒸馏；CARE-OPD 用置信度门控教师续写；SPLICE 则把全失败组改成学生可续写的局部 option。</p>
+<p><strong>Research Gap。</strong>智能体全失败组常见的补救是直接模仿完整教师轨迹，贵且离策略。还缺少一项把“教师只做门控、学生前缀仍是训练对象”拿到工具使用环境里的对照。</p>
+<p><strong>Hypothesis。</strong>若只在教师局部续写通过可验证检查时打开蒸馏，全失败组的有效学习信号会增加，且比直接模仿完整教师轨迹更少伤害学生已有的工具使用习惯。</p>
+<p><strong>Proposed Method。</strong>在组大小为 8 的 GRPO 或 OPD 里，全失败时让教师只续写当前失败前缀的一个有界窗口；单元测试或环境校验通过才启用学生前缀上的 JSD 或 KL，否则本步不更新。</p>
+<p><strong>Minimum Viable Experiment。</strong>模型：Qwen3-8B 或 Qwen3.5-4B 工具代理。数据集：SWE-bench Verified 的一个固定子集。Baseline：GRPO、完整教师轨迹拼接、CARE-OPD 的置信度门控、SPLICE 式局部 option。指标：任务成功率、全失败组比例、有非零梯度的组比例、工具调用保留率。Expected Contribution：给全失败组一条不依赖完整专家轨迹的学习信号。Novelty ★★★★☆ / Feasibility ★★★★☆ / Compute ★★★☆☆。Risk：软件环境里没有像裁剪框那样干净的特权视图。Collision Risk：高，需与 SPLICE、CARE-OPD、SAEPO、FReDraft 明确区分“门控蒸馏 vs 局部 option vs 特征学分”。Best Venue：ACL / ICML workshops 或主会短文，取决于实验规模。</p>
+</div>
+
+<div class="idea">
+<h3>Idea 2：先报告剪枝墙钟，再决定要不要少步蒸馏</h3>
+<p><strong>Inspiration。</strong>SPARC 表 4 显示 50 步剪枝只有 2.2–2.7 倍，53.6 倍来自 4 步蒸馏并关闭分类器引导；LiveVAE 则表明 720p 上解码器可占 64.6% 的端到端时间。</p>
+<p><strong>Research Gap。</strong>视频加速论文仍常把稀疏注意力、步数蒸馏和编解码器替换写进同一个倍速。缺少一份把三段墙钟拆开的标准评测。</p>
+<p><strong>Hypothesis。</strong>在相机控制或流式世界模型里，先做不对称剪枝和流式 VAE，可能已经改变瓶颈位置；此时再做少步蒸馏的边际收益和画质损失，与在稠密 50 步教师上蒸馏并不相同。</p>
+<p><strong>Minimum Viable Experiment。</strong>固定同一条长轨迹，交叉组合 {稠密注意力，SPARC 式剪枝} × {教师 VAE，LiveVAE} × {50 步，4 步}。指标：分块墙钟、端到端时间、显存、回访 SSIM/LPIPS 或 VBench 质量。Expected Contribution：一张诚实的瓶颈转移表。Novelty ★★★☆☆ / Feasibility ★★★★☆ / Compute ★★★★☆。Risk：实现细节会使倍速难以和原表对齐。Collision Risk：中，与 PURA、HorizonFlow、SAMR、JetDiffusion 都相邻，但问题是评测协议而不是再提一个剪枝算子。Best Venue：CVPR / ICCV 系统或评估向。</p>
+</div>
+
+<div class="idea">
+<h3>Idea 3：测试时选择先校准，再放大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span></h3>
+<p><strong>Inspiration。</strong>Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 论文显示不完美验证器下加大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 会在部分任务上降低安全完成率；X-Harness 显示测试时把大模型留在回路里也不总是最优。</p>
+<p><strong>Research Gap。</strong>智能体和机器人都在增加测试时计算，但很少同时报告完美选择器、有偏选择器和校准后选择器。</p>
+<p><strong>Hypothesis。</strong>若验证器或线束打分有偏，放大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 或增加在回路调用会放大偏差；先做校准或改用离线进化代码，再给剩余难任务有限的救援预算，会比无条件加大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 更稳定。</p>
+<p><strong>Minimum Viable Experiment。</strong>在 LIBERO-Safety 与一个记忆向仿真基准上，比较 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>、未校准 Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>、校准或 softmax 选择、以及 X-Harness 式离线代码。指标：平均安全完成率、最差任务的违反率、调用次数。Expected Contribution：一条“先校准再缩放”的测试时计算规则。Novelty ★★★☆☆ / Feasibility ★★★★★ / Compute ★★★☆☆。Risk：校准需要干净奖励。Collision Risk：中低。Best Venue：RSS / CoRL workshop 或安全评测论文。</p>
+</div>
+</section>
+
+<section id="sec-collision">
+<h2>13. Collision Detection</h2>
+<p><strong>Collision Warning: YES。</strong>今日是 BACKFILL，碰撞主要来自与 11-23 至 11-27 已正式分析工作的连续关系，而不是与尚未上线的周日批次抢先发表。</p>
+<h3>全失败组与学分家族</h3>
+<p>ViCARD 与 SPLICE、SAEPO、FReDraft、Replay Don't Resample，以及同日的 CARE-OPD 都在处理“没有有效学习信号”的组或轨迹。已解决的部分是：视觉域里可以用裁剪教师提供词级对比，并且用教师答对作为全失败蒸馏的门控。重合处是问题陈述，不是同一算法。剩余缺口是：没有裁剪框的工具环境里，特权视图该如何定义；CARE-OPD 的置信度门控与 ViCARD 的正确答案门控哪一个更抗噪声。差异化建议见 Idea 1。不宜再把决策分数直接拼进昨日已分析的 ACE 式记账，也不宜把 ViCARD 写成 SPLICE 的视觉版复制。</p>
+<h3>视频剪枝、流式缓存与编解码器</h3>
+<p>SPARC 与 PURA、HAS、Query-Aware 剪枝同属减少视觉或时空 token 的家族，但 SPARC 的范围由几何对应决定，而且效率表把剪枝和少步蒸馏拆开了。LiveVAE 与 HorizonFlow、SAMR、Molt Forcing、Agentic LongLive 同属流式或长视频系统，但它攻击的是 VAE 编解码墙钟，不是扩散主干的 KV 缓存。剩余缺口正是 Idea 2 要做的瓶颈转移表。不要把 SPARC 的 53.6 倍和 LiveVAE 的 15.7 倍加总成一个端到端数字。</p>
+<h3>线束、接口与测试时选择</h3>
+<p>X-Harness 与 11-26 的 Learning What vs. Learning How，以及同批次未展开的 RoboEvo<sup>2</sup>、TransHarness 都关心接口和线束，而不是再训一个更大的本体策略。Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 则警告测试时缩放在验证器有偏时会奖励黑客。已解决的是：大规模仿真里，不改权重也能在记忆和偏移任务上获得数十分增益。重合处是“接口比再训练更便宜”这一判断。剩余缺口包括真实机器人规模、以及线束选择本身会不会也被有偏验证器放大。</p>
+</section>
+
+<section id="sec-reading">
+<h2>14. Reading Priority</h2>
+<h3>READ NOW</h3>
+<ul>
+<li><strong>ViCARD（2611.33437）。</strong>最值得看第 3.3 节的词级学分与公式 (4)，以及表 1 中 Vision-OPD+GRPO 的崩溃和 −fallback 消融。</li>
+<li><strong>SPARC（2611.34064）。</strong>最值得看表 4 的墙钟分解和表 2 的部件消融，其次才是表 1 的质量数字。</li>
+</ul>
+<h3>READ THIS WEEK</h3>
+<ul>
+<li><strong>CARE-OPD（2611.34756）。</strong>看表 1 和表 2，确认普通前缀回放为什么几乎不涨点。</li>
+<li><strong>X-Harness（2611.34778）。</strong>看表 2 的八基准组成结果，以及模板、进化轮次和运行时救援这几组对照。</li>
+<li><strong>LiveVAE（2611.34912）。</strong>看表 1 的编解码分列和时间、显存，不要只读峰值倍速。</li>
+</ul>
+<h3>SAVE</h3>
+<ul>
+<li>Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 奖励黑客（2611.33398）：做测试时缩放或验证器设计时再读。</li>
+<li>Watchlist 中的 PROVE、MeterRouter、vSFT、HAS、DriftWAM、RoboEvo<sup>2</sup>：与今日正式论文相邻，但不是本轮必须精读。</li>
+</ul>
+<h3>SKIP</h3>
+<ul>
+<li>11-23 至 11-27 已正式分析的六篇周四论文，以及 7 日冷却名单中的 Tier S，无需在本轮再占精读时间，除非出现重大版本更新。</li>
+</ul>
+</section>
+
+<section id="sec-watch">
+<h2>15. Candidate Watchlist 与 Candidate Pool</h2>
+<h3>Watchlist</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.34215">PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence</a> （2611.34215，RL / Agent）。用可验证证据的 RL 抑制长程 LLM 合谋，偏多智能体安全。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34675">RoboEvo<sup>2</sup>: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution</a> （2611.34675，Agent）。harness 与策略共进化的递归机器人自我改进。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34440">vSFT: Learning to Verbally Tune Agents at Test Time</a> （2611.34440，RL / Agent）。测试时用语言调参来更新智能体，替代昂贵 on-policy RL。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34327">MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</a> （2611.34327，RL / Agent）。多智能体系统的预算感知动态路由。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.33797">DriftWAM: Faster World-Action Models via Action-Aware Video Drifting</a> （2611.33797，Video Acceleration）。动作感知的 video drifting，加速世界-动作模型。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34544">HAS: Hierarchical Adaptive Frame Sampling for Video Understanding</a> （2611.34544，Video Acceleration）。分层自适应帧采样，服务视频理解效率。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34545">Recalling the Past to Answer the Present: Context-Aware Multi-Evidence Reasoning for Streaming Video Question Answering</a> （2611.34545，Video Acceleration）。流式视频问答的上下文感知多证据推理。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34010">Asymmetric Speculative Decoding: Unlocking In-Context Learning in Draft Models</a> （2611.34010，Video Acceleration）。非对称推测解码，让草稿模型获得上下文学习。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34703">Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</a> （2611.34703，RL）。混合任务强化学习以扩展智能体能力，关注任务间干扰。 今日未正式展开，建议保留观察。</li><li><a href="https://arxiv.org/abs/2611.34400">EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams</a> （2611.34400，Agent）。长程相互依赖任务流上的自进化智能体基准。 今日未正式展开，建议保留观察。</li>
+</ul>
+<h3>Candidate Pool（48 篇，全部来自 Thursday 11-26 公告中未被 11-23–11-27 正式收录的论文，含今日 6 篇正式分析）</h3>
+<ul class="pool">
+<li>【今日正式】<a href="https://arxiv.org/abs/2611.33437">ViCARD: Visual Credit Assignment with Reward-Gated Distillation for Multimodal Reasoning</a> （2611.33437，RL）。视觉信用分配加奖励门控蒸馏，处理全失败采样无梯度问题。</li><li>【今日正式】<a href="https://arxiv.org/abs/2611.34064">SPARC: Geometry-Guided Attention Pruning for Long-Horizon Camera-Controlled Video Generation</a> （2611.34064，Agent）。几何引导注意力剪枝，加速长程相机控制视频生成。</li><li>【今日正式】<a href="https://arxiv.org/abs/2611.34756">Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</a> （2611.34756，RL / Agent）。与 SPLICE 同组：按覆盖采集、按证据回放的长程 on-policy 蒸馏。</li><li>【今日正式】<a href="https://arxiv.org/abs/2611.34778">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a> （2611.34778，Agent）。大规模机器人智能体 harness 设计研究，和接口/任务分解直接相关。</li><li>【今日正式】<a href="https://arxiv.org/abs/2611.34912">LiveVAE: Causal Window Attention Makes Efficient Streaming Video VAE</a> （2611.34912，Video Acceleration）。因果窗口注意力的流式视频 VAE，编解码墙钟与显存齐全。</li><li>【今日正式】<a href="https://arxiv.org/abs/2611.33398">Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> Test-Time Steering Can Lead to Reward Hacking in Vision-Language-Action Models</a> （2611.33398，RL）。VLA 上 Best-of-N 测试时转向可能诱发 reward hacking。</li><li><a href="https://arxiv.org/abs/2611.34690">PoVi: Agentic Poetry-to-Video Generation with Knowledge Grounding and Figurative Understanding</a> （2611.34690，Agent）。诗歌到视频的智能体生成，偏多模态生成而非纯加速。</li><li><a href="https://arxiv.org/abs/2611.33591">VivaWorld: Long-Horizon Video World Model With Compositional 3D Priors</a> （2611.33591，Agent）。带组合三维先验的长程视频世界模型。</li><li><a href="https://arxiv.org/abs/2611.34010">Asymmetric Speculative Decoding: Unlocking In-Context Learning in Draft Models</a> （2611.34010，Video Acceleration）。非对称推测解码，让草稿模型获得上下文学习。</li><li><a href="https://arxiv.org/abs/2611.34545">Recalling the Past to Answer the Present: Context-Aware Multi-Evidence Reasoning for Streaming Video Question Answering</a> （2611.34545，Video Acceleration）。流式视频问答的上下文感知多证据推理。</li><li><a href="https://arxiv.org/abs/2611.34776">DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target&#x27;s Sparsity</a> （2611.34776，Agent）。共享目标稀疏度来加速长上下文推测解码。</li><li><a href="https://arxiv.org/abs/2611.33937">InstructTTS-OPD: On-Policy Distillation for Multi-Objective Instruction-Following TTS</a> （2611.33937，RL）。多目标指令遵循 TTS 的 on-policy 蒸馏。</li><li><a href="https://arxiv.org/abs/2611.34215">PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence</a> （2611.34215，RL / Agent）。用可验证证据的 RL 抑制长程 LLM 合谋，偏多智能体安全。</li><li><a href="https://arxiv.org/abs/2611.34675">RoboEvo<sup>2</sup>: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution</a> （2611.34675，Agent）。harness 与策略共进化的递归机器人自我改进。</li><li><a href="https://arxiv.org/abs/2611.34446">PreserveReward: Reliable Consistency Reward Modeling for Image Editing via Dual-Teacher On-Policy Self-Distillation</a> （2611.34446，RL）。双教师 on-policy 自蒸馏做图像编辑一致性奖励。</li><li><a href="https://arxiv.org/abs/2611.34327">MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</a> （2611.34327，RL / Agent）。多智能体系统的预算感知动态路由。</li><li><a href="https://arxiv.org/abs/2611.34290">StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation</a> （2611.34290，Agent）。多智能体协调故事状态，服务长程视频生成。</li><li><a href="https://arxiv.org/abs/2611.34536">Kant-Q: A Q-Learning Algorithm for Kantian Equilibrium in Symmetric Markov Games</a> （2611.34536，RL / Agent）。对称马尔可夫博弈中康德均衡的 Q-learning。</li><li><a href="https://arxiv.org/abs/2611.34035">Post-Training Policy Replication for Strategy-Following Multi-Agent Deep Reinforcement Learning across Team Sizes</a> （2611.34035，RL / Agent）。跨团队规模的策略复现与策略跟随多智能体 RL。</li><li><a href="https://arxiv.org/abs/2611.34721">Privileged On-Policy Distillation for Calibrated Alzheimer&#x27;s Diagnosis With Missing Modalities</a> （2611.34721，RL）。缺失模态下校准诊断的特权 on-policy 蒸馏。</li><li><a href="https://arxiv.org/abs/2611.34440">vSFT: Learning to Verbally Tune Agents at Test Time</a> （2611.34440，RL / Agent）。测试时用语言调参来更新智能体，替代昂贵 on-policy RL。</li><li><a href="https://arxiv.org/abs/2611.34400">EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams</a> （2611.34400，Agent）。长程相互依赖任务流上的自进化智能体基准。</li><li><a href="https://arxiv.org/abs/2611.33706">EVA: Evidence-seeking Visual Agent for Hallucination-Resistant Multimodal Reasoning</a> （2611.33706，RL / Agent）。寻找证据的视觉智能体，抑制多模态幻觉。</li><li><a href="https://arxiv.org/abs/2611.33316">What Does RL Post-Training Teach Text-to-Image Models? A Skill-Wise Analysis of Flow-GRPO</a> （2611.33316，RL）。从技能维度分析 Flow-GRPO 到底教会了文生图模型什么。</li><li><a href="https://arxiv.org/abs/2611.33452">HumblePRM: Improving VLM Abstention in Ambiguous Situations through Process Reward Modeling</a> （2611.33452，RL / Reasoning）。过程奖励模型改善模糊场景下的拒答。</li><li><a href="https://arxiv.org/abs/2611.34656">Do We Still Need Reinforcement Learning When We Can Read the World Model?</a> （2611.34656，RL）。若能直接读世界模型，还是否需要强化学习。</li><li><a href="https://arxiv.org/abs/2611.34624">HoMe: Toward Practical Harness Optimization of Memory Systems for AI Assistants</a> （2611.34624，Agent）。面向助手的记忆系统 harness 优化。</li><li><a href="https://arxiv.org/abs/2611.34249">Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation</a> （2611.34249，Agent）。几何接地的视觉语言导航智能体框架。</li><li><a href="https://arxiv.org/abs/2611.33242">CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems</a> （2611.33242，Agent）。评估多智能体路由可靠性。</li><li><a href="https://arxiv.org/abs/2611.33797">DriftWAM: Faster World-Action Models via Action-Aware Video Drifting</a> （2611.33797，Video Acceleration）。动作感知的 video drifting，加速世界-动作模型。</li><li><a href="https://arxiv.org/abs/2611.33903">RelPRM: Grounding Visual Process Reward Models in Relational Evidence</a> （2611.33903，RL / Reasoning）。用关系证据锚定视觉过程奖励模型。</li><li><a href="https://arxiv.org/abs/2611.34132">Agent-as-a-Verifier: From Scores to Evidence for General Verification</a> （2611.34132，RL / Agent）。把验证器从打分改成要证据的 Agent-as-a-Verifier。</li><li><a href="https://arxiv.org/abs/2611.34576">Procedure Inference as Memory: Learning Recruiter Decision Procedures from OKF-Structured Episodes in Multi-Session Hiring Assistants</a> （2611.34576，Agent）。把程序推断当作记忆的多会话决策。</li><li><a href="https://arxiv.org/abs/2611.33385">Poisoning Self-Evolving Security Policies in LLM Agents</a> （2611.33385，Agent）。投毒自进化安全策略，智能体安全向。</li><li><a href="https://arxiv.org/abs/2611.34944">AnyCam: Anything Can Represent Camera for Video Generation</a> （2611.34944，Video Acceleration）。任意表示作为视频生成的相机条件。</li><li><a href="https://arxiv.org/abs/2611.34579">Tune for Retention, Not Just Gain: SFT Forgets Far Less than You Think</a> （2611.34579，RL）。SFT 遗忘远小于常见直觉，强调保留而非只看增益。</li><li><a href="https://arxiv.org/abs/2611.33897">EATS: Scaling Tool-Use Experience for Medical Reasoning Agents</a> （2611.33897，Agent）。为医学推理智能体扩展工具使用经验。</li><li><a href="https://arxiv.org/abs/2611.34703">Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</a> （2611.34703，RL）。混合任务强化学习以扩展智能体能力，关注任务间干扰。</li><li><a href="https://arxiv.org/abs/2611.34232">OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</a> （2611.34232，Agent）。跨平台长程工作流的计算机使用智能体基准。</li><li><a href="https://arxiv.org/abs/2611.34544">HAS: Hierarchical Adaptive Frame Sampling for Video Understanding</a> （2611.34544，Video Acceleration）。分层自适应帧采样，服务视频理解效率。</li><li><a href="https://arxiv.org/abs/2611.33580">LLMVC: Large Language Model-Guided Generative Video Compression</a> （2611.33580，Video Acceleration）。大模型引导的生成式视频压缩。</li><li><a href="https://arxiv.org/abs/2611.33757">TransHarness: From Benchmark Overfitting to Transferable Harness Evolution</a> （2611.33757，Agent）。从基准过拟合转向可迁移的 harness 进化。</li><li><a href="https://arxiv.org/abs/2611.33174">MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework for Long-Horizon Agent Memory</a> （2611.33174，Agent）。确定性、可追溯的长程智能体记忆框架。</li><li><a href="https://arxiv.org/abs/2611.34278">Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems</a> （2611.34278，Agent）。多智能体跨模型潜变量通信的安全风险。</li><li><a href="https://arxiv.org/abs/2611.34261">TORE: Token-Wise Taylor Order Selection via Decomposed Residual Error Estimation for Diffusion Acceleration</a> （2611.34261，Video Acceleration）。用分解残差误差选择扩散加速的 Taylor 阶数。</li><li><a href="https://arxiv.org/abs/2611.33571">Trigger-Invariant Contrastive Unlearning for Backdoor Removal</a> （2611.33571，Unlearning）。触发不变对比遗忘，用于后门清除；机制尚可，但不占主线名额。</li><li><a href="https://arxiv.org/abs/2611.34637">Carrying Feature Ablations Across Sparse Autoencoder Seeds</a> （2611.34637，Interpretability）。跨 SAE 种子迁移特征消融，属机械可解释性。</li><li><a href="https://arxiv.org/abs/2611.33525">Deletion You Can Check: Auditing LLM Unlearning</a> （2611.33525，Unlearning）。可审计的 LLM unlearning，偏验证而非新训练算法。</li>
+</ul>
+</section>
+
+<section id="sec-stats">
+<h2>16. 今日统计</h2>
+<ul>
+<li>Candidate Pool：48（周四 11-26 批次 BACKFILL，去重后的策划集合；11-27 日报已用同一公告做主语料，今日不再把该批次写成新发现）</li>
+<li>Formal Papers：6</li>
+<li>RL：3（ViCARD，CARE-OPD，Best-of-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span>）</li>
+<li>Agent / Multi-Agent：2（CARE-OPD，X-Harness；类别有重叠）</li>
+<li>Video Acceleration：2（SPARC，LiveVAE）</li>
+<li>Unlearning：0</li>
+<li>Other：0</li>
+<li>Tier S / A / B：2 / 2 / 2</li>
+<li>实时校实时间：2026-11-30 10:05 Asia/Shanghai，arxiv.org 仍为 Thursday, 26 November 2026</li>
+</ul>
+</section>
+
+<section id="sec-sources">
+<h2>17. Sources / Links</h2>
+<ul>
+<li>今日实时列表与假期说明：<a href="https://arxiv.org/list/cs.LG/new">cs.LG/new</a>、<a href="https://arxiv.org/list/cs.AI/new">cs.AI/new</a>、<a href="https://arxiv.org/list/cs.CL/new">cs.CL/new</a>、<a href="https://arxiv.org/list/cs.CV/new">cs.CV/new</a>、<a href="https://arxiv.org/list/cs.MA/new">cs.MA/new</a>、<a href="https://arxiv.org/list/cs.RO/new">cs.RO/new</a>、<a href="https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/">holiday announcement schedule</a></li>
+<li>正式论文 abs / PDF：<a href="https://arxiv.org/abs/2611.33437">2611.33437</a>、<a href="https://arxiv.org/abs/2611.34064">2611.34064</a>、<a href="https://arxiv.org/abs/2611.34756">2611.34756</a>、<a href="https://arxiv.org/abs/2611.34778">2611.34778</a>、<a href="https://arxiv.org/abs/2611.34912">2611.34912</a>、<a href="https://arxiv.org/abs/2611.33398">2611.33398</a></li>
+<li>项目与代码：<a href="https://zju3dv.github.io/SPARC">SPARC project</a>、<a href="https://livevae.github.io/">LiveVAE project</a>、<a href="https://github.com/MeiGen-AI/LiveVAE">LiveVAE code</a>、<a href="https://huggingface.co/LIBERO-Safety/pi05_libero_safety">LIBERO-Safety <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mn>0.5</mn></mrow></msub></mrow></math></span></a></li>
+<li>近 7 日已正式分析、本轮只作对照：WEIR、ESSENCE、R2、SOAR、BATON、SAEPO、SMB Bench、HorizonFlow、Learning What vs. Learning How、SAMR、FReDraft、Molt Forcing、OER、SPLICE、PURA、JetDiffusion、MedPACT、Agentic LongLive、PRIOR</li>
+</ul>
+</section>
+
+<section id="sec-audit">
+<h2>18. Depth Audit</h2>
+<p>下表由程序统计：去掉标题、表格、元数据、链接和公式后，仅计分析段落中的 CJK 统一汉字。数值组数是文中出现的不同数字串，不表示对论文结果的独立复现。审计结果将在渲染后写入。</p>
+<div id="audit-table-slot">
+<div class="scroll">
+<table>
+<caption>公开 Depth Audit（程序统计，仅 CJK 正文；不含标题、表格、元数据、链接与公式）</caption>
+<thead><tr><th>arXiv</th><th>Tier</th><th>Body CJK</th><th>Method</th><th>Experiments+Results</th><th>Tables</th><th>Numeric groups</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>2611.33437</td><td>S</td><td>4117</td><td>1013</td><td>976</td><td>2</td><td>123</td><td class='pass'>PASS</td></tr><tr><td>2611.34064</td><td>S</td><td>4027</td><td>1050</td><td>923</td><td>2</td><td>85</td><td class='pass'>PASS</td></tr><tr><td>2611.34756</td><td>A</td><td>1324</td><td>0</td><td>0</td><td>1</td><td>58</td><td class='pass'>PASS</td></tr><tr><td>2611.34778</td><td>A</td><td>1265</td><td>0</td><td>0</td><td>1</td><td>53</td><td class='pass'>PASS</td></tr><tr><td>2611.34912</td><td>B</td><td>692</td><td>0</td><td>0</td><td>1</td><td>50</td><td class='pass'>PASS</td></tr><tr><td>2611.33398</td><td>B</td><td>732</td><td>0</td><td>0</td><td>0</td><td>30</td><td class='pass'>PASS</td></tr>
+</tbody>
+</table>
+</div>
+<p>两篇 Tier S 均包含至少两个研究问题的完整实验分析、原文表中的真实数字、最强可比基线、失败边界和可证伪的迁移实验。这不是对论文结果的独立复现。公式已用 <code>render_math.py</code> 转为原生 MathML。</p>
+</div>
+</section>
+<footer>
+<p>Daily AI Research Radar — 2026-11-30 · 补生成 · 语料标记 BACKFILL · 公式将由 <code>render_math.py</code> 转为 MathML。本页无外部 JavaScript 或外部 CSS。</p>
+</footer>
+</main>
+</body>
+</html>
