@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>每日 AI 研究雷达 · 2026-12-02（BACKFILL）</title>
+<style>
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f4;color:#172b3a;font:17px/1.95 system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1100px;margin:auto;padding:32px 40px;background:#fff}header{border-bottom:5px solid #127b83;padding-bottom:25px}h1{font-size:39px;line-height:1.3}h2{margin-top:55px;border-bottom:2px solid #d4e6e9;padding-bottom:10px}h3{margin-top:30px}h4{font-size:18px;color:#176b72}a{color:#086a9b;text-underline-offset:3px}p{margin:15px 0}nav{background:#eef6f7;padding:20px;border-radius:10px}nav a{display:inline-block;margin:3px 10px}.kicker,.meta{font-size:14px;color:#4e6470}.badge{display:inline-block;padding:2px 9px;border-radius:4px;background:#dff1ec;color:#0b6552}.notice{border-left:5px solid #c28b20;background:#fff8e7;padding:14px 20px}.paper{border:1px solid #ccdadf;border-radius:10px;padding:25px;margin:25px 0}.paper h3{margin-top:0}.analysis p{text-align:justify}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;margin:20px 0}th,td{border:1px solid #cedbe0;padding:10px;vertical-align:top}th{background:#edf5f6}details>summary{cursor:pointer;font-weight:bold;padding:15px;background:#edf5f6}.pass{color:#0a7358}.fail{color:#a52c25}.evidence{font-size:14px;color:#45616d}footer{border-top:1px solid #ccdade;font-size:14px;margin-top:40px}code{word-break:break-all}.scroll{overflow-x:auto}@media(max-width:700px){main{padding:20px 16px}.paper{padding:15px}h1{font-size:29px}table{font-size:12px}}@media print{body{background:white}main{max-width:none}.paper{break-inside:auto}nav{display:none}}
+.math-display{margin:1.2em 0;overflow-x:auto;text-align:center}
+.math{font-style:normal}
+details.paper-fold{border:1px solid #ccdadf;border-radius:10px;margin:25px 0;background:#fff}
+details.paper-fold>summary{list-style:none}
+details.paper-fold article.paper{border:none;margin:0}
+ul.pool{column-count:1;padding-left:1.2em}
+ul.pool li{margin:0.4em 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:#eef6f7;padding:12px;border-radius:8px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#127b83}
+
+
+</style>
+</head>
+<body>
+<main>
+<header id="sec-header">
+<p class="kicker">Daily AI Research Radar &amp; Idea Miner · Asia/Shanghai</p>
+<h1>每日 AI 研究雷达 · 2026-12-02（周三 · BACKFILL）</h1>
+<p class="meta">本报告是 <strong>BACKFILL</strong>，不是周三新公告日报。截至报告写就时，对 arxiv.org <code>/list/cs.LG/new</code> 的无缓存抓取仍显示 <strong>Showing new listings for Tuesday, 1 December 2026</strong>。按照规程，09:35 Asia/Shanghai 前若周三批次仍未出现，则使用昨日 Tuesday 候选池中尚未正式化、且不在排除名单与 Tier S 冷却名单中的高价值论文，并补充说明语料来源。昨日下午正式报告已分析 SuffiCE、Causal Self Forcing、CineCoder、FrontierSD、LookAheadOPD、ReSQue；今早不重复这些条目。公式使用 LaTeX 定界符，并由 <code>render_math.py</code> 转为页面内 MathML。</p>
+</header>
+
+<nav id="toc">
+<strong>目录</strong> ·
+<a href="#sec-exec">执行摘要</a>
+<a href="#sec-important">今日最重要</a>
+<a href="#sec-top3">Top 3</a>
+<a href="#sec-top5">Top 5</a>
+<a href="#sec-rl">RL</a>
+<a href="#sec-agent">Agent</a>
+<a href="#sec-video">Video Acceleration</a>
+<a href="#sec-s">Tier S</a>
+<a href="#sec-a">Tier A</a>
+<a href="#sec-b">Tier B</a>
+<a href="#sec-ideas">Idea Mining</a>
+<a href="#sec-collision">Collision</a>
+<a href="#sec-reading">阅读优先级</a>
+<a href="#sec-watch">Watchlist</a>
+<a href="#sec-stats">统计</a>
+<a href="#sec-sources">来源</a>
+<a href="#sec-audit">Depth Audit</a>
+<a href="#sec-pool">Candidate Pool</a>
+</nav>
+
+<section id="sec-exec">
+<h2>2. Executive Summary</h2>
+<div class="notice"><strong>语料声明：</strong>周三新公告在截止轮询时尚未切换。本报告主语料是 2026-12-01 周二新公告中已进入昨日候选池、但未被正式化的论文。它们不是“今日新上线”，而是遗留高价值工作的 BACKFILL 深读。</div>
+<div class="statgrid">
+<div class="stat"><b>42</b>Candidate Pool</div>
+<div class="stat"><b>5</b>Formal Papers</div>
+<div class="stat"><b>3</b>RL</div>
+<div class="stat"><b>4</b>Agent / Multi-Agent</div>
+<div class="stat"><b>1</b>Video Acceleration</div>
+<div class="stat"><b>0</b>Unlearning</div>
+<div class="stat"><b>0</b>Other formal</div>
+<div class="stat"><b>2 / 2 / 1</b>Tier S / A / B</div>
+</div>
+<p>三条主线分别发生了什么。Video Acceleration 上最清楚的机制来自 TSD：少步 DMD 继续训练时，时间偏差子空间会被收缩，动态程度从 0.76 掉到 0.17，VBench-1 从 86.43 掉到 80.82；TSD 只让教师锚定时间均值，并用单侧地板保护学生自己的运动幅度，TSD-D 在 3K 仍保持 VBench-1 86.86、动态程度 0.85，64 人研究中对所列基线的画质和运动胜票为 86%–98%。RL 与 Agent 上，FACT 把终点反馈拆成可对照的动作贡献（Agency）和执行残差（Revelation），9B 的 $S_{\mathrm{adj}}$ 为 2.210、对照最强 GSPO 为 2.129，质量增益偏小，但留出方向准确率从 Direct-Q 的 73.3% 提到 92.3%。同一主线上，MiRA 用校验后的子目标势函数把 Gemma3-12B 的 WebArena-Lite 做到 43.0%，对同骨干 WebRL 的 35.1%；StateStream 用训练免费的世界状态智能体把 LongLive 的基础交互成功率从 26.34% 提到 50.00%，但单视频执行从 141.6 秒增到 168.9 秒，因此不算加速。H-Search 则表明，先把搜索做成显式状态编排，27B 平均召回可到 79.8%，比同骨干 FrugalRAG 高 11.2 个百分点。今日没有把 Unlearning 写入正式分析。</p>
+</section>
+
+<section id="sec-important">
+<h2>3. Today's Most Important Paper</h2>
+<p><strong>TSD（2611.39940）</strong>。排名不由 Tier 自动决定，而是因为它把一个会被训练日志掩盖的失败写成了可检验机制：少步视频 DMD 在继续训练中会收缩时间偏差，画面分数还在，运动却塌掉。方法上要先看第 3.2–3.4 节的正交分解、均值锚和单侧地板，以及“不要把教师偏差当成回归目标”这一反直觉选择；证据上先看表 2 的 1K/3K 对照和表 3 的 64 人用户研究，再看 CogVideoX-5B 与 1.3B 自蒸馏的迁移。它和昨日正式分析的 Causal Self Forcing 打在同一家族的不同切口上：CSF 问教师在什么历史上打分，TSD 问学生更新被写进了哪个时间子空间。未来若做少步或流式蒸馏，这两刀可以合到同一条管线里，也因此必须在碰撞检测里写清楚差别。</p>
+</section>
+
+<section id="sec-top3">
+<h2>4. Top 3 必读</h2>
+<ol>
+<li><strong>TSD</strong>（2611.39940，Tier S，Video Acceleration）：先看方法 3.2–3.4 节、表 2 与表 3，再看第二、第三模型族的动态程度。</li>
+<li><strong>FACT</strong>（2611.39628，Tier S，RL / Agent）：先看公式 (2)–(5) 对 Agency 与 Revelation 的分解、表 2 消融和来源留出归因，不要只盯着表 1 那 0.08 的 $S_{\mathrm{adj}}$。</li>
+<li><strong>MiRA</strong>（2611.39550，Tier A，RL / Agent）：先看表 1 与同骨干 WebRL 的 35.1%→43.0%，再看去掉势批评家后停在约 35% 的消融，并对照 ProCredit 的可验证进度。</li>
+</ol>
+</section>
+
+<section id="sec-top5">
+<h2>5. Top 5</h2>
+<ol>
+<li>TSD（2611.39940）</li>
+<li>FACT（2611.39628）</li>
+<li>MiRA（2611.39550）</li>
+<li>StateStream（2611.40451）</li>
+<li>H-Search（2611.39796）</li>
+</ol>
+</section>
+
+<section id="sec-rl">
+<h2>6. RL Highlights</h2>
+<p>今日 RL 的主线仍是学分，但切口从“进度是否可验证”换成了“动作效应能否与执行噪声分开”。FACT 用同一工作区上的同胞分支定义 Agency，只用校准后的动作学分更新 PPO；主表质量领先有限，归因表的 92.3% 对 73.3% 更硬。MiRA 走的是另一条路：把校验后的子目标写成势函数塑形，Gemma3-12B 在 WebArena-Lite 上到 43.0%。H-Search 的 OPSD 则把决策级蒸馏接到显式搜索状态上，平均召回 79.8%。三者都提醒：结局奖励还在，真正拉开差距的是中间信号的定义和校准。</p>
+</section>
+
+<section id="sec-agent">
+<h2>7. Agent / Multi-Agent Highlights</h2>
+<p>Agent 线上有三种状态处理。FACT 假设工作区可恢复，才能做反事实对照；这在视频工程和表格里成立，在不可回滚的网页或真实工具里会失效。MiRA 把状态进度外置成子目标，对 WebArena 有效，但 Map 站点没有增益。StateStream 把世界状态完全拿到冻结生成器外部，用帧级确认再写记忆，交互成功率大约翻倍，可执行更慢。H-Search 则证明：与其把历史不断拼回无状态模型，不如让结构化状态同时服务执行和监督。长程证据方面，WebArena 中位约 11 步、长视频约 60 秒，都还不是 100 或 1000 步工具轨迹。</p>
+</section>
+
+<section id="sec-video">
+<h2>8. Video Acceleration Highlights</h2>
+<p>今日唯一被计入 Video Acceleration 的正式论文是 TSD：它不改推理步数，也不声称墙钟加速，真正省下的是“继续训练把运动训没”的返工。StateStream 写在 Agent 线，因为它更慢，不是加速方法；它解决的是交互式长视频的状态保持。候选池里还有 Semantic Forcing、StreamDLM、时间戳压缩和 VideoRSI，它们与昨日的 Causal Self Forcing、CineCoder、ReSQue 相邻，今天只放入 Watchlist 与碰撞检测，避免把同一家族再正式写一遍。</p>
+</section>
+
+<section id="sec-s">
+<h2>9. Tier S</h2>
+<article class="paper" data-fulltext="yes" data-id="2611.39940" data-tier="S" id="tsd">
+<h3>TSD: Few-Step Video Diffusion with Temporal Subspace Distillation</h3>
+<p class="meta">Tier S Video Acceleration · 2611.39940 · Ziyi Yang、Yi-Hua Huang、Chirui Chang、Xiaojuan Qi、Guandao Yang（单位包括 The University of Hong Kong、The University of Texas at Austin，正文未逐人一一对应） · 收录于 Tuesday, 1 December 2026 新公告，昨日候选池未正式化，今日作 BACKFILL 深读 · 未标注会议 · <a href="https://arxiv.org/abs/2611.39940">arXiv</a> · <a href="https://arxiv.org/pdf/2611.39940">PDF</a> · <a href="https://arxiv.org/html/2611.39940">HTML</a> · 项目页 <a href="https://ingra14m.github.io/TSD-website/">TSD-website</a> · 代码未核实</p>
+<p><span class="badge">Tier S</span> <span class="badge">Video Acceleration</span> <span class="badge">BACKFILL</span></p>
+
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>少步视频蒸馏常用分布匹配（DMD）：学生用很少的去噪步生成视频，再用教师分数把学生分布拉过去。问题是继续训练时，画面还在，运动却可能塌掉，人物几乎静止。TSD 发现，视频潜变量可以拆成两项正交成分：对各帧复制的时间均值，负责稳定外观；以及零和的逐帧偏差，负责运动。教师更擅长保住均值，对偏差则更容易收缩；普通 DMD 更新会同时打在两个子空间上，于是运动先被压扁。TSD 因此只在均值子空间用教师做 Identity Anchor，而在偏差子空间用单侧地板保护学生自己的运动幅度，不规定具体轨迹，再用教师预测的运动显著性决定“该在哪些位置护住变化”。学生结构和推理步骤不变，不增加推理成本。在 Wan2.1 的 14B 教师、1.3B 因果学生上，DMD 从 1K 到 3K 时 VBench-1 从 86.43 掉到 80.82，动态程度从 0.76 掉到 0.17；TSD-D 则保持 86.86，动态程度 0.85。64 人用户研究中，TSD-D 在画质和运动上对所有被测基线拿到 86%–98% 的胜票。</p>
+
+<h4>Background &amp; Research Gap</h4>
+<p>少步视频生成要把多步教师压到四步左右的学生，DMD 是常用配方：用教师与在线批评家的分数差构造更新方向。一个具体失败是：训练到 1K 时画面和运动都还像样，再训到 3K，渔夫几乎不动，VBench-1 反而下降。另一种修补是给时间方差加正则，例如 AVD，或再加运动判别器；它们能减慢塌缩，却往往扭曲物体，或引入额外可训练网络，并且不一定保住动态程度。VBench-1 本身也不适合单独给运动排名：把教师视频冻成第一帧，帧相似维度会升高；打乱帧序，动态程度反而可以从 0.69 升到 0.97。因此需要一种能把“外观保真”和“运动是否还在”分开监督的训练信号，而且最好不改推理图、不加推理成本。本文的缺口是：教师究竟在时间维度上保住了什么、丢掉了什么，以及 DMD 的更新为什么会优先伤害运动，而不是再调一个总损失权重。</p>
+
+<h4>Core Insight</h4>
+<p>时间均值和逐帧偏差落在正交子空间里，可以分开监督。教师对均值、尤其是空间低频更稳，对偏差和空间高频更容易收缩；把教师目标直接套到偏差上，会规定运动轨迹，反而伤动态。正确的分工是：均值用教师锚定外观，偏差只用单侧地板保护“不要太死”，运动往哪走仍由 DMD 和学生自己的偏差决定。</p>
+</div>
+
+<div class="analysis" data-part="method">
+<h4>Method Deep Dive</h4>
+<p>输入是噪声与文本，少步因果学生 $G_\theta$ 输出潜视频 $\hat{\mathbf{x}}_0\in\mathbb{R}^{F\times C\times H\times W}$。主设置里 $F=81$，分辨率 $832\times 480$，每潜帧 4 步去噪。在噪声水平 $\tau$ 上，$\mathbf{x}_\tau=\alpha_\tau\hat{\mathbf{x}}_0+\sigma_\tau\boldsymbol{\epsilon}$。冻结教师 $\phi$ 给出引导目标分数 $s_\phi$，在线批评家 $\psi$ 估计学生分数 $s_\psi$，二者都把 $\mathbf{x}_\tau$ 去噪成干净估计 $T_\phi,T_\psi$。TSD 沿用 Causal Forcing 的归一化 DMD 方向</p>
+$$\widehat{\mathbf{g}}_{\mathrm{DMD}}=\frac{T_\psi-T_\phi}{n}=\frac{\sigma_\tau^{2}}{\alpha_\tau n}\bigl[s_\psi-s_\phi\bigr],$$
+<p>其中 $n=\|\hat{\mathbf{x}}_0-T_\phi\|_1/(FCHW)$，并代入 stop-gradient 代理损失 $\mathcal{L}_{\mathrm{DMD}}$。这一项会同时监督外观和运动，正是塌缩的来源。</p>
+<p>关键分解：时间均值 $\mathcal{M}(\mathbf{x})=\frac{1}{F}\sum_t\mathbf{x}_t$ 被复制到所有帧，落在均值子空间 $\mathcal{S}_0$；偏差 $\boldsymbol{\delta}_t(\mathbf{x})=\mathbf{x}_t-\mathcal{M}(\mathbf{x})$ 对时间求和为零，落在正交补 $\mathcal{S}_\perp$。相应投影为 $\Pi_0$ 与 $\Pi_\perp=I-\Pi_0$。各向同性噪声只有 $1/F$ 的能量在 $\mathcal{S}_0$，所以对高度相关的视频帧，均值应当是单步去噪最容易恢复的部分。表 1 在 Wan2.1 上验证了这一点：在 $\sigma_\tau=0.9$ 时，教师对时间均值的空间低频增益接近 0.99，空间高频掉到 0.64，时间偏差为 0.72；到 $\sigma_\tau=0.98$，高频只剩 0.27，偏差只剩 0.45。更关键的诊断是：DMD 方向与学生自身偏差的一阶对齐在 1K 时为正（$A_F-A_T=3.6\times 10^{-3}$，76% 片段为正），意味着一步 DMD 会收缩潜空间的时间方差。</p>
+<p>于是 TSD 把监督拆开。Identity Anchor 是唯一带教师目标的辅助项，且只作用在均值上：$\mathcal{L}_{\mathrm{IA}}=\frac{1}{CHW}\|\mathcal{M}(\hat{\mathbf{x}}_0)-\mathcal{M}(\bar{\mathbf{x}}_0)\|_2^2$，其中 $\bar{\mathbf{x}}_0$ 是教师已算好的干净预测并被 detach。一个反直觉的选择是：不要把教师偏差也当成回归目标。完整锚（均值加偏差）等价于在偏差子空间规定运动，消融里会降低动态程度且多种子不稳。均值锚只改正 $\mathcal{S}_0$，把 $\mathcal{S}_\perp$ 留给后面的地板和 DMD。</p>
+<p>偏差子空间用单侧地板，而不是双向回归。Motion Floor 在偏差能量过低时惩罚，$\mathcal{L}_{\mathrm{MF}}(V_*)=\max\{0,-\log(V_*+\varepsilon)-\tau_v\}$，主设置 $\tau_v=0.8$。Velocity Floor 比较学生帧间位移 $m(\hat{\mathbf{x}}_0)$ 与参考 $\rho\bar{m}$，只惩罚偏低的一侧，$\rho=0.9$，并有 $T_0=200$ 次学生更新的热身。再加 Temporal Smoothing 抑制闪烁。TSD-D 还从同一教师预测提取运动显著性 $\gamma_{h,w}$，把 MF 的能量改成加权版本 $V_\gamma$，只在运动该出现的位置护住变化，而不指定轨迹；CRS 则为 VF 提供秩共享参考。总损失为 $\mathcal{L}=\mathcal{L}_{\mathrm{DMD}}+\sum_k\lambda_k\mathcal{L}_k$，$k\in\{\mathrm{IA},\mathrm{MF},\mathrm{VF},\mathrm{TS}\}$，主设置 $\lambda_{\mathrm{IA}}=0.075$、$\lambda_{\mathrm{MF}}=0.05$、$\lambda_{\mathrm{VF}}=0.1$、$\lambda_{\mathrm{TS}}=0.02$。TSD-B 是 IA+MF+VF+TS，TSD-D 再加 MSW 与 CRS。学生结构和推理过程不变，不增加推理成本。</p>
+<p>从输入到输出的完整链路是：先用当前学生从噪声生成少步潜视频，再按 Causal Forcing 的配方对潜视频加噪并查询教师与批评家，得到 $\widehat{\mathbf{g}}_{\mathrm{DMD}}$；与此同时，把同一份教师干净预测detach后取出时间均值，作为 IA 的目标；再从学生偏差统计能量和帧间位移，若低于地板才产生 MF / VF 梯度；TSD-D 还会用教师相邻帧差做成空间显著性图，告诉 MF 应保护哪些位置。批评家每步更新，学生每五步才更新一次，辅助项只加在学生损失上。单侧设计的含义是：运动不够才罚，运动偏强不在损失里直接压，避免把学生再推回静止。TS 则专门处理另一种失败，也就是能量还在、但以闪烁形式出现的高频抖动。训练时不改采样器、不改步数、不加额外网络到推理图，因此部署形态与原 DMD 学生相同。</p>
+<p>还需要强调超参数的角色。IA、MF、VF、TS 的系数在主设置里被固定，并直接拿到第二、第三设置；作者没有为每个模型族重新搜一套大权重。这既是优点（说明分工比调参更重要），也是风险（若某模型的时间相关结构不同，固定权重可能过强或过弱）。地板参考量来自学生自身或初始化重估计，而不是来自教师轨迹，这与“不规定运动路径”是同一设计。</p>
+<p>手算玩具例子。设两帧一通道潜变量，学生为 $(1.0,1.0)$，均值为 $1.0$，偏差为 $(0,0)$，运动已塌。教师干净预测为 $(1.1,0.7)$，均值为 $0.9$，偏差为 $(0.2,-0.2)$。IA 只把学生均值从 $1.0$ 拉向 $0.9$，不会凭空造出偏差。若此时对偏差做全量回归，学生会被拉成 $(1.1,0.7)$，等于抄教师轨迹；若只触发 MF / VF，只要学生自己出现非零偏差且幅度够，就不会被罚，DMD 仍负责对的方向。这正是“护幅度、不抄轨迹”。</p>
+</div>
+
+<div class="analysis" data-part="results">
+<h4>Experiment Setup</h4>
+<p>主设置把冻结的双向 Wan2.1-T2V-14B 蒸馏到 1.3B 因果学生，初始化来自 Causal Forcing 的 stage-2 ODE 检查点，生成 81 帧、16 fps、$832\times 480$，每潜帧 4 步。数据为过滤后的 VidProM 提示，所有方法共享教师、初始化和提示。训练 3000 次迭代，总 batch 为 8，八张 GPU；批评家每步更新，学生每五步更新，因此 1K / 3K 迭代对应 200 / 600 次学生更新。基线包括原版 DMD、只保留时间方差正则的 AVD 与官方门控 avd-official、带回归项并使用教师 rollout 的 avd-full，以及带运动判别器的 dmd + motion GAN。指标为官方提示上的 VBench-1、VBench-2 与动态程度，三训练种子均值，另有 64 人用户研究。第二设置把双向 Wan2.1-T2V-1.3B 自蒸馏到 4 NFE（AnyFlow 协议）；第三设置把 CogVideoX-5B 蒸成双向 4 步学生（49 帧，$480\times 720$）。</p>
+
+<h4>Results</h4>
+<p><strong>RQ1：在继续训练中，TSD 能否避免 DMD 的运动塌缩，并在画质上至少不回退？</strong> 设置即主表的 14B 教师到 1.3B 学生、1K 与 3K 对照。观察：DMD 的 VBench-1 从 $86.43_{\pm 0.61}$ 掉到 $80.82_{\pm 0.62}$（$\Delta=-5.61$），动态程度从 $0.76_{\pm 0.21}$ 掉到 $0.17_{\pm 0.09}$，运动基本消失。TSD-D 的 VBench-1 从 $87.22_{\pm 0.20}$ 到 $86.86_{\pm 0.48}$（$\Delta=-0.36$），动态程度从 $0.99$ 到 $0.85$，且 3K 时每个 TSD-D 种子都高于每个 DMD 种子。TSD-B 的 VBench-2 最高，为 $53.93_{\pm 1.04}$，但 VBench-1 在 3K 为 $84.97$，动态程度 $0.71$，保运动不如 TSD-D。avd-full 与 motion GAN 能减慢塌缩，3K 的 VBench-1 分别为 83.20 与 83.41，仍低于 TSD-D，且判别器多一个可训练网络。下面把主表数字集中列出，便于对照绝对值和相对变化。</p>
+<div class="scroll">
+<table>
+<caption>表 2 主设置：Wan2.1-T2V 14B 教师，1.3B 学生，三种子均值</caption>
+<thead><tr><th>方法</th><th>VBench-1 1K / 3K</th><th>$\Delta$ VB1</th><th>动态程度 1K / 3K</th><th>VBench-2 3K</th></tr></thead>
+<tbody>
+<tr><td>init（step 0）</td><td>84.31 / —</td><td>—</td><td>0.82 / —</td><td>44.87（仅列出论文给出的栏）</td></tr>
+<tr><td>dmd</td><td>$86.43_{\pm 0.61}$ / $80.82_{\pm 0.62}$</td><td>$-5.61$</td><td>$0.76_{\pm 0.21}$ / $0.17_{\pm 0.09}$</td><td>$51.98_{\pm 1.33}$</td></tr>
+<tr><td>avd-full</td><td>$85.12_{\pm 1.40}$ / $83.20_{\pm 1.21}$</td><td>$-1.92$</td><td>$0.97_{\pm 0.02}$ / $0.69_{\pm 0.15}$</td><td>$51.66_{\pm 1.31}$</td></tr>
+<tr><td>dmd + motion GAN</td><td>$86.08_{\pm 0.71}$ / $83.41_{\pm 1.02}$</td><td>$-2.67$</td><td>$0.88_{\pm 0.07}$ / $0.58_{\pm 0.12}$</td><td>$51.87_{\pm 1.14}$</td></tr>
+<tr><td>TSD-B</td><td>$87.00_{\pm 0.42}$ / $84.97_{\pm 1.13}$</td><td>$-2.03$</td><td>$0.98_{\pm 0.02}$ / $0.71_{\pm 0.10}$</td><td>$53.93_{\pm 1.04}$</td></tr>
+<tr><td>TSD-D</td><td>$87.22_{\pm 0.20}$ / $86.86_{\pm 0.48}$</td><td>$-0.36$</td><td>$0.99_{\pm 0.01}$ / $0.85_{\pm 0.05}$</td><td>$52.05_{\pm 1.48}$</td></tr>
+</tbody>
+</table>
+</div>
+<p>解释：TSD 的主收益不是把 1K 的总分再抬很多，而是让继续训练不再用运动换分数。相对最强继续训练对照 motion GAN，TSD-D 在 3K 的 VBench-1 仍高 3.45，动态程度高 0.27；相对自己的 1K，TSD-D 只回退 0.36，DMD 回退 5.61。绝对值上，TSD-D 的 3K 分数与 DMD 最好的 1K 检查点（86.43）大致持平，但用户仍显著更喜欢 TSD-D@3K，说明帧级总分会掩盖运动差异。用户研究把这一点说得更硬：64 名参与者、64 条 VBench-1 提示 $\times$ 2 个种子，TSD-D@3K 对 DMD@1K 的画质 / 运动胜票为 89.1% / 89.8%，对 DMD@3K 为 87.5% / 95.3%，对 avd-official@3K 为 97.7% / 98.4%。它甚至胜过自己的 1K 检查点（73.4% / 71.9%），尽管动态程度更低。对 50 步 14B 教师，非平局胜票约为 45% 与 53%，并不能宣称学生已经超过教师。</p>
+<p><strong>RQ2：这套子空间监督能否换模型族和蒸馏协议，并且组件是否各司其职？</strong> 第二设置中，DMD 在 1.5K 达到 82.70，到 5K 降到 76.90，动态程度 $0.84\to 0.41$；TSD-D 在 5K 保持动态程度 0.91，VBench-1 为 83.62，高于教师 83.06、已发布 rCM 83.13、AVD 81.47，并与 AnyFlow 的 83.54 接近。CogVideoX-5B 上，DMD 从 1K 到 3K 动态程度 $0.38\to 0.21$，VBench-1 从 81.82 到 78.97；TSD-D 在 3K 为动态程度 $0.77_{\pm 0.10}$、VBench-1 $82.95$，另 20 人盲测相对 DMD@1K 的非平局画质 / 运动偏好为 90.4% / 86.9%。消融表明：地板主要保运动，锚主要保保真；把教师偏差也纳入锚会伤动态；没有地板时，两种锚都挡不住塌缩。无批评家的对照在成像质量上从 69.5 掉到 28.1，审美质量从 66.0 掉到 37.1（1K），说明 TSD 不是可以拿掉 DMD 批评家的完整替代。失败边界还包括：TSD-B 在 3K 的动态程度只有 0.71，保运动不如 TSD-D；TSD-D 的 VBench-2（52.05）低于 TSD-B（53.93），两套配置并不是一项指标全面占优。训练墙钟与显存未报，因此效率结论必须限制在“推理图不变”，不能外推到训练更便宜。用户研究还做了分组稳健性检查：所有被测偏好在运动提示半部和质量提示半部都成立，非平局胜票在 69%–100%。这说明结果不只来自动态程度列表上的提示。对 14B 教师的比较则应写低：非平局画质和运动胜票约 45% 与 53%，95% 下限为 34% 与 42%，不能支持“学生已经达到教师”的宣传。最强继续训练对照是 dmd + motion GAN 与 avd-full，它们减慢了塌缩，但没有把动态程度拉回 TSD-D 的 0.85。综合看，失败不是总分不够，而是继续训练会用运动换取短暂的帧级分数；TSD 把这笔账拆开了。</p>
+</div>
+
+<div class="analysis">
+<h4>Efficiency Breakdown</h4>
+<div class="scroll">
+<table>
+<caption>推理侧效率对比。TSD 不改学生结构与步数；未报告的墙钟与显存记为 Not Reported，不以理论 FLOPs 代替。</caption>
+<thead><tr><th>Metric</th><th>Baseline (DMD 学生)</th><th>Proposed (TSD 学生)</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Frames</td><td>81 @ 16 fps（主设置）</td><td>81 @ 16 fps</td><td>相同</td></tr>
+<tr><td>Visual Tokens</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>FLOPs</td><td>Not Reported</td><td>Not Reported</td><td>正文称无额外推理成本</td></tr>
+<tr><td>Latency</td><td>Not Reported</td><td>Not Reported</td><td>正文称无额外推理成本</td></tr>
+<tr><td>Throughput / FPS</td><td>生成设定 16 fps；墙钟未报</td><td>相同设定；墙钟未报</td><td>Not Reported</td></tr>
+<tr><td>GPU Memory</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Accuracy / Quality</td><td>3K VBench-1 $80.82_{\pm 0.62}$；动态程度 0.17</td><td>TSD-D 3K VBench-1 $86.86_{\pm 0.48}$；动态程度 0.85</td><td>总分 +6.04，运动明显保住</td></tr>
+</tbody>
+</table>
+</div>
+<p>训练侧：八卡、总 batch 8、3000 次迭代，学生实际更新 600 次。墙钟和峰值显存未报告，不能把“无推理成本”说成“训练也更便宜”。</p>
+
+<h4>Table / Figure Reading</h4>
+<p>表 2 是必须先看的主对照：同一初始化下，DMD 的动态程度在 3K 塌到 0.17，而 TSD-D 仍有 0.85。表 3 的用户研究比 VBench-1 更适合谈运动，因为作者已经证明冻帧和打乱帧会反向拨动 VBench 维度。表 1 的教师增益则是方法的经验起点：教师并不是对所有时间成分一视同仁。</p>
+
+<h4>Ablation</h4>
+<p>组件按序叠加时，单加 MF 已能在 VBench-1 上接近 avd-official；再加 IA 提升保真；VF+TS 做成 TSD-B，VBench-2 最高；MSW+CRS 做成 TSD-D，VBench-1 最高。用户对“去掉 IA”和“去掉 VF、TS”的预注册标准分别偏向画质和运动，TSD-B 在相应对比中拿到约 73%–77% 的票。完整锚相对均值锚，运动票为 51.8% 对 20.1%，但画质接近打平（35.7% 对 34.1%），与“教师目标不宜写入偏差”一致。</p>
+
+<h4>Claim vs Evidence</h4>
+<p><strong>Authors Claim：</strong>子空间监督能在继续训练中保住运动与保真，且不增加推理成本，并能转到其他模型族。</p>
+<p><strong>Experiments Actually Show：</strong>在 Wan2.1 主设置、1.3B 自蒸馏和 CogVideoX-5B 上，TSD 相对 DMD 明显减轻运动塌缩，用户更偏爱其画质和运动；推理图未改。</p>
+<p><strong>What Is Not Yet Proven：</strong>没有墙钟和显存数字，不能谈部署加速倍数；对学生是否超过 14B 教师，用户票并不支持；无批评家时质量崩溃，TSD 仍依赖 DMD 批评家；与 Causal Self Forcing 等同族方法的直接头对头未做。</p>
+
+<h4>Contribution</h4>
+<p>类型上，这是对少步视频 DMD 的训练监督贡献：把教师知识限制在时间均值，并用单侧地板保护偏差幅度。它解释并缓解的是继续蒸馏中的运动塌缩，而不是再提出一个新的学生结构。</p>
+
+<h4>Limitations</h4>
+<p>作者指出 VBench 不适合单独给运动排名，因此依赖用户研究。额外限制包括：训练成本未量化；超参在主设置上固定后迁移，虽然第二、第三设置可用同一套权重，但不保证普遍；地板是单侧的，过强运动只在用户说明里被计入减分，未必被损失直接惩罚；项目页可用，代码未核实。</p>
+
+<h4>Research Value</h4>
+<p>对 Video Acceleration，它补上了昨天 Causal Self Forcing 没打的另一半：CSF 关心教师在何种历史上打分，TSD 关心学生更新被写进了哪个时间子空间。两者可以拼在同一条少步蒸馏管线上。</p>
+
+<h4>Migration</h4>
+<p>可迁移机制是：把生成轨迹的表示拆成正交的“定常成分 / 变化成分”，教师只锚定前者，后者用单侧下限保护能量，而不是回归教师轨迹。</p>
+<p>最小实验：在已经能复现的 Causal Forcing 或 Self Forcing 学生上，从同一 ODE 初始化分别跑 DMD 与 DMD+IA+MF，训练到会塌缩的步数，比较动态程度和用户或代理运动指标。假设：若教师对偏差的增益明显低于均值，加上均值锚和运动地板应减缓动态程度下跌，且不宜把教师偏差作为回归目标。计算量与原 DMD 同阶，只多几个廉价的子空间统计。碰撞风险高：与 Causal Forcing、Causal Self Forcing、AVD、HorizonFlow 同属少步视频蒸馏族，必须把“正交子空间分工”写清楚。较合适的去处是视频生成或高效推理会议。</p>
+
+<h4>五句总结</h4>
+<p>TSD 把少步视频潜变量拆成时间均值与零和偏差，并证明教师更会保均值、DMD 会收缩偏差。它只用教师锚定外观，用单侧地板保护运动幅度，不抄教师轨迹。主设置上 DMD 在 3K 把动态程度掉到 0.17，TSD-D 仍有 0.85，VBench-1 为 86.86 对 80.82。用户研究以 86%–98% 的胜票支持这一差别，换模型族后方向不变。推理成本没有增加，但墙钟未报，也不能说学生已经超过 14B 教师。</p>
+</div>
+</article>
+
+<article class="paper" data-fulltext="yes" data-id="2611.39628" data-tier="S" id="fact">
+<h3>FACT: Feedback Attribution with Controlled Trajectories for Long-Horizon Artifact Agents</h3>
+<p class="meta">Tier S RL Agent · 2611.39628 · Lecheng Yan（中国科学技术大学 / 南方科技大学）、Jianze Lin（北京师范大学）、Ben Pan（天津大学）、Ruizhe Li（University of Birmingham）、Longyue Wang（Alibaba Group）、Wenxi Li（华东师范大学）、Binwu Wang（中国科学技术大学）、Chenyang Lyu（Alibaba Group）、Guanhua Chen（南方科技大学） · arXiv:2611.39628v1，标注日期 2026-11-29；收录于 Tuesday, 1 December 2026 新公告，昨日候选池未正式化，今日作 BACKFILL 深读 · 未标注会议 · 26 pages · <a href="https://arxiv.org/abs/2611.39628">arXiv</a> · <a href="https://arxiv.org/pdf/2611.39628">PDF</a> · <a href="https://arxiv.org/html/2611.39628">HTML</a> · 代码未核实</p>
+<p><span class="badge">Tier S</span> <span class="badge">RL</span> <span class="badge">Agent</span> <span class="badge">BACKFILL</span></p>
+
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>长程制品智能体要在可持久的工作区里连续调用工具，例如剪一条成片或改一张表，往往走完很多步才拿到对最终成品的评价。PPO、GRPO、GSPO 把优势记在整条轨迹或一组样本上，分不清失败是因为这个动作本身选得差，还是因为工具执行抖动、导出失败把分拉低了。FACT 的做法是：在同一个可恢复工作区里并行走几个备选动作，再用同一份冻结策略把每条分支做到终点，比较它们的最终偏好。这样得到的是针对“承诺了哪个动作”的反事实学分。作者再用这些对照去训练一个动作条件的转移批评家，让普通 rollout 也能估计学分，并用留出对照做校准，只把校准过的动作学分送进 PPO。他们还构建了 LongEditBench，专门测长视频剪辑和后续修改。9B 上完成率已经接近饱和，成品质量提升不大，但强效应方向准确率从 Direct-Q 的 73.3% 提到 92.3%，并在 AgenticVBench 与 SpreadsheetBench 上保持领先。</p>
+
+<h4>Background &amp; Research Gap</h4>
+<p>制品智能体和答题式智能体不同：每一步都会改写时间线、素材引用或工作簿，后面的工具必须读前面留下的状态，用户偏好往往要等成品出来才清楚。一个典型反例是：早期选对了可用片段，但最后导出失败，整条轨迹被打低分；另一个反例是：两个动作从同一工程出发，一个把叙事理顺，一个只做了无效微调，若只用组内相对排序，两者可能因为同一次渲染抖动而被当成差不多。标准 PPO 用回报或批评家优势更新整段动作，GRPO / GSPO 在同题采样组内做相对比较，GRPB 把排序学分做到长程制品工作流，但它们仍然把信号挂在已实现的轨迹、组或分支上，无法把“承诺的动作”和“执行后才显现的状态残差”切开。过程奖励可以加密信号，却常常把执行噪声一并写进中间分。本文要回答的是：能不能在同一可恢复工作区里做受控对照，把动作对终点偏好的期望效应估计出来，再把这个学分转移到普通 rollout，而不是再训练一个容易被黑客的过程奖励模型。</p>
+
+<h4>Core Insight</h4>
+<p>动作学分应当定义成：在同一工作区、同一后续策略下，承诺该动作相对事前基线会如何改变终点偏好；观察到的价值变化还要再拆出执行残差。只要工作区可恢复、后续策略冻结、终点同一，备选动作的对照就会消掉共同历史和共同基线，只留下承诺本身的效应。这个对照不必在每次决策时现场穷举，可以先用来监督一个动作条件的转移批评家，再经留出校准后写入 PPO。</p>
+</div>
+
+<div class="analysis" data-part="method">
+<h4>Method Deep Dive</h4>
+<p>输入是当前交互历史与持久制品状态组成的 $s_t=(h_t,x_t)$，动作 $a_t$ 是一次工具调用。一条完整轨迹为 $\tau=(s_1,a_1,o_1,\ldots,s_T,a_T,o_T,x_{T+1})$，终点制品 $x_{T+1}$ 得到任务内偏好 $R_c(\tau)\in[-1,1]$。FACT 保留 PPO 的裁剪策略更新，但把其中的优势换成受控动作学分。迭代 $m$ 时，行为策略 $\pi=\pi_{\mathrm{old}}^{(m)}$ 在采集和打分期间冻结。</p>
+<p>第一步，定义干预下的动作价值。$\operatorname{do}(a)$ 表示在当前工作区承诺动作 $a$，然后让冻结策略一直做到终点。于是 $Q^{\pi}(s,a)=\mathbb{E}_{\pi}[R_c(\tau)\mid s,\operatorname{do}(a)]$，事前基线 $V^{\pi}(s)=\mathbb{E}_{a'\sim\pi(\cdot\mid s)}[Q^{\pi}(s,a')]$，动作学分为 $A^{\pi}(s,a)=Q^{\pi}(s,a)-V^{\pi}(s)$。它保留了承诺的长程后果，却不把后续执行的一次偶然抖动算进动作本身。</p>
+<p>第二步，用受控分支估计这一学分。系统把工程时间线、素材引用和工具回执恢复到同一工作区，从该状态采样若干备选动作，每个动作重复执行并在同一冻结策略下续写到共同终点。记 $\bar{R}_i(a_{ik})$ 为动作 $a_{ik}$ 多次实现的平均终点分，则候选中心化对照 $\widehat{\Delta}_i(a_{ik},a_{i\ell})=\bar{R}_i(a_{ik})-\bar{R}_i(a_{i\ell})$ 估计 $Q^{\pi}(s_i,a_{ik})-Q^{\pi}(s_i,a_{i\ell})$。共同历史、共同后续策略和共同基线被消掉，剩下的就是承诺差异。</p>
+<p>第三步，把实现的价值变化拆成动作贡献与执行残差：</p>
+$$V^{\pi}(s_{t+1})-V^{\pi}(s_{t})=A_t+\xi_t,\qquad A_t=Q^{\pi}(s_t,a_t)-V^{\pi}(s_t),\qquad \xi_t=V^{\pi}(s_{t+1})-Q^{\pi}(s_t,a_t).$$
+<p>在固定续写策略下 $\mathbb{E}[\xi_t\mid s_t,a_t]=0$。作者把 $A_t$ 称为 Agency，把 $\xi_t$ 称为 Revelation：前者是“选这个工具调用该不该被强化”，后者是“这次执行把状态带去了哪里”。一个反直觉的设计是：只有校准后的 Agency 进入演员更新，Revelation 只用于校准和诊断。若把残差也写进优势，导出失败会再次惩罚一个其实选对了的动作。</p>
+<p>第四步，用分支监督动作条件转移批评家，再把它用到普通 rollout。表示 $z_t=\psi(s_t)$，动作编码 $e(a_t)$ 描述工具、阶段和参数。转移头预测 $(\widehat{o}_t,\widehat{z}_{t+1})=f_{\phi}(z_t,e(a_t))$，价值头给出执行前 $\widehat{Q}_t=g_{\omega}(\widehat{z}_{t+1},\widehat{o}_t)$ 和执行后 $\widehat{V}_t^+=g_{\omega}(z_{t+1},o_t)$，从而 $\widehat{A}_t=\widehat{Q}_t-V_{\psi}(z_t)$、$\widehat{\xi}_t=\widehat{V}_t^+-\widehat{Q}_t$。与 Direct-Q 只回归标量动作价值不同，这里先预测制品转移，再从转移估计学分。集成成员的分歧记为不确定性 $u_t$。</p>
+<p>第五步，按剪辑阶段做可靠性校准，再写入 PPO。阶段 $g\in\{\text{selection},\text{construction},\text{finishing}\}$ 上，用留出对照把 $u_t$ 的误差做成等张映射，得到</p>
+$$\bar{A}_t=\frac{1}{B}\sum_{b=1}^{B}\widehat{A}_{t,b},\qquad w_t=\frac{S_g}{S_g+\operatorname{MSE}_g(u_t)},\qquad\widetilde{A}_t=w_t\bar{A}_t.$$
+<p>留出误差越大，更新越弱。然后只在承诺该动作的工具名和参数标记跨度 $\mathcal{I}_t$ 上，用 $\widetilde{A}_t$ 做 PPO 裁剪更新。工具回执对后续决策可见，但对演员损失掩蔽。每次迭代先冻结行为策略、滞后估计器和校准映射，更新后再刷新轨迹与独立干预批次。</p>
+<p><strong>RL Formulation。</strong>状态是工作区加历史，动作是一次结构化工具调用，策略是 $\pi_\theta(a_t\mid s_t)$，轨迹做到导出后的制品为止。奖励不是逐步环境分，而是终点任务内偏好 $R_c(\tau)$，由相对参照分布的符号偏好期望给出，范围 $[-1,1]$。优势不是 GAE 从逐步奖励反传，而是批评家估计的 Agency $\widetilde{A}_t$。目标仍是带 clip $0.2$ 的 PPO，外加系数为 $0.001$ 的低方差 KL，熵系数为 $0$。信用分配发生在工具名和参数标记跨度，而不是整段思维链。</p>
+<p><strong>Reward Analysis。</strong>奖励来源是任务内比较，属于稀疏、终点、基于规则加模型评判的偏好，而不是学到的过程奖励模型。它可被黑客的方式主要是：只追求合法导出、或在修订里牺牲旧约束去贴新要求。FACT 没有改写奖励本身，而是改写优势的归因；完成门控 $S_{\mathrm{adj}}$ 会把非法导出打成零，从而减轻“交白卷刷完成率”的空间。主观评分仍可能和人类不完全一致，这是奖励对齐风险。</p>
+<p><strong>Training Efficiency。</strong>普通 rollout 为每条提示 4 个样本、最大 50 轮；真正贵的是干预：每个恢复前缀 3 个备选、训练重复 2 次、每次 4 执行 $\times$ 3 续写。这比同预算 GRPO 多出一条对照采集链路。墙钟、总 token 和 GPU 小时正文未系统报告，不能把干预次数直接说成墙钟加速。样本效率上，主实验只用 100 次更新就看到归因和迁移上的差距，但代价是每次更新前要先跑受控分支。</p>
+<p>手算玩具例子。设同一时间线上两个备选剪切 $a_1,a_2$，各续写两次，终点偏好为 $a_1$: $0.40,0.20$（均值为 $0.30$），$a_2$: $0.00,0.10$（均值为 $0.05$）。对照 $\widehat{\Delta}(a_1,a_2)=0.25$。若行为策略在二者上接近均匀，则 $V\approx 0.175$，$A(a_1)\approx 0.125$，$A(a_2)\approx -0.125$。若 $a_1$ 的某次实现因导出失败只得 $0.00$，实现价值变化变差，但残差 $\xi$ 应承担这次失败，不应把 $A(a_1)$ 改写成负。校准若发现该阶段误差很大，还会把写入 PPO 的 $\widetilde{A}$ 再缩小。</p>
+</div>
+
+<div class="analysis" data-part="results">
+<h4>Experiment Setup</h4>
+<p>主实验用 Qwen3.5 的 2B / 4B / 9B 全参数微调，精度 bfloat16，上下文 32,768，提示与回复各最长 16,384，最大 50 轮，工具回执最长 512 token。采样温度 $0.8$、top-$p=0.95$，每条提示 4 条样本，提示批大小 4，vLLM 异步 rollout。优化默认 100 次更新，演员学习率 $1\times 10^{-6}$，PPO clip $0.2$，低方差 KL 系数 $0.001$，熵系数 $0$，策略损失单位是整段工具动作标记。FACT 侧每个恢复前缀采 3 个备选动作，训练重复 2 次、校准重复 4 次，每次执行嵌套 4 次执行 $\times$ 3 次续写；估计器为 3 成员集成，隐宽 128，学习率 $10^{-3}$。主评测是作者构建的 LongEditBench：337 条请求、21 条源视频、84 对初始–追问，目标约为 30 秒保证据剪辑。完成率是合法导出比例，质量是五项 1–5 分的完成门控均值 $S_{\mathrm{adj}}$。对照包括 Terminal / Process / Terminal Rank PPO，以及 GRPO、GSPO 和面向制品工作流的 GRPB。训练、校准与测试源互斥。预算在各方法间对齐，区间按源或任务族聚类自助法计算。</p>
+
+<h4>Results</h4>
+<p><strong>RQ1：受控动作学分能否在主任务上超过轨迹级和组相对方法？</strong> 设置即上节的 LongEditBench 冻结策略评测。观察：9B 上 FACT 的 $S_{\mathrm{adj}}$ 为 2.210，高于最强组相对对照 GSPO 的 2.129 和 GRPB 的 2.099；完成率 98.5%，与 Base 持平，略高于 GSPO 的 97.6%。4B 上 FACT 与 Process PPO 同为最高完成率 98.8%，$S_{\mathrm{adj}}$ 为 2.119，略高于 GSPO 的 2.114。2B 上 FACT 的 $S_{\mathrm{adj}}$ 为 1.975，高于 GRPB 的 1.926，但完成率 93.8% 低于 GRPB 的 95.0%。追问修订 84 对、9B：FACT 的新要求 1.283、Grounding 4.183、修订均分 3.089 均为最高，Joint 为 4.8%，与 GSPO 持平；Preserve 为 3.800，略低于 GRPB 的 3.847。解释：主表质量增益是真实但偏小的，尤其 4B 与 GSPO 几乎咬住；完成率在 9B 已饱和，所以这篇论文更不应该只被读成“又涨了一点 $S_{\mathrm{adj}}$”。更值得看的是：同样预算下，把学分对准承诺动作，至少没有伤害完成率，并在修订的“新要求”上给出更清楚的方向。人工参照视频的 $S_{\mathrm{adj}}$ 为 3.20，仍明显高于所有自动策略，说明任务远未打满。</p>
+<p><strong>RQ2：同一套学分能否迁移到非编辑制品，以及归因是否更忠实？</strong> 设置是把冻结 9B 策略转到 AgenticVBench 的四类制品操作，以及 SpreadsheetBench。观察：AgenticVBench 平均分 FACT 15.2，高于最强对照 GRPB 的 14.3 和 GRPO 的 12.9，装配任务 14.7 对 GRPB 的 12.6 是主要来源；修复上 GRPB 为 15.7，FACT 为 15.3，并未全面领先。SpreadsheetBench 1 官方 Pass@1（2,722 题）上，SFT+FACT 为 32.33，高于 SFT+GRPB 的 30.49 和 SFT+GSPO 的 30.27；SpreadsheetBench 2 的 61 题留出折上，任务准确率所有 RL 方法都是 1.64，Submit 与 GRPB 同为 40.98，优势集中在 Modification（12.37 对 10.34）和 $U_{\mathrm{sheet}}$（26.13 对 25.09）。源留出归因上，9B 强效应方向准确率 FACT 为 92.3%，Direct-Q 为 73.3%；去掉校准后方向准确率掉到 50.0%，选择增益从 0.529 掉到 0.086。4B 冻结审计中，动作效应 MSE 从 Direct-Q 的 0.215 降到 0.099。解释：质量表上的小增益，和归因表上的大间隙，必须分开读。迁移任务上最强对照是 GRPB，FACT 仍领先，但领先幅度同样不算戏剧性；真正支撑“动作学分被估计对了”的，是留出同胞干预，而不是主表那 0.08 的 $S_{\mathrm{adj}}$。</p>
+<p>最强基线要因表而异：LongEditBench 9B 质量表上是 GSPO，迁移表上是 GRPB。最弱环节也很清楚：情境修订的 Joint 只有 4.8%，与 GSPO 持平，Preserve 还略低于 GRPB；2B 完成率被 GRPB 反超。人工审计给出另一条边界：两位编者对 42 例中的 27 例达成一致，一致性为 64.3%；三人参照视频 $S_{\mathrm{adj}}=3.20$，独立三评委与自动评分的 Spearman $\rho=0.62$。也就是说，自动表上的小幅领先，还要放在评分噪声和人类上限之下看。绝对与相对要分开：9B 的 $S_{\mathrm{adj}}$ 相对 GSPO 只高 0.081，相对 Base 高 0.119；方向准确率相对 Direct-Q 却高 19.0 个百分点。训练效率上，正文没有给出可并列的墙钟或 token 账单，因此不能声称 FACT 更省计算，只能说在声明的对齐更新次数下，干预带来的额外采集是换取归因可检验性的成本。失败形态则集中在修订任务：新要求分数仍只有 1.283，说明追问改目标仍然很难，动作学分没有把这一上限抬到接近人工参照。</p>
+</div>
+
+<div class="analysis">
+<h4>Table / Figure Reading</h4>
+<div class="scroll">
+<table>
+<caption>表 1 LongEditBench 主结果（337 条请求；修订为 84 对、仅 9B）</caption>
+<thead><tr><th>方法</th><th>2B Comp. / $S_{\mathrm{adj}}$</th><th>4B Comp. / $S_{\mathrm{adj}}$</th><th>9B Comp. / $S_{\mathrm{adj}}$</th><th>9B Joint / Rev. avg.</th></tr></thead>
+<tbody>
+<tr><td>Base</td><td>91.1 / 1.845</td><td>95.8 / 1.939</td><td>98.5 / 2.091</td><td>2.4 / 2.969</td></tr>
+<tr><td>GSPO（主表最强组相对对照）</td><td>94.1 / 1.776</td><td>98.2 / 2.114</td><td>97.6 / 2.129</td><td>4.8 / 3.054</td></tr>
+<tr><td>GRPB</td><td>95.0 / 1.926</td><td>96.7 / 1.992</td><td>97.6 / 2.099</td><td>3.6 / 2.994</td></tr>
+<tr><td>FACT</td><td>93.8 / 1.975</td><td>98.8 / 2.119</td><td>98.5 / 2.210</td><td>4.8 / 3.089</td></tr>
+</tbody>
+</table>
+</div>
+<p>读表时有两个容易误判的地方。第一，Terminal / Process PPO 在 2B 上甚至把 $S_{\mathrm{adj}}$ 打到低于 Base（1.754、1.739 对 1.845），说明乱给过程信号或把终点优势广播回去，会伤害质量。第二，Joint 只有 4.8%，绝对值很低，作者自己的修订任务仍然很难同时满足新要求和旧约束。</p>
+<div class="scroll">
+<table>
+<caption>表 2 9B 消融与表 3 AgenticVBench（%）</caption>
+<thead><tr><th>变体 / 方法</th><th>$S_{\mathrm{adj}}$ 或 Average</th><th>关键归因或分项</th></tr></thead>
+<tbody>
+<tr><td>Direct-Q</td><td>$S_{\mathrm{adj}}=2.092$</td><td>方向准确率 73.3%；选择增益 0.529</td></tr>
+<tr><td>FACT w/o calibration</td><td>$S_{\mathrm{adj}}=2.110$</td><td>方向准确率 50.0%；选择增益 0.086</td></tr>
+<tr><td>FACT</td><td>$S_{\mathrm{adj}}=2.210$；VBench 平均 15.2</td><td>方向准确率 92.3%；装配 14.7（GRPB 为 12.6）</td></tr>
+<tr><td>GRPB（迁移最强对照）</td><td>VBench 平均 14.3</td><td>修复 15.7，略高于 FACT 的 15.3</td></tr>
+</tbody>
+</table>
+</div>
+<p>图 4 的源留出审计把候选动作放在同一恢复工作区和同一冻结策略下比较。它比主质量表更能直接检验论文主张：估计器是不是在比较“动作效应”，而不是在拟合轨迹噪声。</p>
+
+<h4>Ablation</h4>
+<p>表 2 在共享初始化、干预数据、rollout 预算和优化器的前提下，拆开转移估计器与校准。Direct-Q 换成标量动作价值头后，$S_{\mathrm{adj}}$ 掉到 2.092，方向准确率只有 73.3%。去掉连续学分收缩但保留转移估计器后，效应 MAE 反而最好（0.245 对 FACT 的 0.258），可方向准确率崩到 50.0%，选择增益几乎消失。这说明未校准的估计器可能把幅度拟合得更紧，却在符号和选动作上不可用；校准牺牲一点 MAE，换回可执行的方向。作者还报告嵌套预算：$E$ 次执行与每次 $J$ 次续写的分配会分别影响 $Q$ 与残差的误差，不能只堆总次数。</p>
+
+<h4>Claim vs Evidence</h4>
+<p><strong>Authors Claim：</strong>受控轨迹可以给出更忠实的动作归因，并提升完成调整后的制品质量与情境修订，迁移也同向。</p>
+<p><strong>Experiments Actually Show：</strong>在对齐预算下，FACT 在 LongEditBench 的 $S_{\mathrm{adj}}$、AgenticVBench 平均分和 SpreadsheetBench 1 的 Pass@1 上超过所列对照；留出同胞干预上的方向准确率和跨尺度 MSE 支持“归因更忠实”。</p>
+<p><strong>What Is Not Yet Proven：</strong>主任务质量增益偏小，且 9B 完成率饱和；Joint 与 GSPO 持平；修订 Preserve 未超过 GRPB；人工 $S_{\mathrm{adj}}=3.20$ 仍有明显缺口；任务评审者首次一致性只有 64.3%；更没有证明这套干预协议可以廉价地搬到不可恢复的真实环境。</p>
+
+<h4>Contribution</h4>
+<p>类型上，这是一种把反事实同胞干预写成 PPO 动作学分、再用转移批评家和校准把学分摊到普通 rollout 的方法贡献，并附带 LongEditBench 这一情境修订协议。它解决的是长程制品智能体里“终点反馈无法切开动作与执行”的信用分配问题，而不是再提出一个新的组相对目标。</p>
+
+<h4>Limitations</h4>
+<p>作者承认反馈常为主观偏好、对照依赖可恢复工作区和共享续写策略，干预本身昂贵。额外还要看到：质量表的领先幅度不大；校准是性能关键，去校准后选择增益崩溃；人工一致性与人工参照都说明自动评分仍有噪声；SpreadsheetBench 2 的任务准确率全员 1.64，说明转移收益主要不在“做对题”。代码未核实，复现成本会很高。</p>
+
+<h4>Research Value</h4>
+<p>对 RL for LLM 与 Agent，它把“过程奖励”和“动作效应”分清了：过程分容易把执行噪声写进去，而受控对照给出可检验的 Agency。它和 ProCredit、SuffiCE、LookAheadOPD 同属长程学分族，但信号来源不同——不是验收器进度，也不是摘要兼容性，而是可恢复工作区上的反事实分支。</p>
+
+<h4>Migration</h4>
+<p>可迁移机制是：在状态可恢复的工具环境里，对同一前缀执行同胞动作、共享策略续写、用终点差监督动作批评家，并只用校准后的 Agency 更新策略。</p>
+<p>最小实验：在 AppWorld 或 SpreadsheetBench 一类可回滚环境中，用 Qwen3.5-4B 或同等规模模型，对每个训练前缀保留 3 个同工具备选动作、各 2 次续写；先冻结策略做方向准确率审计，再跑 100 次与 GRPO / GRPB 对齐预算的更新。假设：若工作区可精确恢复，留出方向准确率应明显高于 Direct-Q，且主指标至少不下降。若环境不可回滚，该假设应失败。计算成本主要来自分支执行，约为普通 GRPO 的数倍，需要明确的执行预算。碰撞风险：与 ProCredit、GRPB、GiGPO 的进度/排序学分高度相邻，必须强调“执行残差被单独建模”这一差别。较合适的去处是 RL / Agent 会议的长程信用分配轨道。</p>
+
+<h4>五句总结</h4>
+<p>FACT 把长程制品反馈写成同一工作区上的反事实动作效应，而不是轨迹或组相对优势。它把实现价值变化拆成 Agency 与 Revelation，并且只让校准后的 Agency 进入 PPO。LongEditBench 上质量增益真实但偏小，9B 的 $S_{\mathrm{adj}}$ 为 2.210，对照最强 GSPO 为 2.129。更硬的证据是留出归因：方向准确率 92.3% 对 Direct-Q 的 73.3%，去校准后选择增益几乎消失。要迁移，先确认环境能否按前缀恢复，否则这套对照协议不成立。</p>
+</div>
+</article>
+
+</section>
+
+<section id="sec-a">
+<h2>10. Tier A</h2>
+<details class="paper-fold">
+<summary>MiRA: A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents · Tier A · 2611.39550 · RL / Agent</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.39550" data-tier="A" id="mira">
+<h3>A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents（MiRA）</h3>
+<p class="meta">Tier A RL Agent · 2611.39550 · Taiyi Wang、Sian Gooding、Florian Hartmann、Oriana Riva、Edward Grefenstette（Google DeepMind） · 36 pages · 收录于 Tuesday, 1 December 2026 新公告，昨日候选池未正式化，今日作 BACKFILL · 未标注会议 · <a href="https://arxiv.org/abs/2611.39550">arXiv</a> · <a href="https://arxiv.org/pdf/2611.39550">PDF</a> · <a href="https://arxiv.org/html/2611.39550">HTML</a> · 代码未核实</p>
+<p><span class="badge">Tier A</span> <span class="badge">RL</span> <span class="badge">Agent</span> <span class="badge">BACKFILL</span></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>网页智能体的强化学习常常只有终点对错，中间一长串点击和填写得不到学分，于是策略会在半途卡住，或过早退出。MiRA 先生成一组经过校验、大致单调的子目标，作为从初始状态到终点奖励之间的进度路标；再训练一个势函数批评家，把相邻状态的势差写成稠密奖励，用经典的 potential-based reward shaping 来塑形，而不改变最优策略。从 Gemma3-12B 的 SFT 初始化出发，WebArena-Lite 的 Pass@1 从 WebRL 同骨干的 35.1% 做到 43.0%，也超过此前开源最佳 Llama3.1-8B + WebRL 的 38.8%。完整 812 题 WebArena 上为 30.4%，对同设置 WebRL 的 24.0% 高 6.4 个百分点。</p>
+<h4>Background &amp; Gap</h4>
+<p>WebArena 一类任务有严格的过程依赖：要先找到项目再加成员，中途走错页就很难补救。终点 Outcome Reward Model 只在最后给分，GRPO 或普通演员–批评家会把成功或失败广播到整条轨迹。一个具体失败是：智能体已经进入正确页面，却不调用退出，或在中途重复同一动作。WebRL、DigiRL 说明开源模型靠 RL 可以超过不少闭源系统，但它们仍主要依赖稀疏结局。需要的是可校准的中间进度，而不是再训一个容易漂移的过程奖励模型。</p>
+<h4>Core Insight</h4>
+<p>如果子目标能在初始状态与终点之间给出近似单调的进度，那么势函数差就是合法的稠密奖励：它不改最优策略，却能把“走到了第几座里程碑”写进优势。关键是进度要经过校验，并且势批评家与结局批评家要解耦，避免把塑形信号和成功预测缠在一起。</p>
+<h4>Pipeline</h4>
+<p>先为任务生成子目标序列，并用校验器检查其单调性与覆盖；再让智能体在网页上执行。状态是当前观察、历史动作与已完成子目标，动作是点击、输入、导航或退出。奖励由终点 ORM 加上势差 $F(s,s')=\gamma\Phi(s')-\Phi(s)$ 组成。势批评家 $P_\psi$ 用监督进度回归训练，结局价值仍单独估计，优势采用混合 TD–Monte-Carlo 目标，主回归用 MSE 而不是直接 KL。训练是多阶段课程，回放缓冲按困惑度区间过滤。</p>
+<p><strong>RL Formulation / Reward / Efficiency。</strong>策略在网页动作空间上更新，轨迹到退出或失败为止，折扣 $0.9$，演员与批评家学习率 $1\times 10^{-6}$，势批评家 $2\times 10^{-5}$、3 个 epoch。奖励是稀疏终点加稠密势差，势函数来自学到的进度，黑客风险在于生成虚假子目标或在错误页面“完成”里程碑，因此作者强调子目标校验。推理侧中位输入 token 为 82k、动作 11 步，与 WebRL 的 86k / 12 步接近，没有靠更长思考换分。墙钟与 GPU 小时未报告。</p>
+<p><strong>Agent Architecture / State / Long-Horizon。</strong>架构是带里程碑检查的网页执行器，状态包含页面观察和子目标进度。WebArena 任务通常是十几步而非千步，Lite 上中位约 11 个动作；全文 812 题上 30.4% 说明更长、更杂的任务仍难，不能外推到 100 或 1000 步。失败会沿过程依赖传播：第一座子目标停住，后面的势差也给不出正确方向；消融里去掉势批评家后成功率停在约 35%，与稀疏 RL 饱和点接近。</p>
+<h4>Experiment Setup 与主要结果</h4>
+<p>主评测是 WebArena-Lite 的 Pass@1，骨干为 Gemma3-12B，对照包括 GPT-4-Turbo 17.6%、GPT-4o 13.9%、Gemini-2.5-Pro 23.0%，以及同初始化的 SFT 30.9%、DigiRL 33.3%、WebRL 35.1%。MiRA 为 43.0%：Reddit 73.7、Gitlab 56.7、CMS 54.3、Map 30.8、OSS 28.9。第二项比较是完整 WebArena 与换骨干：812 题上 SFT / WebRL / MiRA 为 18.8% / 24.0% / 30.4%；Llama3.1-8B 的 Lite 上 MiRA 为 $41.2_{\pm 1.2}$，WebRL 为 $38.8_{\pm 1.1}$。训练从约 31% 爬到 43%，无子目标塑形的 RL 约停在 35%。去掉混合 TD–MC 时早期会掉到约 25%，后期约 37%；改用 KL 约 33%。Map 站点与同骨干 WebRL 打平，均为 30.8%，说明里程碑不是对所有域都有增量。回放过滤中，中等困惑度区间成功率为 36.4%，过高或过低都更差。</p>
+<div class="scroll">
+<table>
+<caption>表 1 WebArena-Lite Pass@1（%）。同初始化对照是 Gemma3 + WebRL。</caption>
+<thead><tr><th>方法</th><th>Reddit</th><th>Gitlab</th><th>CMS</th><th>Map</th><th>OSS</th><th>Avg.</th></tr></thead>
+<tbody>
+<tr><td>Gemini-2.5-Pro</td><td>31.6</td><td>30.0</td><td>34.3</td><td>15.4</td><td>13.3</td><td>23.0</td></tr>
+<tr><td>Llama3.1 + WebRL（8B，此前开源最佳）</td><td>68.4</td><td>36.7</td><td>51.4</td><td>15.4</td><td>40.0</td><td>38.8</td></tr>
+<tr><td>Gemma3 + WebRL（12B）</td><td>68.4</td><td>43.3</td><td>40.0</td><td>30.8</td><td>20.0</td><td>35.1</td></tr>
+<tr><td>Gemma3 + MiRA（12B）</td><td>73.7</td><td>56.7</td><td>54.3</td><td>30.8</td><td>28.9</td><td>43.0</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Contribution / Limitation / Value / Migration</h4>
+<p>贡献是把经过校验的子目标进度写成势函数塑形，并证明要与结局批评家解耦。局限是：主增量来自 WebArena 家族，作者也写明不能当成跨环境迁移；Map 无增益；OSS 上 28.9% 仍低于 Llama3.1+WebRL 的 40.0%；子目标由模型生成，校验失败会直接污染奖励；代码未核实。它与 12-01 早晨 BACKFILL 的 ProCredit 撞车：二者都给长程智能体密集进度，但 ProCredit 重跑可验证验收器，MiRA 用生成子目标和学到的势函数，信号来源不同。最小实验：在 WebArena-Lite 的单一站点上，比较“仅 ORM”“未校验子目标塑形”和“校验后势差”，看成功率与中途卡住比例。图 6 还显示，训练前期完成概率堆在前两座子目标上，到 Phase 6 才出现沿时间轴的对角梯度，说明收益来自把子目标串起来，而不是单点成功率偶然升高。这也对应作者的失败分析：稀疏 RL 常常停在错误页面或中途重复，而校验后的里程碑把这些中间状态变成可学习的进度。Pass@k 在 $k=2,8$ 时仍领先约 7.5–7.9 个百分点，不是只靠 Pass@1 的一次幸运。Worth Deep Reading: YES，但正式深读时必须对着 ProCredit 写清差别。</p>
+</div>
+</article>
+
+</details>
+<details class="paper-fold">
+<summary>StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation · Tier A · 2611.40451 · Agent / Video</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.40451" data-tier="A" id="statestream">
+<h3>StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation</h3>
+<p class="meta">Tier A Agent Video · 2611.40451 · Junwei Zhou、Yuyao Zhang、Yu-Wing Tai（Dartmouth College） · 23 pages, 15 figures · 收录于 Tuesday, 1 December 2026 新公告，昨日候选池未正式化，今日作 BACKFILL · 未标注会议 · <a href="https://arxiv.org/abs/2611.40451">arXiv</a> · <a href="https://arxiv.org/pdf/2611.40451">PDF</a> · <a href="https://arxiv.org/html/2611.40451">HTML</a> · 项目页 <a href="https://colezwhy.github.io/statestream-page">colezwhy.github.io/statestream-page</a> · 代码未核实</p>
+<p><span class="badge">Tier A</span> <span class="badge">Agent</span> <span class="badge">Video</span> <span class="badge">BACKFILL</span></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>交互式长视频不只是把画面接下去，还要听懂“刚才那个人把杯子放下后，再让他走到窗边”这类依赖历史的指令，并把效果留在后续帧里。StateStream 不训练视频生成器，而是在冻结的流式生成器上套一个智能体：用持久的世界状态程序解释指令并规划有依赖的步骤，用实体索引的视觉记忆做局部改写，再对生成帧做反馈检查，确认变化被画面接受后才进入下一步或写入记忆。它在 Self-Forcing 与 LongLive 两个骨干上评测。LongLive 上基础交互成功率从 26.34% 升到 50.00%，条件任务从 10.68% 升到 45.63%，60 秒续写从 24.24% 升到 52.27%；画质指标总体持平或略升。代价是平均执行时间从 141.6 秒增到 168.9 秒。</p>
+<h4>Background &amp; Gap</h4>
+<p>现有长视频工作更强调跨时段的视觉一致性，对交互的处理往往是改写提示或检索记忆。一个失败例子是：用户先让角色拿起杯子，再要求“把它放下再开门”，提示改写可能只执行了后半句，或把已经结束的动作再演一遍。另一类失败是条件交互：只有当某事件发生才应触发的动作被提前执行。需要把“请求的状态变化”和“画面已经接受的证据”分开，否则记忆会写入并未发生的事件，错误会沿后续提示传播。</p>
+<h4>Core Insight</h4>
+<p>把世界状态做成生成器外部的程序化记忆，让规划、局部视觉读写和帧级确认共用同一份状态。生成器仍然只负责画，智能体负责决定何时改条件、改哪一块记忆、何时进入下一步。</p>
+<h4>Pipeline</h4>
+<p>World-State Planning 维护持久状态程序，解析依赖历史的提示，并生成带动作依赖的执行计划。State-Guided Memory Control 把持久文本条件和实体索引的视觉参考对齐，只在相关区域做局部修订。Feedback-Guided Execution 按块检查生成帧，确认阈值 0.7，连续 $K=2$ 次通过才把结果视为已接受；未确认则等待或在时限后标记未验证。块长度为 3 个潜帧（0.75 秒）。</p>
+<p><strong>Agent Architecture / State / Long-Horizon / Failure Propagation。</strong>这是训练免费的外部智能体加冻结生成器。状态包括状态程序、实体视觉参考和已确认事件。评测含 60 秒续写与配对交互，比单次短提示更接近长程，但仍不是 100 或 1000 步工具调用意义上的长程，证据只支持分钟级视频交互。失败会传播：若某步未被确认却写入记忆，后续依赖提示会在错误世界上规划；消融去掉执行计划后，条件任务 ISR 从 45.63% 掉到 30.10%，说明依赖结构一丢，长程条件最受伤。剩余失败包括状态回退、外观漂移和实体复制。</p>
+<h4>Experiment Setup 与主要结果</h4>
+<p>对照包括 TempAct、IAMFlow、MemFlow、SlotMemory、LongLive-RAG、LLM rewriter，以及骨干本身的 Self-Forcing 与 LongLive。第一项比较是交互成功率：StateStream (LL) 基础 ISR 50.00，对 LongLive 26.34、对 LLM rewriter 36.64；条件 ISR 45.63，对 LongLive 10.68；配对执行 / 保持为 20.83 / 12.50。StateStream (SF) 基础 ISR 48.85，对 Self-Forcing 24.81，方向一致。第二项比较是画质与代价：VBench 风格指标上 StateStream (LL) 的 IQ 为 74.46，对 LongLive 的 73.14，动态程度 30.41 对 21.02；用户研究的执行 / 保持 / 画质 / 连贯为 3.84 / 4.06 / 3.86 / 3.66，保持项明显高于 LLM rewriter 的 3.58。执行时间 168.9 秒对 LongLive 141.6 秒，约慢 19%。去掉状态引导记忆后，基础 ISR 43.89，重复率从 13.33% 升到 24.32%；去掉反馈执行后，条件 ISR 掉到 40.78。</p>
+<div class="scroll">
+<table>
+<caption>效率与质量。墙钟来自 70 条 Basic 场景均值；FLOPs 与显存未报告。</caption>
+<thead><tr><th>Metric</th><th>Baseline (LongLive)</th><th>Proposed (StateStream LL)</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Frames / 流式块</td><td>3 潜帧 / 0.75 s 块</td><td>相同</td><td>相同</td></tr>
+<tr><td>Visual Tokens</td><td>共享/窗/实体 KV 为 3/12/3 潜帧</td><td>另存实体区域 $3m_e$ 个 K/V</td><td>记忆随实体增加</td></tr>
+<tr><td>FLOPs</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Latency / 执行时间</td><td>141.6 s / 视频</td><td>168.9 s / 视频</td><td>+27.3 s（约 +19%）</td></tr>
+<tr><td>Throughput / FPS</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>GPU Memory</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Accuracy / Quality</td><td>基础 ISR 26.34；IQ 73.14</td><td>基础 ISR 50.00；IQ 74.46</td><td>交互大幅提升，画质持平略升</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Contribution / Limitation / Value / Migration</h4>
+<p>贡献是一套训练免费的世界状态智能体，把交互式长视频的规划、局部记忆和帧级确认连在一起。局限是：更慢；显存与 FLOPs 未报；冻结生成器无法从失败中学习；失败仍有回退和复制；评测协议由作者提出，跨论文比较需谨慎。它对 Video×Agent 有迁移价值：不必为每次交互微调生成器，但要接受检查循环的墙钟开销。最小实验：在 LongLive 或 Self-Forcing 上只加“帧级确认再写记忆”，看条件任务 ISR 与重复率是否同向变化。需要强调：这不是视频加速论文。交互成功率大约翻倍，但单视频执行更慢，视觉 token 还会随实体条目增长。若目标是降延迟，它不该排到 TSD 或 Causal Self Forcing 前面；若目标是让冻结生成器听懂有依赖的交互，它提供了一条可复用的外部状态回路。用户研究的保持分 4.06 是所有对照里最高的，和 60 秒续写 ISR 的提升方向一致，说明收益不只出现在自动 ISR 上。画质没有成为牺牲品，这是它和许多靠检索或重写提示的方法不同的地方。Worth Deep Reading: YES，尤其是若要做可交互世界模型，而不只是少步加速。</p>
+</div>
+</article>
+
+</details>
+</section>
+
+<section id="sec-b">
+<h2>11. Tier B</h2>
+<details class="paper-fold">
+<summary>H-Search: How Harnesses Reshape Agentic Search · Tier B · 2611.39796 · Agent / RL</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.39796" data-tier="B" id="hsearch">
+<h3>How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search（H-Search）</h3>
+<p class="meta">Tier B Agent RL · 2611.39796 · Jiayuan Wang、Kaikai Wang、Weijun Huang 等（Ant Group、福州大学、西北工业大学、上海交通大学） · 收录于 Tuesday, 1 December 2026 新公告，昨日候选池未正式化，今日作 BACKFILL · <a href="https://arxiv.org/abs/2611.39796">arXiv</a> · <a href="https://arxiv.org/pdf/2611.39796">PDF</a> · <a href="https://arxiv.org/html/2611.39796">HTML</a> · 代码未核实</p>
+<p><span class="badge">Tier B</span> <span class="badge">Agent</span> <span class="badge">RL</span> <span class="badge">BACKFILL</span></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>智能体搜索要跨多轮积累证据，但底层语言模型每次调用是无状态的。若只靠把对话历史越叠越长，早期证据会被冲掉，结局奖励又无法纠正中间的错查或重复查询。H-Search 把搜索做成有状态的编排：每一步模型只看到当前结构化状态，跨轮依赖由状态转移保存；再在这个决策单元上做 harness-grounded on-policy self-distillation（OPSD），让一份能看见证据覆盖和可否结束的冻结教师，沿学生轨迹给 token 级指导。推理时学生不再使用特权信息。Qwen3.6-27B 上，五个 Wikipedia 开放域基准的平均召回达到 79.8%，比同骨干最强对照 FrugalRAG 高 11.2 个百分点。</p>
+<h4>Background 与核心方法</h4>
+<p>传统做法是把历史拼接进上下文，再用结局监督做后训练。H-Search 的状态包含查询计划、候选池、已选证据、阅读情况和控制阶段，工具包括规划、检索、Grep、阅读、选择、充分性判断和结束，工具集合由当前状态约束。OPSD 用带特权信息的教师分布 $q_{t,\ell}$ 对学生 $p_{t,\ell}$ 做 token 级 KL，只在有效决策步上计损失。训练用 AdamW、学习率 $1\times 10^{-5}$、LoRA 16/32。</p>
+<h4>Experiment / Main Finding</h4>
+<p>相对 FrugalRAG 同骨干，多跳上的增益最大：HotpotQA 与 MuSiQue 各 +11.0，2Wiki +27.0，三套平均从 62.9% 到 79.3%；TriviaQA 从 72.5% 到 79.2%，NQ 仅从 81.7% 到 82.0%。H-Search 不训练时平均召回已是 76.3%，加 GRPO 到 77.6%，加 OPSD 到 79.8%。把 OPSD 接到 FrugalRAG 上只再涨 0.84 个百分点，接到 H-Search 上涨 3.50，说明编排和训练是互补的。更大模型对照上，Search-R1 的 GLM5.2 为 72%，仍低于 27B 的 H-Search-OPSD；把 H-Search 套到 GLM5.2 可达 83.1%。</p>
+<h4>Contribution / Limitation / Why It Matters</h4>
+<p>贡献是把“状态化编排”和“决策级在策略蒸馏”绑成同一接口。局限是：主指标是文档召回而非最终答题准确率；特权教师依赖证据覆盖标注；代码未核实。它说明长程搜索不必把全部历史塞回无状态模型，状态本身可以同时服务执行和监督。与 SuffiCE、FrontierSD 同属“给中间决策局部监督”的家族，但对象是检索状态而不是摘要或错误前沿。为什么值得看：它把“把历史拼回去”和“在状态上做决策级监督”做了对照，并且用同一骨干证明编排本身已经贡献大部分召回，训练是在高起点上再加 3.5 个点，而不是从弱基线刷分。连接上，它与长视频记忆智能体、工具调用智能体共享同一个问题：跨轮状态应该显式存，还是隐式写进上下文。潜在用途是把显式证据状态迁到需要多轮工具调用的调研智能体。</p>
+</div>
+</article>
+
+</details>
+</section>
+
+<section id="sec-ideas">
+<h2>12. Idea Mining</h2>
+<p>以下是可做的实验假设，不是论文结论。今日有四条跨轨道想法；若与已有正式论文撞车，会在碰撞检测中展开。</p>
+
+<h3>Idea 1 · 把 TSD 的子空间地板接到 Causal Self Forcing 的少步学生上</h3>
+<p><strong>Inspiration：</strong>昨日 CSF 让 Diffusion Forcing 教师在高噪声历史上为学生打分；今日 TSD 证明普通 DMD 会收缩时间偏差。二者尚未头对头，更没有组合。</p>
+<p><strong>Research Gap：</strong>因果教师校准解决的是“打分历史是否漂移”，子空间监督解决的是“更新写进了哪个成分”。只做其中一项，仍可能在继续训练中丢掉运动。</p>
+<p><strong>Hypothesis：</strong>在同一 Causal Forcing 初始化上，CSF 打分加上 TSD 的均值锚与运动地板，3K 时的动态程度应高于单用 CSF 或单用 TSD，且不应明显伤害 VBench-1。</p>
+<p><strong>Proposed Method：</strong>保留 CSF 的教师历史协议，只在学生损失上加 IA 与单侧 MF/VF；对照组分别为原 CSF、原 TSD-D 和 DMD。</p>
+<p><strong>Minimum Viable Experiment：</strong>Wan2.1 1.3B 学生、81 帧、4 步，训练到 3K，三种子。模型与数据沿用 TSD 主设置。Baseline 为 DMD、CSF、TSD-D。指标为动态程度、VBench-1 和至少小规模两两用户偏好。预期贡献是弄清两刀是否正交。新颖性 ★★★★☆，可行性 ★★★★☆，计算成本 ★★★★☆（需多条 8 卡蒸馏）。风险是两项叠加后运动过强或闪烁。碰撞风险高，必须相对 CSF 与 TSD 报告增量。Best Venue：视频生成 / 高效推理会议。</p>
+
+<h3>Idea 2 · 用 FACT 的 Agency / Revelation 拆分，审计网页智能体的进度奖励</h3>
+<p><strong>Inspiration：</strong>MiRA 与 ProCredit 都给长程智能体稠密进度，但它们很少把“动作选对了、环境却抖了”单独估计出来。</p>
+<p><strong>Research Gap：</strong>网页或 GUI 环境若有可恢复快照，就可以做同胞动作对照；若没有，进度奖励可能把执行噪声写进优势。</p>
+<p><strong>Hypothesis：</strong>在可回滚的 Web / App 环境中，用 FACT 式对照估计的动作符号，与 MiRA 势差或 ProCredit 验收进度的符号会出现系统分歧，分歧主要出现在工具返回异常的步骤。</p>
+<p><strong>Proposed Method：</strong>对同一前缀执行 3 个备选动作并共享策略续写，比较三种学分与留出方向准确率，再只把校准 Agency 写入 PPO。</p>
+<p><strong>Minimum Viable Experiment：</strong>AppWorld 或可回滚的 WebArena 子集，4B–8B 策略，100 次更新。Baseline 为 GRPO、ProCredit / 势函数塑形。指标为任务成功率、留出方向准确率和“执行异常步”上的学分符号一致性。预期贡献是给进度奖励做一次可证伪的审计。新颖性 ★★★★☆，可行性 ★★★☆☆，计算成本 ★★★★☆（分支执行贵）。风险是许多网页环境不可精确恢复，假设会直接失败。碰撞风险高（ProCredit、MiRA、GRPB）。Best Venue：Agent RL 会议。</p>
+
+<h3>Idea 3 · 把 StateStream 的“确认后再写记忆”迁到长视频理解智能体</h3>
+<p><strong>Inspiration：</strong>StateStream 区分请求变化与已接受视觉证据；H-Search 用显式证据状态做搜索。长视频问答同样会把未确认的观察写入记忆。</p>
+<p><strong>Research Gap：</strong>现有长视频记忆智能体（候选池中的 BiFocal、ReViM 一类）常把检索到的帧直接写入共享存储，缺少“画面是否真的支持这条记忆”的确认门。</p>
+<p><strong>Hypothesis：</strong>在 EOV-Bench 或同类长视频问答上，只有当视觉检查连续通过才写入记忆，多证据问题的准确率应上升，幻觉记忆导致的错误应下降，延迟会增加。</p>
+<p><strong>Proposed Method：</strong>为记忆写入加一个类似 $K=2$ 的确认门，未确认条目只进入候选区，不参与后续推理。</p>
+<p><strong>Minimum Viable Experiment：</strong>冻结一个视频 LLM，只改记忆写入规则，在 EOV-Bench 或一个长视频 QA 子集上比较。Baseline 为无门的记忆智能体。指标为准确率、错误记忆率和每次问题的延迟。预期贡献是把交互视频里的确认回路迁到理解侧。新颖性 ★★★☆☆，可行性 ★★★★☆，计算成本 ★★★☆☆。风险是确认器本身会引入偏差。碰撞风险中等。Best Venue：多模态 / Agent 会议。</p>
+
+<h3>Idea 4 · 用校验后的环境进度替换 MiRA 中生成的子目标</h3>
+<p><strong>Inspiration：</strong>MiRA 的势函数依赖生成子目标；ProCredit 的进度来自可验证验收器。两者还没有在同一 Web 环境里换信号源。</p>
+<p><strong>Research Gap：</strong>生成子目标在 Map 站点没有增益，可能就是校验不足或目标不可验证。</p>
+<p><strong>Hypothesis：</strong>若把势函数的进度目标换成环境可检验的验收检查，Map 或过程依赖强的站点成功率应高于生成子目标版本，而在难以写验收器的开放浏览站点上可能持平或变差。</p>
+<p><strong>Proposed Method：</strong>保持 MiRA 的解耦势批评家和混合 TD–MC，只替换进度定义。</p>
+<p><strong>Minimum Viable Experiment：</strong>WebArena-Lite 的 Gitlab / CMS / Map，Gemma 或 Qwen 7B–12B。Baseline 为 WebRL 与原版 MiRA。指标为站点成功率和中途卡住率。新颖性 ★★★☆☆，可行性 ★★★★☆，计算成本 ★★★★☆。碰撞风险高。Best Venue：Agent 会议。</p>
+</section>
+
+<section id="sec-collision">
+<h2>13. Collision Detection</h2>
+
+<p><strong>⚠️ Collision Warning · TSD vs Causal Self Forcing / Causal Forcing / AVD / HorizonFlow。</strong>已解决：少步视频蒸馏和 DMD 坍缩问题已被多篇工作触及；TSD 甚至从 Causal Forcing 的 ODE 检查点初始化，并沿用其 DMD 方向。重叠：都在少步学生上改训练监督，而不改推理图。剩余缺口：CSF 处理教师历史与分布匹配，TSD 处理时间子空间分工，二者的组合增量仍未知。如何差异化：必须报告对 CSF / AVD 的附加消融，而不能只打 DMD。是否继续：可以继续，但只能作为组合或更细的机制分析，不宜写成全新范式。</p>
+
+<p><strong>⚠️ Collision Warning · FACT vs ProCredit / GRPB / GiGPO / SAEPO / SuffiCE。</strong>已解决：长程智能体的中间学分已有验收进度、排序学分、稀疏特征对比和摘要兼容性等多条路线。重叠：FACT 同样针对终点奖励无法给中间动作定位的问题。剩余缺口：它显式拆出执行残差，并用可恢复工作区上的同胞干预做留出审计，这是进度法不一定覆盖的。如何差异化：强调 Agency 对 Revelation，以及干预协议的可检验性；不要把主表那 0.08 的 $S_{\mathrm{adj}}$ 说成质变。是否继续：值得作为归因工具继续，但论文定位应避免“又一个进度 RL”。</p>
+
+<p><strong>⚠️ Collision Warning · MiRA vs ProCredit。</strong>已解决：用里程碑或验收进度给 Web / 应用智能体塑形。重叠：稠密进度 + 长程 Web 智能体。剩余缺口：信号源不同，一个是生成子目标加势函数，一个是重跑验收器；Map 站点无增益说明生成子目标并非普遍有效。如何差异化：换信号源或做失败模式对照。是否继续：若只重复“加进度就涨点”，不必继续；若做信号审计，可以继续。</p>
+
+<p><strong>⚠️ Collision Warning · H-Search / StateStream 与 OPD、记忆智能体家族。</strong>LookAheadOPD、Progress-Aware OPD（候选池 2611.40952）和 H-Search 的 OPSD 都在用教师或进度调制在策略蒸馏；StateStream 与 Semantic Forcing、MemFlow、SlotMemory 都在做长视频状态保持。剩余缺口分别是“状态化编排是否让蒸馏更有效”以及“确认门是否减少虚假记忆”。今日不把 VideoRSI 再正式化，以免与昨日 CineCoder 重复：二者都是代码到视频的可验证自改进，VideoRSI 更强调程序级 4D 校验。</p>
+</section>
+
+<section id="sec-reading">
+<h2>14. Reading Priority</h2>
+<ul>
+<li><strong>READ NOW · TSD：</strong>方法 3.2–3.4，表 2 的 1K/3K 动态程度，表 3 用户研究，以及“完整锚会伤运动”的消融。</li>
+<li><strong>READ NOW · FACT：</strong>公式 (4)(5)，表 2 去校准后选择增益崩溃，图 4 / 表 E 的留出归因；把表 1 当作次要证据。</li>
+<li><strong>READ THIS WEEK · MiRA 与 StateStream：</strong>前者对照 ProCredit 读势函数与消融；后者看执行计划消融和 19% 的额外墙钟。</li>
+<li><strong>SAVE · H-Search、EOV-Bench、Semantic Forcing、BiFocal、时间戳压缩：</strong>机制清楚但与今日正式论文或昨日条目相邻，按需再深读。</li>
+<li><strong>SKIP ·</strong>普通基准刷分、与已正式化论文高度重复且无新机制审计的同质工作；今日候选池中无需要抬到正式分析的 Unlearning 论文。</li>
+</ul>
+</section>
+
+<section id="sec-watch">
+<h2>15. Candidate Watchlist</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.38004">EOV-Bench（2611.38004）</a> · cs.CV · 4,337 道开放题、54.3 小时视频，强调证据优先的长程流式理解评测。适合作为 Idea 3 的实验床，本身是基准不是新方法，故未正式化。</li>
+<li><a href="https://arxiv.org/abs/2611.38151">VideoRSI（2611.38151）</a> · cs.CV · 程序级 4D 校验驱动代码到视频的自改进，Qwen3.8-27B 导演的 CIA 为 52.6，对照 Video-Coder 43.8，并接近 GPT-6.1 的 51.7。与昨日 CineCoder 高度碰撞，今日只作观察。</li>
+<li><a href="https://arxiv.org/abs/2611.41909">Semantic Forcing（2611.41909）</a> · cs.CV · 流式交互视频里用高层语义演化约束跨事件转换。与 Causal Self Forcing、StateStream 同族，适合对照“语义规划 vs 世界状态程序”。</li>
+<li><a href="https://arxiv.org/abs/2611.39242">BiFocal（2611.39242）</a> · cs.MA / cs.CV · 长视频推理的局部–全局记忆多智能体。若做确认后再写记忆，它是自然基线。</li>
+<li><a href="https://arxiv.org/abs/2611.40952">Progress-Aware OPD / $\Delta$-OPD（2611.40952）</a> · cs.LG · 指出标准 OPD 会在低进度状态上继续模仿教师。与昨日 LookAheadOPD、今日 H-Search 的 OPSD 直接相邻。</li>
+<li><a href="https://arxiv.org/abs/2611.38688">StreamDLM（2611.38688）</a> · cs.CV · 用块扩散语言模型做流式视频理解，目标是低延迟并行回应。属于高效视频理解，可与 ReSQue、TSD 分开放在推理侧。</li>
+<li><a href="https://arxiv.org/abs/2611.41777">From Overhead to Memory（2611.41777）</a> · cs.CV · 把视觉证据折进时间戳，做流式视频 LLM 的时间感知 token 压缩。与昨日 ReSQue 都在压缩流式 KV，需对照后再决定是否深读。</li>
+<li><a href="https://arxiv.org/abs/2611.40215">Memento（2611.40215）</a> · cs.CV · 把中间状态写进像素缓存，以缓解视频生成中的长程推理塌缩。和 TSD 的“偏差塌缩”不是同一现象，但同属长程生成记忆。</li>
+</ul>
+</section>
+
+<section id="sec-stats">
+<h2>16. 今日统计</h2>
+<ul>
+<li>Candidate Pool：42（均为昨日周二新公告候选池遗留，已去重并排除 11-23 至 12-01 已正式化条目）</li>
+<li>Formal Papers：5</li>
+<li>RL：3（FACT、MiRA、H-Search）</li>
+<li>Agent / Multi-Agent：4（FACT、MiRA、StateStream、H-Search）</li>
+<li>Video Acceleration：1（TSD；StateStream 计入 Agent / 交互视频，不计入加速）</li>
+<li>Unlearning：0</li>
+<li>Other formal：0</li>
+<li>Tier S / A / B：2 / 2 / 1</li>
+</ul>
+<p>周三批次若在本报告发出后切换，应另写正式版，本文件保留为 BACKFILL 底稿。</p>
+</section>
+
+<section id="sec-sources">
+<h2>17. Sources / Links</h2>
+<ul>
+<li>主页面：<a href="https://arxiv.org/list/cs.LG/new">cs.LG/new</a> 及 cs.AI、cs.CL、cs.CV、cs.MA、cs.RO、cs.DC、eess.IV、cs.MM 的 /new 轮询日志见 <code>work-2026-12-02/lists/poll_log.txt</code></li>
+<li>TSD：<a href="https://arxiv.org/abs/2611.39940">abs</a> · <a href="https://ingra14m.github.io/TSD-website/">project</a></li>
+<li>FACT：<a href="https://arxiv.org/abs/2611.39628">abs</a></li>
+<li>MiRA：<a href="https://arxiv.org/abs/2611.39550">abs</a></li>
+<li>StateStream：<a href="https://arxiv.org/abs/2611.40451">abs</a> · <a href="https://colezwhy.github.io/statestream-page">project</a></li>
+<li>H-Search：<a href="https://arxiv.org/abs/2611.39796">abs</a></li>
+<li>排除与冷却：SuffiCE 2611.41420、CSF 2611.38678、ProCAP 2611.37624、ZenAttention 2611.35314、ViCARD 2611.33437、SPARC 2611.34064、SPLICE 2611.34777、PURA 2611.34521、Learning What vs How 2611.31427、SAEPO 2611.29936、SOAR 2611.27639，以及 12-01 正式与早晨 BACKFILL 全部正式条目。</li>
+</ul>
+</section>
+
+<section id="sec-audit">
+<h2>18. Depth Audit</h2>
+<p class="evidence">以下字数由程序统计：只计分析段落中的汉字（U+4E00–U+9FFF），不含标题、表格、元信息、链接与公式。审计结果将在 <code>render_math.py</code> 与 <code>audit.py</code> 运行后写入。</p>
+<div id="audit-table-placeholder">
+
+<table>
+<caption>程序化深度审计（汉字统计不含标题、表格、元信息、链接与公式）</caption>
+<thead>
+<tr><th>arXiv</th><th>Tier</th><th>Body CJK</th><th>Method</th><th>Experiments+Results</th><th>Tables</th><th>Numeric groups</th><th>Full text</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>2611.39940 TSD</td><td>S</td><td>3642</td><td>1062</td><td>926</td><td>2</td><td>142</td><td>yes</td><td class="pass">PASS（3500–5000 / Method ≥1000 / Results ≥900）</td></tr>
+<tr><td>2611.39628 FACT</td><td>S</td><td>4096</td><td>1157</td><td>980</td><td>2</td><td>113</td><td>yes</td><td class="pass">PASS</td></tr>
+<tr><td>2611.39550 MiRA</td><td>A</td><td>1268</td><td>—</td><td>—</td><td>1</td><td>62</td><td>yes</td><td class="pass">PASS（1200–2000）</td></tr>
+<tr><td>2611.40451 StateStream</td><td>A</td><td>1209</td><td>—</td><td>—</td><td>1</td><td>43</td><td>yes</td><td class="pass">PASS</td></tr>
+<tr><td>2611.39796 H-Search</td><td>B</td><td>675</td><td>—</td><td>—</td><td>0</td><td>28</td><td>yes</td><td class="pass">PASS（650–1100）</td></tr>
+</tbody>
+</table>
+<p>render_math.py：converted=195，failed=0，remaining_delims=0，exit 0。audit.py：all_pass=true，tier_s_pass=true，missing_sections=[]。未完成项：无。语料为 BACKFILL，正式 HTML 仅在 09:35 轮询确认周三批次仍未出现后写入官方路径。</p>
+
+</div>
+</section>
+
+<section id="sec-pool">
+<h2>Candidate Pool（42）</h2>
+<p class="evidence">全部条目来自 2026-12-01 周二新公告候选池中未被正式化的论文，按昨日评分从高到低。带 S/A/B 标记者为今日 BACKFILL 正式分析。</p>
+<ul class="pool">
+<li><a href="https://arxiv.org/abs/2611.38004">2611.38004</a> EOV-Bench: An Evidence-Oriented Benchmark for Long-Horizon Streaming Video Understanding <span class="evidence">[Agent, VideoAcc, Reasoning] Zelin Dai, Jianqin Liu, Meiling Tao, Yang Yang, Peng Wang</span></li><li><a href="https://arxiv.org/abs/2611.40451">2611.40451</a> StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation <strong>[A]</strong> <span class="evidence">[Agent, VideoAcc, Reasoning] Junwei Zhou, Yuyao Zhang, Yu-Wing Tai</span></li><li><a href="https://arxiv.org/abs/2611.39628">2611.39628</a> FACT: Feedback Attribution with Controlled Trajectories for Long-Horizon Artifact Agents <strong>[S]</strong> <span class="evidence">[RL, Agent] Lecheng Yan, Jianze Lin, Ben Pan, Ruizhe Li, Longyue Wang, Wenxi Li, Binwu Wang, Chenyang Lyu, Guanhua Chen</span></li><li><a href="https://arxiv.org/abs/2611.39423">2611.39423</a> Online World-Model-Boosted Planning for Multi-Agent Quadruped Soccer <span class="evidence">[RL, Agent, Multimodal] Hanzhong Zhong, Dongjie Zhu, Yu Chen, Xiang Li</span></li><li><a href="https://arxiv.org/abs/2611.39550">2611.39550</a> A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents <strong>[A]</strong> <span class="evidence">[RL, Agent, Reasoning] Taiyi Wang, Sian Gooding, Florian Hartmann, Oriana Riva, Edward Grefenstette</span></li><li><a href="https://arxiv.org/abs/2611.39242">2611.39242</a> BiFocal: Self-Evolving Local-Global Memory Agents for Long-Video Reasoning <span class="evidence">[Agent, VideoAcc, Reasoning] Jiangwen Dong, Hao Lan, Wanyu Lin</span></li><li><a href="https://arxiv.org/abs/2611.38151">2611.38151</a> VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation <span class="evidence">[Agent, VideoAcc] Cheng Chen, Yi Tan, Tianrun Chen, Qi Guo, Xinyao Liao, Deyi Ji, Qi Zhu, Lanyun Zhu, Keyu Wen, Zhenshan Tan, Guosheng Lin</span></li><li><a href="https://arxiv.org/abs/2611.38015">2611.38015</a> Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards <span class="evidence">[RL, Agent, EffInf, Multimodal] Pengyu Dai, Hongruixuan Chen, Junjue Wang, Jian Song, Yafei Ou, Yuzeng Chen, Junshi Xia, Naoto Yokoya</span></li><li><a href="https://arxiv.org/abs/2611.41757">2611.41757</a> WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation <span class="evidence">[RL, Agent] Chengzhi Wang, Yuke Zhao, Zanyang Huang, Zeyu Zhang, Shiyuan Zhang, Weijie Wang, Akide Liu, Jiasheng Tang, Yinghao Yu, B</span></li><li><a href="https://arxiv.org/abs/2611.41909">2611.41909</a> Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation <span class="evidence">[Agent, VideoAcc, Reasoning] Xu He, Runqi Wang, Hejia Chen, Jiaming Zhang, Haoxian Zhang, Songlin Tang, Changyuan Zheng, Yifan Xu, Minghong Cai, Liya</span></li><li><a href="https://arxiv.org/abs/2611.39004">2611.39004</a> TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training <span class="evidence">[RL, Agent] Bowen Dong, Zeru Shi, Qifan Wang, Ruixiang Tang</span></li><li><a href="https://arxiv.org/abs/2611.38571">2611.38571</a> SLAI T-Rex-V2: Full-Stack Post-Training, RL Infrastructure, and Agentic Modeling for Operations Research on Ascend SuperPOD <span class="evidence">[RL, Agent] SLAI AI Training Platform Team, Xuhui Chen, Sihang Chen, Tianxiang Fang, Wenlong Jin, Weiyan Kong, Jiajun Liu, Zhengxuan</span></li><li><a href="https://arxiv.org/abs/2611.40817">2611.40817</a> CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning <span class="evidence">[RL, Agent, Reasoning] Qize Yu, Hanzhen Zhang, Yue Chen, Jiarui Lu, Tianxing Chen, Siqiao Huang, Wenxuan Song, Minghua He, Yuran Wang, Junbo Ni</span></li><li><a href="https://arxiv.org/abs/2611.38688">2611.38688</a> StreamDLM: Streaming Video Understanding with Diffusion Large Language Model <span class="evidence">[Agent, VideoAcc, Multimodal] Zifeng Wang, Jiangtao Wu, Junkun Chen, Jiacong Fang, Jingyi Liu, Haojie Zheng, Kaiqi Liu, Peixuan Zhang, Si Li, Boxin Sh</span></li><li><a href="https://arxiv.org/abs/2611.39755">2611.39755</a> Multi-Agent System for Orchestrating Retrieval and Multimodal Reasoning in Cloud Environments <span class="evidence">[Agent, Reasoning, Multimodal] Shuo Yang, Xinran Zheng, Jinfeng Xu, Jinze Li, Zewei Liu, Edith C. H. Ngai</span></li><li><a href="https://arxiv.org/abs/2611.41695">2611.41695</a> Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World <span class="evidence">[Agent, VideoAcc, Multimodal] Runyu Chen, Peiwei Lin, Gaohui Liang, Li Luo, Liang Fan, Rongxin Gao, Xiaotong Tu, Yue Huang, Yuzhi Huang, Xinghao Ding,</span></li><li><a href="https://arxiv.org/abs/2611.38629">2611.38629</a> JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference <span class="evidence">[Agent, VideoAcc, EffInf] Zijian Wen, Liangkun Chen, Jiamin Cao, Ennan Zhai, Songjun Huang, Xu Chen, Xiaoxi Zhang</span></li><li><a href="https://arxiv.org/abs/2611.39796">2611.39796</a> How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search <strong>[B]</strong> <span class="evidence">[RL, Agent, Reasoning, EffInf] Jiayuan Wang, Kaikai Wang, Weijun Huang, Jingkai Shao, Chen Shu, Xiaowen Zhang, Sutong Wang, Qingshi Zhou, Chen Yao, Shi</span></li><li><a href="https://arxiv.org/abs/2611.39838">2611.39838</a> Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights <span class="evidence">[RL, EffInf] Wei Chow, XiuYu Zhang, Yuxiang Wei, Bo Chen, Yingshuo Wang, Xian Sun, Yifei Dong, Xuan Zhang, Meng Chu, Pengyu Li, Xin L</span></li><li><a href="https://arxiv.org/abs/2611.39061">2611.39061</a> Do Self-Improving Vision-Language Agents Really Learn to See? Diagnosing and Mitigating Evidence Drift <span class="evidence">[RL, Agent, Multimodal] Ruinan Jin, Gexin Huang, Jiaqi Liu, Qiong Zhang, Xiaoxiao Li</span></li><li><a href="https://arxiv.org/abs/2611.38744">2611.38744</a> ReViM: Rethinking the Memory Lifecycle through Associative Memory and Experience Learning for Agentic Long Video Understanding <span class="evidence">[Agent, VideoAcc, Reasoning, Multimodal] Junbo Wang, Yuhao Qin, Yuke Li, Yining Zhu</span></li><li><a href="https://arxiv.org/abs/2611.39940">2611.39940</a> TSD: Few-Step Video Diffusion with Temporal Subspace Distillation <strong>[S]</strong> <span class="evidence">[VideoAcc, EffInf] Ziyi Yang, Yi-Hua Huang, Chirui Chang, Xiaojuan Qi, Guandao Yang</span></li><li><a href="https://arxiv.org/abs/2611.40952">2611.40952</a> Progress-Aware On-Policy Distillation for Multimodal Agents <span class="evidence">[RL, Agent, Reasoning, EffInf, Multimodal] Meng Yang, Rongxue Li, Shurui Li, Hao Zhou, Yongliang Tao, Lulu Hu, Bin Yang, Zhao Xu, Weihua Luo, Bowen Xu</span></li><li><a href="https://arxiv.org/abs/2611.40215">2611.40215</a> Memento: Long-Horizon Reasoning in Video Generation by Writing States into Pixels <span class="evidence">[Agent, VideoAcc, Reasoning] Minghao Tian, Yifei Wang, Feng Wang, Chen Wei, Alan Yuille</span></li><li><a href="https://arxiv.org/abs/2611.39100">2611.39100</a> VideoVera: Verifiable Process Reward for Video Reasoning <span class="evidence">[RL, Reasoning, Multimodal] Yiling Ma, Chuhan Li, Xin Eric Wang, Ming-Hsuan Yang</span></li><li><a href="https://arxiv.org/abs/2611.40290">2611.40290</a> RECAST: Training-Based Recursive Self-Improvement in VideoLLM <span class="evidence">[Agent, VideoAcc, Reasoning] Weijie Zhu, Yuzhe Zhang, Siyi Guo, Anzhi Lv, Hanyu Fu, Tianyi Ding, Feiran Liu, Rongpeng Zhu, Xin Wei, Zhiyu Lin, Hongbo</span></li><li><a href="https://arxiv.org/abs/2611.39870">2611.39870</a> MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents <span class="evidence">[RL, Agent, Reasoning, EffInf] Changsheng Zhao, Ernie Chang, Zechun Liu, Dylan R. Ashley, Matteo Paltenghi, Vikas Chandra, Yangyang Shi, Raghuraman Kri</span></li><li><a href="https://arxiv.org/abs/2611.39306">2611.39306</a> RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory <span class="evidence">[Agent, EffInf, Multimodal] Zhikai Wang, Yuhang Peng, Jingzhi Huang, Yuhao Wu, Yutong Du, Xiaoji Zheng, Jiaru Zhong, Yi Wang, Jiangtao Gong</span></li><li><a href="https://arxiv.org/abs/2611.38572">2611.38572</a> AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding <span class="evidence">[VideoAcc, EffInf] Soohyun Cha, Jungi Lee, Jaewoong Sim</span></li><li><a href="https://arxiv.org/abs/2611.41777">2611.41777</a> From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs <span class="evidence">[VideoAcc, EffInf] Jiaqi Li, Guangming Wang, Shuntian Zheng, Xiaoman Lu, Hoang Hai Pham, Shuyan Zhang, Yue Wen, Yixian Shen, Yongbo Chen, S</span></li><li><a href="https://arxiv.org/abs/2611.38108">2611.38108</a> StateForge: Synthesizing Verifiable Long-Horizon Data for Tool-Using Agents via State-Change Supervision <span class="evidence">[RL, Agent] Wenlong Fei, Gangtao Xin, Chengyu Shen, Jiawei Li, Yedi Hu, Jingren Zhang, Hao Jiang, Chong Chen, Yang Gao</span></li><li><a href="https://arxiv.org/abs/2611.38107">2611.38107</a> Weaving 3D Physics and Property Models on a Self-Improving Molecular Loom <span class="evidence">[RL, Agent] Shangqian Chen, Guojiang Zhao, Zeng Yu, Jiankun Wang, Hongshuai Wang, Zhifeng Gao, Linfeng Zhang</span></li><li><a href="https://arxiv.org/abs/2611.38593">2611.38593</a> Proximity over Strength in On-Policy Distillation: Evidence from Teacher Swaps in Code and Math <span class="evidence">[RL, Reasoning, EffInf] Zhiyuan Ma</span></li><li><a href="https://arxiv.org/abs/2611.40255">2611.40255</a> MATCHA: Bridging the Gap between Sample and Wall-Clock Efficiency in Model-Based Multi-Agent Reinforcement Learning <span class="evidence">[RL, Agent] Jianing Ye, Yang Zhang, Xiu Yuan, Buzhao Liu, David Park, Qihan Liu, Chongjie Zhang</span></li><li><a href="https://arxiv.org/abs/2611.40402">2611.40402</a> Visual Evidence Prototype-Guided Policy Optimization for Visual Reasoning <span class="evidence">[RL, Reasoning, Multimodal] Wenyi Xiao, Xinchi Xu, Cong Qian, Zexin Hu, Leilei Gan, Fei Wu</span></li><li><a href="https://arxiv.org/abs/2611.39553">2611.39553</a> AWAM-0: Agentic World Action Model for Embodied Intelligence <span class="evidence">[Agent, Reasoning, Multimodal] Ruiqi Song, Baiyong Ding, Shimin Shu, Chenming Zhang, Ruilin Wang, Dujun Nie, Yuanhui Huang, Lei Fan, Yuchen Li, Wenzhao</span></li><li><a href="https://arxiv.org/abs/2611.38931">2611.38931</a> Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning <span class="evidence">[RL, Reasoning] Kien Do, Tu Nguyen, Vu-An Hoang, Cuong Pham, Trung Le, Khoat Than, Dieu Hoang Vu, Tuc Nguyen</span></li><li><a href="https://arxiv.org/abs/2611.41000">2611.41000</a> Abstractions for Scaling Reinforcement Learning in JAX <span class="evidence">[RL, Agent, Multimodal] Noah Farr</span></li><li><a href="https://arxiv.org/abs/2611.41252">2611.41252</a> ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing <span class="evidence">[RL, Agent, Multimodal] Xiaowen Chang, Haoming Xu, Yiqi Deng, Yaqing Xu, Xiurui Guo, Wenchao Xue, Jiafeng Xu, Hao Dong</span></li><li><a href="https://arxiv.org/abs/2611.41138">2611.41138</a> VidSum-R1: Optimizing Video-to-Video Summarization with GRPO <span class="evidence">[RL, VideoAcc] Andreas Goulas, Evlampios Apostolidis, Vasileios Mezaris, Ioannis Patras</span></li><li><a href="https://arxiv.org/abs/2611.40301">2611.40301</a> ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding <span class="evidence">[VideoAcc, EffInf, Multimodal] Ziyang Ma, Zihong Zhang, Lefei Zhang, Baoyuan Qi, Zuchao Li</span></li><li><a href="https://arxiv.org/abs/2611.39968">2611.39968</a> Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop <span class="evidence">[Agent, Reasoning] Tanmay Sah, Dolly Sah, Harshul Jain, Tanya Sah, Saroj Pradhan</span></li>
+</ul>
+</section>
+
+<footer>
+<p>Daily AI Research Radar &amp; Idea Miner · 2026-12-02 Asia/Shanghai · BACKFILL · 本页自包含，公式渲染为 MathML。</p>
+</footer>
+</main>
+</body>
+</html>

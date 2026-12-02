@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Daily AI Research Radar — 2026-12-01</title>
+<style>
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f4;color:#172b3a;font:17px/1.95 system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1100px;margin:auto;padding:32px 40px;background:#fff}header{border-bottom:5px solid #127b83;padding-bottom:25px}h1{font-size:39px;line-height:1.3}h2{margin-top:55px;border-bottom:2px solid #d4e6e9;padding-bottom:10px}h3{margin-top:30px}h4{font-size:18px;color:#176b72}a{color:#086a9b;text-underline-offset:3px}p{margin:15px 0}nav{background:#eef6f7;padding:20px;border-radius:10px}nav a{display:inline-block;margin:3px 10px}.kicker,.meta{font-size:14px;color:#4e6470}.badge{display:inline-block;padding:2px 9px;border-radius:4px;background:#dff1ec;color:#0b6552}.notice{border-left:5px solid #c28b20;background:#fff8e7;padding:14px 20px}.paper{border:1px solid #ccdadf;border-radius:10px;padding:25px;margin:25px 0}.paper h3{margin-top:0}.analysis p{text-align:justify}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;margin:20px 0}th,td{border:1px solid #cedbe0;padding:10px;vertical-align:top}th{background:#edf5f6}details>summary{cursor:pointer;font-weight:bold;padding:15px;background:#edf5f6}.pass{color:#0a7358}.fail{color:#a52c25}.evidence{font-size:14px;color:#45616d}footer{border-top:1px solid #ccdade;font-size:14px;margin-top:40px}code{word-break:break-all}.scroll{overflow-x:auto}@media(max-width:700px){main{padding:20px 16px}.paper{padding:15px}h1{font-size:29px}table{font-size:12px}}@media print{body{background:white}main{max-width:none}.paper{break-inside:auto}nav{display:none}}
+.math-display{margin:1.2em 0;overflow-x:auto;text-align:center}
+.math{font-style:normal}
+details.paper-fold{border:1px solid #ccdadf;border-radius:10px;margin:25px 0;background:#fff}
+details.paper-fold>summary{list-style:none}
+details.paper-fold article.paper{border:none;margin:0}
+ul.pool{column-count:1;padding-left:1.2em}
+ul.pool li{margin:0.4em 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:#eef6f7;padding:12px;border-radius:8px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#127b83}
+
+
+</style>
+<style>math{font-size:1.08em}.math-display{overflow-x:auto;margin:.8em 0;text-align:center}.math-display math{display:block}code.tex{color:#b45309}</style></head>
+<body>
+<main>
+<header id="sec-header">
+<p class="kicker">Daily AI Research Radar &amp; Idea Miner · Asia/Shanghai</p>
+<h1>每日 AI 研究雷达 · 2026-12-01（周二）</h1>
+<p class="meta">BACKFILL 报告。10:18 Asia/Shanghai 对 arxiv.org <code>/list/{cs.LG,cs.AI,cs.CL,cs.CV,cs.MA}/new</code> 的无缓存抓取仍显示 <strong>Showing new listings for Monday, 30 November 2026</strong>，周二 12-01 新公告尚未切换。按简报 4.3，本报告不以周一 11-30 已正式收录论文为今日新发现，而是从该批次未展开工作、以及最近 1–3 个月且有重要修订的论文中重新精读后选出。公式使用 LaTeX 定界符，并由 <code>render_math.py</code> 转为页面内 MathML。</p>
+</header>
+
+<nav id="toc">
+<strong>目录</strong> ·
+<a href="#sec-exec">执行摘要</a>
+<a href="#sec-important">今日最重要</a>
+<a href="#sec-top3">Top 3</a>
+<a href="#sec-top5">Top 5</a>
+<a href="#sec-rl">RL</a>
+<a href="#sec-agent">Agent</a>
+<a href="#sec-video">Video Acceleration</a>
+<a href="#sec-s">Tier S</a>
+<a href="#sec-a">Tier A</a>
+<a href="#sec-b">Tier B</a>
+<a href="#sec-ideas">Idea Mining</a>
+<a href="#sec-collision">Collision</a>
+<a href="#sec-reading">阅读优先级</a>
+<a href="#sec-watch">Watchlist</a>
+<a href="#sec-stats">统计</a>
+<a href="#sec-sources">来源</a>
+<a href="#sec-audit">Depth Audit</a>
+<a href="#sec-pool">Candidate Pool</a>
+</nav>
+
+<section id="sec-exec">
+<h2>2. Executive Summary</h2>
+<div class="statgrid">
+<div class="stat"><b>48</b>Candidate Pool</div>
+<div class="stat"><b>6</b>Formal Papers</div>
+<div class="stat"><b>4</b>RL</div>
+<div class="stat"><b>3</b>Agent / Multi-Agent</div>
+<div class="stat"><b>2</b>Video Acceleration</div>
+<div class="stat"><b>0</b>Unlearning</div>
+<div class="stat"><b>0</b>Other formal</div>
+<div class="stat"><b>2 / 2 / 2</b>Tier S / A / B</div>
+</div>
+<p>今日主语料不是 Tuesday, 1 December 2026 新公告，而是明确标注的 BACKFILL。三条主线里，RL 与 Agent 的 clearest 机制来自可验证进度与续值校准：ProCredit（2609.27532，v4，11-27 修订）把任务验收检查重跑成中间进度，并用未折扣的回合级学分解决全失败组没有梯度的问题；ConCal（2610.37195，v2）则在不增加 rollout 的前提下共享续值。Agent 线还有 MemRSI（2611.36706），把记忆政策与学习挽具做成必须通过继续学习才能接受的递归共演化。Video Acceleration 线由 Draft Forcing（2611.30328，v2）给出块级推测解码的端到端倍速，以及 SANA-Video 2.5（2611.37711）给出少步音视频生成在 GB200 上的墙钟数字。CoDance（2611.36916）是视频生成上的耦合物理 RL，计入 RL 而非加速。所有正式论文均重新阅读正文，未复制以往未展开句子。</p>
+</section>
+
+<section id="sec-important">
+<h2>3. Today's Most Important Paper</h2>
+<p><strong>ProCredit（2609.27532）</strong>。它直接打在当前最拥挤、也最有生产力的问题上：长程工具智能体只有结局奖励时，全失败组没有梯度，失败轨迹无法按接近程度排序，推进任务的回合和查询回合共享学分。与近一周依赖裁判模型的 ProCAP、SPLICE、ViCARD 不同，ProCredit 重跑任务自带的验收检查，进度与结局一样可验证。主结果在 Qwen3.5 三个尺寸的 AppWorld 上都给出了最高 TGC，4B 相对最强结局基线约高 4.1 个百分点；消融把增益定位在“记在发生变化的那一回合”，而不是把最终进度加进轨迹分数。最值得先看 Method 第 3.3 节、Table 1 与 Table 3，以及关于 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 的长度税讨论。</p>
+</section>
+
+<section id="sec-top3">
+<h2>4. Top 3 必读</h2>
+<ol>
+<li><a href="#procredit">ProCredit</a>：可验证进度的两级学分，以及为什么不要用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>。</li>
+<li><a href="#draftforcing">Draft Forcing</a>：目标特征引导的草稿加在线特征验证器，默认 1.57 倍端到端加速、VBench 总分几乎不掉。</li>
+<li><a href="#concal">ConCal</a>：不增加采样、只在批内共享并递归校准续值，ALFWorld / WebShop 上超过 GiGPO 与 GraphGPO。</li>
+</ol>
+</section>
+
+<section id="sec-top5">
+<h2>5. Top 5</h2>
+<ol>
+<li>ProCredit（2609.27532）</li>
+<li>Draft Forcing（2611.30328）</li>
+<li>ConCal（2610.37195）</li>
+<li>MemRSI（2611.36706）</li>
+<li>SANA-Video 2.5（2611.37711）</li>
+</ol>
+<p>CoDance 作为物理一致性向的视频 RL 进入正式 Tier B，但今日排序低于两条有清晰墙钟或完成率主表的加速/学分工作。</p>
+</section>
+
+<section id="sec-rl">
+<h2>6. RL Highlights</h2>
+<p>BACKFILL 里最重要的 RL 进展不是又一个新的组相对目标，而是两类“把已经存在的信号用好”的校正。ProCredit 把验收检查写成势能差，让全失败组也有非零学分，并给出折扣会引入长度税的证据。ConCal 认为 GiGPO 式共享状态上的比较仍然受单次续值方差之害，于是按到来转移匹配访问、混合池均值并反向递归。MemRSI 把 SC-GRPO 放在共享记忆状态上的会话级比较，而不是一条超长多会话 rollout。CoDance 则把物理反馈同时回传给推理器与生成器。这些工作与 ProCAP、SPLICE、CARE-OPD、ViCARD、SPRM 连续撞题，但机制并不相同，详见 Collision。</p>
+</section>
+
+<section id="sec-agent">
+<h2>7. Agent / Multi-Agent Highlights</h2>
+<p>Agent 线与 RL 高度重叠。ProCredit 针对跨应用工具任务（AppWorld、ToolSandbox），强调中间状态可执行检查。MemRSI 针对长期个性化记忆：分层银行、来源链接，以及只有验证变好才接受的挽具修订。ConCal 在 ALFWorld、WebShop 和视觉 Sokoban 上表明，长程动作价值可以用批内共享续值变得更稳。候选池里还有 VideoNPC、Token-Level Credit Assignment、What to Reinforce 等未展开工作，放入 Watchlist。</p>
+</section>
+
+<section id="sec-video">
+<h2>8. Video Acceleration Highlights</h2>
+<p>Draft Forcing 把推测解码做成“跟目标轨迹走”的草稿加特征空间门控：14B Self-Forcing 上默认 1.63 倍 DiT、1.57 倍端到端，激进设置 2.02 / 1.89 倍，并能与 KV 压缩相加。SANA-Video 2.5 走另一条路：少步蒸馏加内核融合，短片设置下 8 步 5.0 秒、4 步 2.9 秒，15 秒 1344×768 带音频的部署可到 9.0 秒甚至 4.7 秒。必须坚持用墙钟而不是理论 FLOPs：Draft Forcing 的端到端倍速低于 DiT 倍速，SANA 的短片时延和 15 秒部署时延也不是同一张表。CoDance 不计入本条加速统计。</p>
+</section>
+
+<section id="sec-s">
+<h2>9. Tier S</h2>
+<article class="paper" data-fulltext="yes" data-id="2609.27532" data-tier="S" id="procredit">
+<h3>ProCredit: From Outcome Rewards to Progress Credit in Agentic Reinforcement Learning</h3>
+<p class="meta"><span class="badge">Tier S</span> <span class="badge">RL</span> <span class="badge">Agent</span> <span class="badge">BACKFILL</span> · 2609.27532 · Ming Ma（中国科学院神经科学研究所 / 中国科学院大学）；Yi Zhu、Yiran Zhong、Feida Zhu、Pengkun Jiao、Steven Hoi（阿里巴巴通义实验室）；Chonghan Liu（UCLA）；Qichao Wang、Yanhao Jia（南洋理工大学）；Tianming Yang（中国科学院神经科学研究所） · 投稿 2026-09-23，本报告依据 2026-11-27 的 v4 · 未标注会议 · <a href="https://arxiv.org/abs/2609.27532">arXiv</a> · <a href="https://arxiv.org/pdf/2609.27532">PDF</a> · <a href="https://arxiv.org/html/2609.27532">HTML</a> · <a href="https://github.com/MBJinX/ProCredit">GitHub</a> · <a href="https://mbjinx.github.io/procredit_web/">Project</a></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>长程工具智能体要连续改环境，成败只看最终状态。标准做法是同一任务采样一组轨迹，只给 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 的结局奖励，再用 GRPO 做组内标准化。于是三种信息被丢掉：一组全失败时优势全是 0，更新没有梯度；同样失败的轨迹里，完成一半和什么都没做拿同样的负优势；推进任务的回合和只查询环境的回合共享同一个优势。ProCredit 的观察是：决定成败的验收检查也可以在中间状态上重跑，进度和结局一样可验证，不必再训一个过程奖励模型。它在每个工具执行回合后重跑检查，把通过比例记为进度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mi>t</mi></msub></mrow></math></span>，用变化量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 作为回合奖励；再用轨迹总分比较同题尝试，用从该回合起还剩多少进度给回合赋分。从 Qwen3.5-4B/9B/35B-A3B 出发，在 AppWorld 两个测试集上任务完成率都最高，4B 的 Test-Normal TGC 比最强结局基线高 4.1 个百分点；消融说明，只把最终进度加进轨迹分数并不够，增益来自把进度记在真正发生变化的那一回合。</p>
+<h4>Background &amp; Research Gap</h4>
+<p>语言智能体处理跨应用的长程请求时，往往要通过几十次工具调用逐步改环境，直到最终状态满足用户要求。论文用一个闹钟任务说明：用户要求把起床闹钟改早，并关掉其余闹钟。验收是一组可执行检查，例如起床闹钟是否已是指定时间、Gym 和 Work 闹钟是否已关闭。这类任务通常被写成部分可观察马尔可夫决策过程：模型只看见历史与观察，完整状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow></math></span> 只在训练时用于验证。常见训练配方是带可验证奖励的强化学习（RLVR）：为同一任务采样多条轨迹，给终端结局奖励，并在组内比较，如 GRPO、RLOO、DAPO。它已被用到搜索、工具使用和跨应用任务，但把整次尝试压成一个数会丢掉三类信号。第一，全失败组里每个优势都是 0，该任务在这一轮更新中没有梯度。第二，混合组里，完成一半任务的失败轨迹和毫无进展的失败轨迹拿到同样的负优势。第三，推进任务的回合与只查询环境的回合共享优势。前两项丢失的是“做了多少”，第三项丢失的是“何时做的”。</p>
+<p>已有工作用两种方式补中间信号。一种把比较单位从轨迹细化到步骤，如 GiGPO、SALT，但信号仍只来自最终成功，而且两条轨迹只能在到达同一状态的步骤上比较。另一种另训模型估计中间奖励，信号是估计值而不是环境里验证过的量。本文指出：已经用来判定成功的验收检查，也可以在中间状态上运行，进度与结局一样可验证，也不需要单独的奖励模型。这与近期全失败组与学分分配家族（SPLICE、ProCAP、CARE-OPD、ViCARD）处在同一问题域，但机制不同：ProCredit 不依赖裁判模型打分，而是重跑任务自带的检查。</p>
+<h4>Core Insight</h4>
+<p>核心洞察是：验收检查在中间状态上给出的进度，是和结局奖励同质的可验证量。把它写成势能差 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 之后，轨迹总分 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mi>T</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 只依赖初末进度，因此在可解任务上成功轨迹仍严格高于任何失败轨迹，最优政策集合保持不变；真正起作用的是回合级项：当 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时，相邻回合的学分差恰好等于该回合的进度奖励，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span>。查询回合的奖励为 0，因而与下一回合拿同样学分；改对一个检查的回合则比后续回合多拿恰好 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span>。这个倾斜不依赖成功或失败，所以全失败组仍然有信号，也不要求另一条轨迹到达同一状态。</p>
+</div>
+<div class="analysis" data-part="method">
+<h4>Method Deep Dive</h4>
+<p>输入是任务 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 与可见历史 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span>。政策采样动作 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>t</mi></msub><mi>&#x0007E;</mi><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo>&#x02223;</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，环境进入状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow></math></span> 并返回观察 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>o</mi><mi>t</mi></msub></mrow></math></span>。尝试在模型宣布完成或达到回合上限 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 时结束，实际长度为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span>，环境给出结局奖励 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>。同一任务上采样的轨迹组记为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D4A2;</mi><mi>g</mi></msub></mrow></math></span>。GRPO 把结局奖励在组内标准化得到轨迹优势</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mo>mean</mo><mrow><mi>j</mi><mo>&#x02208;</mo><msub><mi>&#x1D4A2;</mi><mi>g</mi></msub></mrow></msub><msub><mi>R</mi><mi>j</mi></msub></mrow><mrow><msub><mo>std</mo><mrow><mi>j</mi><mo>&#x02208;</mo><msub><mi>&#x1D4A2;</mi><mi>g</mi></msub></mrow></msub><msub><mi>R</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mi>&#x003F5;</mi></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>再对每个生成 token 用裁剪重要性比更新政策；GRPO 让一条轨迹里的每个回合都用同一个 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub></mrow></math></span>。本文跟随 LOOP 去掉 KL 项，损失对所有生成 token 取平均，并且不把工具返回纳入损失。</p>
+<p>任务验收由可执行检查集合 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D49E;</mi><mi>g</mi></msub></mrow></math></span> 组成，大小为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>g</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>。记 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mrow><mi>g</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 表示检查 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 在状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 是否通过。进度定义为通过比例</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003A6;</mi><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>K</mi><mi>g</mi></msub></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><msub><mi>K</mi><mi>g</mi></msub></mrow></munderover><msub><mi>C</mi><mrow><mi>g</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 回合后的进度是 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003A6;</mi><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub></mrow></math></span> 是行动前的进度。作者只纳入初始状态就失败的检查，因此 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。进度取决于环境状态，而不是工具调用是否返回成功：查询不改变进度；只有让更多验收检查通过的修改才会提高进度；错误修改还可能让已经通过的检查失效，从而使进度下降。进度只在训练时读取，推理不调用这些检查。</p>
+<p>回合奖励是连续状态之间的进度变化，再乘以系数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>推进任务得正奖励，回退得负奖励，查询等不改变检查的回合得零。轨迹分数把结局奖励与进度奖励之和相加：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>R</mi><mo>&#x0002B;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mi>T</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>它只依赖初末进度，形式上是势能为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><msub><mi>&#x003A6;</mi><mi>g</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 的基于势能的奖励整形，但作者不把终止势能置零，从而保留最终完成。成功轨迹的分数仍严格高于任何失败轨迹。</p>
+<p>轨迹级优势把 GRPO 标准化中的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math></span> 换成 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>i</mi></msub></mrow></math></span>，得到 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>A</mi><mi>i</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">j</mi></mrow></mrow></msubsup></mrow></math></span>，它仍对整条轨迹的所有回合相同，表达这次尝试相对同题其他尝试的优劣。回合级优势使用从该回合起的回报。一般形式带折扣 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span>，但 ProCredit 取 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。未折扣回报有闭式</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>c</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A6;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math></div>
+<p>也就是结局奖励加上从这一回合起还要挣到的进度。记 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x1D4B0;</mi><mi>g</mi></msub></mrow></math></span> 为任务 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math></span> 全部轨迹上的全部回合，回合优势只减均值、不除标准差：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></mrow></msubsup><mo>&#x0003D;</mo><msub><mi>G</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x02212;</mo><msub><mo>mean</mo><mrow><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><msub><mi>&#x1D4B0;</mi><mi>g</mi></msub></mrow></msub><msub><mi>G</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>最终优势是两项之和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msubsup><mi>A</mi><mi>i</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">j</mi></mrow></mrow></msubsup><mo>&#x0002B;</mo><msubsup><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></mrow></msubsup></mrow></math></span>。轨迹级项决定整次尝试被强化还是被抑制，回合级项在轨迹内部倾斜学分。当 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>A</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span>。同一回合内的所有生成 token 共享该回合的优势。一个反直觉的设计是坚持 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>：许多多步 RL 习惯用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span> 保证收敛，但这里尝试至多 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span> 步、奖励有界，未折扣回报有限；折扣反而会给更长轨迹里靠前的回合加上“长度税”，在全成功组里几乎总是最短轨迹拿最高学分，模型被推向更少回合，中等和困难任务受损。</p>
+<h4>RL Formulation / Reward Analysis / Training Efficiency</h4>
+<p>状态对政策是历史 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span>，对验证是完整环境状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow></math></span>；动作是一轮工具调用生成；奖励在训练时由结局 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 与可验证进度差 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span> 组成，推理不用进度。进度稠密、基于规则、由环境决定，因此政策不能靠“把分数预测得更好”来刷奖励。学分分配同时在轨迹之间（用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>）和轨迹内部（用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span>）进行。超参数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，每任务 8 条 rollout，AppWorld 每步 25 个任务、训练 50 步，学习率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span>，PPO clip 为 0.2，无 KL 与熵项，每条轨迹最多 50 回合、每回合最多 2048 token。AppWorld 每次运行用 4–8 张 GPU，ToolSandbox 用 2 张；论文未报告总 GPU 小时或 wall-clock 收敛曲线的具体小时数。</p>
+<h4>可手工推演的 Toy Example</h4>
+<p>沿用文中闹钟例子。设 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>（改时间、关 Gym、关 Work），<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。尝试 A 只读闹钟列表就宣布完成：所有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mi>T</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，故 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>。尝试 B 改对时间（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><msub><mi>&#x003B4;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>）、关掉 Gym（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><msub><mi>&#x003B4;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>），但 Work 仍开着，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mi>T</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002B;</mo><mn>0.5</mn><mo>&#x000D7;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span>。若组内还有一条成功轨迹 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mn>1.5</mn></mrow></math></span>。组标准化后，A 的轨迹优势为负，B 虽失败但 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span> 高于 A，不会和 A 拿完全相同的负优势；在 B 内部，改时间的那一回合比下一回合多恰好 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B4;</mi><mn>1</mn></msub></mrow></math></span> 的学分，读列表的查询回合则与其后未改变状态的回合学分相同。附录 B 给出完整数值例子，三个轨迹分数为 0、0.333 和 1.5。</p>
+</div>
+<div class="analysis" data-part="results">
+<h4>Experiment Setup</h4>
+<p>环境是 AppWorld 与 ToolSandbox。AppWorld 用可执行单元测试判定完成：训练 90 个任务，开发 57 个，评估 Test-Normal（168，训练见过的应用）与 Test-Challenge（417，含训练未见应用）。指标是任务目标完成率 TGC 和场景目标完成率 SGC，场景只有其中全部任务都完成才算完成。ToolSandbox 是带状态修改工具和里程碑评估的对话式工具环境；101 个任务中用 52 个训练、21 个评估，其余因基座模型已全部完成或里程碑少于两个被排除。模型为 Qwen3.5-4B、Qwen3.5-9B 和 Qwen3.5-35B-A3B，强化学习从基座模型起步，同尺寸内比较。每个方法报告三次独立训练的均值与标准差。结局奖励基线包括 GRPO、RLOO、DAPO、SALT 以及 SFT；使用进度的对照是 GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span>（与 ProCredit 相同的轨迹分数，但只有轨迹级优势）和 GiGPO（相同进度奖励，按已通过检查集合分组，主表用其默认 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span>）。</p>
+<h4>Results</h4>
+<p><strong>RQ1：在相同结局奖励配方上，把可验证进度写入学分，能否提高任务完成率？</strong> 表 1 显示，ProCredit 在三个尺寸、两个测试集上的 TGC 都最高；SGC 也几乎都最高，唯一例外是 35B 的 Test-Normal SGC，DAPO 为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>61.23</mn><mi>&#x000B1;</mi><mn>2.46</mn></mrow></math></span>，ProCredit 为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>59.60</mn><mi>&#x000B1;</mi><mn>1.35</mn></mrow></math></span>。相对最强结局奖励方法，优势在 4B 最大：Test-Normal TGC 为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>71.53</mn><mi>&#x000B1;</mi><mn>0.48</mn></mrow></math></span>，高于 DAPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>67.46</mn><mi>&#x000B1;</mi><mn>5.62</mn></mrow></math></span>，大约 4.1 个百分点，且标准差是该列最小；Test-Challenge TGC 为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>52.96</mn><mi>&#x000B1;</mi><mn>0.50</mn></mrow></math></span>，高于 DAPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>49.06</mn><mi>&#x000B1;</mi><mn>7.43</mn></mrow></math></span>。9B 上差距收窄到约 1 到 3 个点（Test-Normal TGC <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>78.15</mn><mi>&#x000B1;</mi><mn>2.61</mn></mrow></math></span> 对 DAPO <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>76.96</mn><mi>&#x000B1;</mi><mn>4.53</mn></mrow></math></span>）。35B 的 Test-Normal TGC 上 RLOO、DAPO、SALT 与 ProCredit 都在 78 附近，ProCredit 以 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>78.65</mn><mi>&#x000B1;</mi><mn>0.85</mn></mrow></math></span> 略高；Test-Challenge 上它以 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>68.11</mn><mi>&#x000B1;</mi><mn>3.95</mn></mrow></math></span> 领先约 1 到 2 个点。同一方向在 ToolSandbox 上复现：4B/9B/35B 的成功率分别为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>84.5</mn><mi>&#x000B1;</mi><mn>0.5</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>89.3</mn><mi>&#x000B1;</mi><mn>1.9</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>92.3</mn><mi>&#x000B1;</mi><mn>2.9</mn></mrow></math></span>，均高于 GRPO 的 81.0、85.7、89.9。BFCL 上训练后分数接近基座，没有明显退化。最强结局基线在 4B/9B 主要是 DAPO，在 35B Test-Normal 上则与 RLOO、SALT 接近。</p>
+<div class="scroll">
+<table>
+<caption>表 1（摘自原文 Table 1）：AppWorld TGC / SGC（%）。三次独立训练的均值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi></mrow></math></span> 标准差。</caption>
+<thead><tr><th>方法</th><th>4B N TGC</th><th>4B N SGC</th><th>9B N TGC</th><th>9B N SGC</th><th>35B N TGC</th><th>35B N SGC</th></tr></thead>
+<tbody>
+<tr><td>GRPO</td><td>66.32</td><td>42.34</td><td>72.79</td><td>51.64</td><td>75.00</td><td>57.37</td></tr>
+<tr><td>DAPO（最强结局基线之一）</td><td>67.46</td><td>43.38</td><td>76.96</td><td>56.70</td><td>77.90</td><td>61.23</td></tr>
+<tr><td>GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span></td><td>65.40</td><td>41.67</td><td>74.78</td><td>54.24</td><td>76.41</td><td>58.48</td></tr>
+<tr><td>GiGPO（默认 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span>）</td><td>64.53</td><td>42.26</td><td>69.77</td><td>47.25</td><td>56.99</td><td>35.49</td></tr>
+<tr><td>ProCredit</td><td>71.53</td><td>48.88</td><td>78.15</td><td>59.82</td><td>78.65</td><td>59.60</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>RQ2：同样的进度信号，学分应该记在轨迹、里程碑、回合还是 token 上？折扣是否必要？</strong> GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> 与 ProCredit 给同一轨迹相同的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>，只差回合级项。ProCredit 的 Test-Normal TGC 在 4B/9B/35B 上分别高 6.1、3.4、2.2 个百分点，Test-Challenge TGC 高 5.1、1.7、3.1 个百分点；GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> 本身并不稳定地超过 GRPO。表 3 进一步比较学分粒度：未折扣时，回合级 ProCredit 全面高于 token 级变体，4B TGC 为 71.53 对 63.19（差 8.3 个点），9B 差 3.6 个点；token 变体只是把同一回合奖励按位置线性稀释，并不引入 token 级环境反馈，4B 上甚至低于 GRPO。GiGPO 在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时仍低于回合级 ProCredit。折扣的影响最大：把 ProCredit 从 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span> 改为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，TGC 大约提高 3、10、13 个点，且差距随模型变大。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span> 时，4B 和 9B 的平均轨迹长度比 GRPO 短 9% 和 20%，损失集中在中等和困难任务。附录 D 的组类型消融也表明，对混合组与全失败组去掉折扣会提高 TGC/SGC。</p>
+<div class="scroll">
+<table>
+<caption>表 2（摘自原文 Table 2 与 Table 3）：ToolSandbox 成功率（%），以及 Test-Normal 上未折扣回合级与折扣变体的 TGC。</caption>
+<thead><tr><th>设置</th><th>4B</th><th>9B</th><th>35B</th></tr></thead>
+<tbody>
+<tr><td>ToolSandbox：GRPO</td><td>81.0</td><td>85.7</td><td>89.9</td></tr>
+<tr><td>ToolSandbox：ProCredit</td><td>84.5</td><td>89.3</td><td>92.3</td></tr>
+<tr><td>Test-Normal TGC：ProCredit（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>，回合）</td><td>71.53</td><td>78.15</td><td>78.65</td></tr>
+<tr><td>Test-Normal TGC：ProCredit（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span>）</td><td>68.48</td><td>68.20</td><td>65.13</td></tr>
+</tbody>
+</table>
+</div>
+<p>相对绝对值与相对提升也要分开看：4B Test-Normal 上从 GRPO 的 66.32 到 71.53 是约 5.2 个绝对点，相对 GRPO 约 7.8%；到 35B，绝对增益只剩约 3.7 个点（相对 GRPO），且与 RLOO 的 78.45 几乎持平，不能把 4B 的 4.1 点优势直接外推。最弱的对照是主表里带默认折扣的 GiGPO，35B Test-Normal TGC 只有 56.99，甚至低于 GRPO，说明错误的学分时机可以比不用进度更糟。</p>
+<p>训练轨迹分析给出机制证据：ProCredit 的 4B 与 9B 训练中，分别有 54.9% 和 38.6% 的全失败组含有可区分的进度差，这些组在纯结局奖励下没有梯度。图 3 显示，混合组里两种进度方法早期就能让失败轨迹的最终进度高于 GRPO，但 GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> 在中后期回落，ProCredit 保持更高；全失败组里两种进度方法后期都超过 GRPO，彼此接近。增益在大模型上变窄，作者解释为更大模型本来就更少全失败组与失败尝试，进度能补回的信息更少；若在更难环境里大模型仍大量出现全失败组，进度应有更大作用。失败边界还包括：检查很少或所有检查都在最后一回合才通过时，回合级项在轨迹内为常数，方法退化为只比较轨迹分数的 GRPO 风格更新。</p>
+</div>
+<div class="analysis">
+<h4>Table / Figure Reading</h4>
+<p>最该看的是 Table 1（主结果按奖励来源分组）、Table 3（学分粒度与折扣）和 Figure 3（失败轨迹的最终进度）。Table 1 里不要只看均值：4B 上 ProCredit 的标准差明显更小，DAPO 波动很大；35B Test-Normal 的 SGC 是 ProCredit 未取得最高的一格，应视为规模变大后进度信息变少的信号，而不是表格笔误。Figure 2 的下方面板把 Attempt B 的回合学分差画成恰好等于相应 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span>，是理解公式 (11) 的最快路径。</p>
+<h4>Ablation &amp; Claim vs Evidence</h4>
+<p>去掉回合级项（即 GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span>）会损失大部分增益；把回合奖励再拆到 token 上会变差；给回合回报加 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span> 会明显下降，且随模型增大更严重。作者声称增益来自“把进度记在发生变化的那一回合”，表 3 与 GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> 对照支持这一说法。尚未证明的是：在检查不能在中间状态重跑、或只有学习到的过程奖励可用时，同一套两级学分是否仍然成立；35B 上与强结局基线的差距已经很小，外推到更大模型需要更难的环境，而不是默认再涨 4 个点。</p>
+<h4>Contribution</h4>
+<p>New Mechanism：把任务自带的验收检查重跑为可验证中间进度，并同时用于轨迹级与回合级学分。Empirical Finding：在 Qwen3.5 三档规模的 AppWorld 与 ToolSandbox 上验证；并给出折扣会引入长度税、token 级稀释有害等消融。不是新基准、新攻击或新系统框架。</p>
+<h4>Limitation</h4>
+<p>作者承认：方法要求训练时能访问环境状态并重跑验收检查；当前进度是检查的等权、无序比例，不表达检查之间的依赖顺序；大模型上增益变窄。额外限制是：许多真实智能体环境并没有现成的中间可执行检查，若改用模型估计进度，就重新引入作者自己反对的“刷预测”风险；主实验步数较短（AppWorld 50 步），也未与近一周的 SPLICE、ProCAP 等裁判式学分方法做直接对照。</p>
+<h4>Research Value 与 Migration</h4>
+<p>Original Problem 是长程工具任务里结局奖励丢掉进度与时机。Transferable Mechanism 是“把最终验收检查在中间状态重跑，用势能差做回合奖励，轨迹级与回合级优势相加，并且不用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math></span>”。New Research Question：在没有单元测试、只有单元测试式断言或数据库最终状态的软件工程 / 网页智能体上，能否构造同等可验证的中间进度，并只在混合组与全失败组打开回合级项。Minimum Experiment：在 AppWorld 或 SWE-bench 风格环境中，用 Qwen3.5-4B，对 GRPO、GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span>、ProCredit（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>）和只在非全成功组启用回合级项的变体各跑三次，主指标 TGC 与全失败组中有非零进度差的比例。Baseline 用 GRPO 与 DAPO，计算成本约为每方法 4 卡、50 次更新。Expected Contribution 是验证“可验证进度”能否迁移到没有现成里程碑的环境。风险是检查设计本身成为新的奖励黑客入口，并与 ProCAP、SPLICE、ConCal 严重撞题，必须把检查来源写成环境真值而不是裁判模型。</p>
+<h4>五句话总结</h4>
+<p>结局奖励把长程尝试压成一个数，既分不清失败得有多近，也分不清哪一步真的推进了任务。ProCredit 重跑验收检查得到可验证进度，并用势能差同时做轨迹级与回合级学分。AppWorld 上三个尺寸的 TGC 都最高，4B 相对最强结局基线约高 4.1 个百分点，ToolSandbox 方向一致。增益来自把学分记在进度变化的那一回合，而不是把最终进度加进轨迹分数，折扣和 token 级稀释都会受损。它为全失败组提供了不依赖裁判模型的训练信号，但前提是环境检查可以在中间状态重跑。</p>
+</div>
+</article>
+<article class="paper" data-fulltext="yes" data-id="2611.30328" data-tier="S" id="draftforcing">
+<h3>Draft Forcing: Target-guided Speculative Drafting and Learned Verifier for Autoregressive Video Generation</h3>
+<p class="meta"><span class="badge">Tier S</span> <span class="badge">VideoAcc</span> <span class="badge">BACKFILL</span> · 2611.30328 · Chenkai Xu、Yuji Ren、Zihui Liu、Yijie Jin、Zhijie Deng（上海交通大学）；Yuhao Shen（浙江大学）；Xin Wang、Yajing Chen、Keyang Luo、Shengju Qian（LIGHTSPEED）；Litong Gong、Tiezheng Ge（阿里巴巴集团） · 投稿 2026-11-23，本报告依据 2026-11-27 的 v2 · 未标注会议 · <a href="https://arxiv.org/abs/2611.30328">arXiv</a> · <a href="https://arxiv.org/pdf/2611.30328">PDF</a> · <a href="https://arxiv.org/html/2611.30328">HTML</a> · <a href="https://github.com/SJTU-DENG-Lab/DraftForcing">GitHub</a></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>自回归视频扩散可以按 chunk 流式生成，但每个 chunk 都跑一遍大模型仍然很贵。一种直觉是像语言里的推测解码那样，让小草稿模型先写下一块，大模型再决定是否接受。现成草稿有两个毛病：它和目标模型的轨迹会逐渐分叉，错误在历史 KV 里累积；同时要么不做验证，要么在像素解码之后用美学分数把关，既慢也不是在问“像不像目标模型”。Draft Forcing 做两件事。第一，草稿在特征层条件于已提交 chunk 上目标模型多层隐状态，并用流匹配、帧差和 LPIPS 把草稿输出推向目标轨迹。第二，用在线策略训练的特征空间验证器，预测相对目标的逐帧相对 RMSE，并在无需 VAE 解码的情况下门控接受。在冻结的 14B Self-Forcing（Krea Realtime 14B）上配 1.3B 草稿，默认设置达到 1.63 倍 DiT、1.57 倍端到端加速，VBench 总分 84.41，对照目标的 84.55；更激进设置把端到端加速推到 1.89 倍。它还能与 Forcing-KV、Dummy Forcing 这类 KV 压缩相加，并迁移到 RAVEN-H3。</p>
+<h4>Background &amp; Research Gap</h4>
+<p>流式视频生成把视频分成因果 chunk，复用历史 KV，并在每个 chunk 上做少步去噪。瓶颈往往不是“能不能生成”，而是每个 chunk 都要调用 14B 量级的目标网络。语言推测解码把草稿 token 交给目标模型验证，接受则一次前进多步。视频里类似想法要在 chunk 级运作：草稿一次提出若干潜在帧。已有 chunk 级推测或者直接用现成小模型，或者像 SDVG 那样用美学过滤。前者会走独立轨迹：草稿用自己的提议更新 KV，而不是用已提交的目标 chunk，画面在交界处会跳变。后者把验证放到解码之后，成本高，且美学分并不等于“与目标一致”。另一条加速线是压缩目标模型的 KV 缓存，如 Forcing-KV 与 Dummy Forcing，它们减少注意力开销，但不减少目标被调用的次数。两者本应互补，但需要一种草稿既跟得上目标轨迹、又能在特征空间被快速验证的方法。更具体地说，语言里的接受或拒绝有明确的 token 等价性，视频里却没有同一帧的离散答案：草稿块只要在运动方向或纹理上偏一点，后续 KV 就会把偏差放大。因此问题不是再找一个更快的小模型，而是让草稿的条件与损失都指向目标轨迹，并让验证器回答一致性而不是美观程度。这与近一周的 PURA、ZenAttention、SPARC、TaRo 不同：那些工作压缩或量化已在运行的注意力或缓存，本文减少的是目标网络被叫醒的次数。</p>
+<h4>Core Insight</h4>
+<p>草稿要被高比例接受，就不能只看文本条件，而要在特征层“看见”目标模型已经提交的历史。作者把已提交 chunk 的多层目标隐状态融合成上下文特征，再写入草稿的 KV，使草稿沿目标轨迹续写。验证则不应问视频好不好看，而应问相对目标的逐帧误差有多大：用相对 RMSE 经训练期 CDF 校准成分数，再取 chunk 内最低帧分数做门控，这样一块里任何一帧明显偏离都会被拒绝。验证器在推测 rollout 上做在线策略训练，上下文从随机混合逐渐退火到推理时的接受混合，从而减少训练与推理的分布差距。最小值门控是另一个关键：如果用均值，一块里多数帧很好、只有一帧已经漂走，仍可能被接受，错误会被写进历史。取最低帧分数等于要求整块都落在目标附近，这会降低草稿比例，但换来更高的 SSIM。累积误差预算则防止一长串勉强通过的块把轨迹慢慢推离目标：预算耗尽时强制目标刷新，相当于给推测解码加了周期性锚点。</p>
+</div>
+<div class="analysis" data-part="method">
+<h4>Method Deep Dive</h4>
+<p>设定目标模型 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math></span> 冻结，按块生成潜在视频 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mi>N</mi></msub></mrow></math></span>，每块含 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 帧。主实验里 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>7</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>，解码为 81 帧、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>480</mn><mo>&#x000D7;</mo><mn>832</mn></mrow></math></span>、16 fps。目标用五步采样，草稿用四步。输入是文本条件 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span> 与已提交历史 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x0210B;</mi><mi>t</mi></msub></mrow></math></span>。草稿不从零预测下一块，而是先读取目标在已提交块上、选定层集合 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02110;</mi></mrow></math></span> 的隐状态，融合成上下文特征 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>f</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">x</mi></mrow></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span>，再与当前层表示拼接成草稿注意力的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span>。这样草稿的每一步去噪都显式条件于目标轨迹，而不是自己过去的提议。</p>
+<p>草稿训练先在 VidProM 训练划分上采集 1 万条干净目标轨迹，再用 LoRA（rank 32，缩放 32）调草稿的自注意力与专用上下文 KV 投影。目标有三部分。流匹配项 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub></mrow></math></span> 让草稿速度场对齐目标轨迹；帧差项 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02112;</mi><mrow><mi>&#x00394;</mi></mrow></msub></mrow></math></span> 用 Charbonnier 距离监督相邻帧差分，强调运动区域；LPIPS 项在冻结 Wan VAE 解码的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mo>&#x000D7;</mo><mn>20</mn></mrow></math></span> 随机空间裁剪上比较感知相似。总损失为</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mrow><mi>&#x00394;</mi></mrow></msub><msub><mi>&#x02112;</mi><mrow><mi>&#x00394;</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0002C;</mo></mrow></math></div>
+<p>默认 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mrow><mi>&#x00394;</mi></mrow></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>2.0</mn></mrow></math></span>，AdamW 学习率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>，训练 2.25 万步。草稿的四个逻辑时间步经位移后截成整数时间步；目标块用五步采样，并且非最后一块还要在时间步 0 对选中的干净潜在再做一次前向以更新 KV。也就是说，草稿不但步数更少，其对齐目标也必须考虑目标在干净潜在上的额外 KV 更新，否则历史特征会错位。一个反直觉的选择是：草稿对齐的是目标隐空间里的轨迹，而不是先把草稿视频解码到像素再回归。这让验证也可以留在特征空间，避免每次门控都跑 VAE。特征融合层并不是把目标的全部层都灌进草稿，而是选用一组间隔层，再经专用投影写入草稿 KV；这样既提供多层语义，又把增加的注意力长度控制在可训练范围。跨骨干时还要先把草稿潜在映射到目标 VAE 空间，否则特征条件与验证误差会落在不可比的坐标系里。映射器本身用潜在与解码双重要求来约束，说明只对齐张量形状是不够的，还要让解码后的外观不发生系统性偏移。</p>
+<p>验证器在两个生成器都冻结之后训练。对草稿提议 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub></mrow></math></span> 与目标对应帧 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>x</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow><mrow><mi>T</mi></mrow></msubsup></mrow></math></span>，定义相对 RMSE</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>e</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msub><mover accent="true"><mrow><mi>x</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub><mo>&#x02212;</mo><msubsup><mi>x</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msup><mo stretchy="false">&#x00029;</mo><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></mfrac></mrow></msqrt><mo>&#x0002C;</mo></mrow></math></div>
+<p>再用训练期经验 CDF <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mrow></math></span> 校准成分数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>e</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。验证器输出 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>s</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub></mrow></math></span>，用 Smooth <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mn>1</mn></msub></mrow></math></span> 回归这些分数。块级分数取最小值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>s</mi></mrow><mo>&#x0005E;</mo></mover><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mo>min</mo><mi>f</mi></msub><msub><mover accent="true"><mrow><mi>s</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></msub></mrow></math></span>，一块里最差的一帧说了算。训练时若最低帧分数不低于 0.50 则接受该草稿块；推理默认阈值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span>，并维护累积误差预算 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi><mo>&#x0003D;</mo><mn>1.6</mn></mrow></math></span>，预算耗尽就强制让目标刷新下一块。验证器做 700 次在线策略 rollout，学习率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>，并从目标历史层 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>12</mn><mo>&#x0002C;</mo><mn>20</mn><mo>&#x0002C;</mo><mn>28</mn><mo>&#x0002C;</mo><mn>36</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 取特征。跨骨干设置还训练一个潜在映射器 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02133;</mi></mrow></math></span>，把 Wan 草稿潜在对到 RAVEN-H3 的 VAE 空间，损失包含潜在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span> 与解码后 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span>。</p>
+<p>可以把门控过程看成一个小例子。设下一块有三帧，验证器给出的分数为 0.71、0.64 和 0.22。最小值是 0.22，低于默认阈值 0.25，整块被拒绝，即使前两帧看起来可接受；目标将生成该块，双方 KV 都用目标结果更新。若三帧分数为 0.71、0.64 和 0.40，最小值超过阈值，草稿被提交，同时把相应误差计入预算；连续接受若干块后一旦超过预算 1.6，即使下一分数仍高于阈值，也强制目标刷新。训练期用 0.50 的更高阈值，是为了让验证器多看被拒绝的困难块；推理放到 0.25 是为了提高草稿比例。这是又一个容易被忽略的训练与推理不对称。</p>
+<p>推理时，草稿提出下一块，验证器在特征空间打分：通过则提交草稿、草稿比例上升；拒绝则回退由目标生成该块，并用目标结果更新双方历史。测量加速时，batch size 为 1，DiT 时间包括草稿、验证、回退的目标生成和 KV 操作，端到端还包括文本编码、VAE 解码和把 RGB 传到 CPU。论文报告的是相对目标-only 的倍速，而不是绝对毫秒；内存占用未作为主表指标给出。</p>
+</div>
+<div class="analysis" data-part="results">
+<h4>Experiment Setup</h4>
+<p>主设置把冻结的 14B Self-Forcing 目标与预训练 1.3B Self-Forcing 草稿配对，视频为七块、81 帧、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>480</mn><mo>&#x000D7;</mo><mn>832</mn></mrow></math></span>、16 fps。主评估在 VBench 上报告总分、质量、语义和 Dynamic Degree，附录给出 16 维细项；保真度用与同一 prompt、同一初始噪声的目标-only 视频比较 SSIM、PSNR、LPIPS。对照包括目标-only、无训练草稿、SDVG，以及 KV 压缩方法 Forcing-KV、Dummy Forcing（单独与和 Draft Forcing 组合）。跨骨干与消融使用 MovieGenVideoBench 的 128 条 prompt 子集，按 CausVid 协议报告时间质量、帧质量和文本对齐。默认 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi><mo>&#x0003D;</mo><mn>1.6</mn></mrow></math></span>；在未压缩目标上另评更激进的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>0.10</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi><mo>&#x0003D;</mo><mn>3.0</mn></mrow></math></span>。</p>
+<h4>Results</h4>
+<p><strong>RQ1：在尽量保持目标质量与保真度的前提下，草稿加验证能否带来真实的端到端加速？</strong> 表 1 中，默认 Draft Forcing 的 VBench 总分为 84.41，对照目标-only 的 84.55，质量 85.12 对 85.18，Dynamic Degree 75.00 对 75.83，变化很小。保真度在所有对照里最高：SSIM 0.6764、PSNR 20.26、LPIPS 0.2635，草稿比例 56.77%，DiT 加速 1.63 倍，端到端 1.57 倍。无训练草稿虽然总分 84.57 看起来不差，但 SSIM 只有 0.5982，端到端仅 1.35 倍，草稿比例 42.86%。SDVG 把草稿比例推到 74.31%，端到端 1.67 倍，但总分降到 82.76，SSIM 只有 0.4660，Dynamic Degree 掉到 65.83。激进设置把草稿比例升到 70.79%，DiT 2.02 倍、端到端 1.89 倍，总分仍为 84.35。因此最强的“纯加速”基线是 SDVG，但它用质量换速度；在相近或更快的端到端倍速下，Draft Forcing 明显更保真。论文没有报告绝对墙钟秒数、峰值显存或 FPS，加速数字是相对目标-only、batch size 为 1、同步逐块 VAE 解码的配对测量。端到端倍速一律低于 DiT 倍速（默认 1.57 对 1.63，激进 1.89 对 2.02），说明 VAE 解码和 CPU 传输不会同比例变快，不能只用 DiT 调用次数去宣传加速。与 Dummy Forcing 组合后，端到端 1.82 倍仍低于激进设置单独的 1.89 倍，但草稿比例只有 57.53%，SSIM 为 0.5728，质量与速度的工作点不同：组合走的是中等草稿比例加 KV 压缩，激进设置走的是更高草稿比例、不压缩 KV。选择哪一点取决于是否已经部署了 KV 压缩，以及能多重的保真度损失。</p>
+<div class="scroll">
+<table>
+<caption>表 1（摘自原文 Table 1）：Krea Realtime 14B + 1.3B 草稿在 VBench 上的质量、保真度与相对加速。<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02020;</mi></mrow></math></span> 为更激进阈值。</caption>
+<thead><tr><th>方法</th><th>VBench 总分</th><th>SSIM</th><th>草稿比例</th><th>DiT 加速</th><th>E2E 加速</th></tr></thead>
+<tbody>
+<tr><td>Target-only (14B)</td><td>84.55</td><td>—</td><td>—</td><td>1.00×</td><td>1.00×</td></tr>
+<tr><td>Training-free Draft</td><td>84.57</td><td>0.5982</td><td>42.86%</td><td>1.38×</td><td>1.35×</td></tr>
+<tr><td>SDVG</td><td>82.76</td><td>0.4660</td><td>74.31%</td><td>1.75×</td><td>1.67×</td></tr>
+<tr><td>Draft Forcing</td><td>84.41</td><td>0.6764</td><td>56.77%</td><td>1.63×</td><td>1.57×</td></tr>
+<tr><td>Draft Forcing <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02020;</mi></mrow></math></span></td><td>84.35</td><td>0.6187</td><td>70.79%</td><td>2.02×</td><td>1.89×</td></tr>
+<tr><td>Dummy Forcing + Draft Forcing</td><td>84.53</td><td>0.5728</td><td>57.53%</td><td>1.93×</td><td>1.82×</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>RQ2：这套加速能否与 KV 压缩叠加，并跨到不同骨干与 VAE？验证器和损失项各自贡献什么？</strong> 与 Forcing-KV、Dummy Forcing 组合后，端到端分别达到 1.74 倍和 1.82 倍，相当于在各自 KV-only 基线（1.16 倍与 1.22 倍）上再乘约 1.50 倍和 1.48 倍，VBench 总分几乎不变（84.56 与 84.53）。说明减少目标调用次数和压缩 KV 是互补的。跨到 RAVEN-H3（MiniMax-H3 的流式适配，约 33B）时，Wan 系 1.3B 草稿仍能产出 51.99% 的最终帧，文本对齐与目标同为 25.96，时间质量 89.74 对 91.13，帧质量 60.41 对 64.33，SSIM 0.6818。作者把帧质量的折中归因于 1.3B 与 33B 的容量差距。消融在同一 128-prompt 子集、无验证器的周期接受协议上进行：去掉 LPIPS 后帧质量与 LPIPS 变差；去掉帧差项后 Dynamic Degree 从 55.47 降到 51.56。表 4 显示，在相近草稿比例下，在线策略、特征空间验证器把 SSIM 从无验证器的 0.6200 提到 0.6818、PSNR 提到 22.44；离线特征监督草稿比例虽到 53.57%，SSIM 却降到 0.6105；在线但用潜在输入的 SSIM 为 0.6701，低于特征输入。失败边界主要在跨骨干的帧质量，以及激进阈值下保真度回落（SSIM 从 0.6764 到 0.6187）。还应注意：Forcing-KV 单独把 Dynamic Degree 提高到 78.61，高于目标的 75.83，加上 Draft Forcing 后回到 76.94，总分几乎不变；这提示 KV 压缩与草稿接受可能以不同方式改变运动统计，不能假设组合后所有分项都单调变好。跨骨干实验没有报告 DiT 或端到端倍速，只报告了草稿帧比例和质保真指标，因此不能把 14B 设置上的 1.57 倍直接抄到 RAVEN-H3 上。训练成本方面，草稿要 2.25 万步 LoRA，验证器要 700 次在线 rollout，论文未给出 GPU 型号与总卡时，复现时要把这部分算进并非 training-free 的代价。</p>
+<div class="scroll">
+<table>
+<caption>效率分解（主设置，相对 Target-only；绝对时延与显存原文未作为主表报告）。</caption>
+<thead><tr><th>指标</th><th>Baseline (Target-only)</th><th>Proposed (默认 / 激进)</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>Frames / 分辨率</td><td>81 帧，480×832，16 fps</td><td>相同</td><td>不变</td></tr>
+<tr><td>DiT 相对加速</td><td>1.00×</td><td>1.63× / 2.02×</td><td>草稿减少目标调用</td></tr>
+<tr><td>端到端相对加速</td><td>1.00×</td><td>1.57× / 1.89×</td><td>含 VAE 与传输</td></tr>
+<tr><td>VBench 总分</td><td>84.55</td><td>84.41 / 84.35</td><td>约 −0.14 / −0.20</td></tr>
+<tr><td>GPU Memory / 绝对 FPS</td><td>Not Reported</td><td>Not Reported</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="analysis">
+<h4>Contribution</h4>
+<p>New Mechanism：目标特征引导的草稿，加上在线策略训练、无需解码的特征空间验证器。Empirical Finding / System：在 14B Self-Forcing 上给出可叠加 KV 压缩的端到端加速，并展示跨到 RAVEN-H3 的适配。不是新基准。</p>
+<h4>Limitation</h4>
+<p>论文未把绝对墙钟、峰值显存和不同 GPU 上的吞吐写成主表，倍速高度依赖同步逐块解码这一测量边界。跨骨干时帧质量下降未被完全消除。验证器依赖相对目标的误差，因此目标本身若已有伪影，验证不会把它“修得更好”。草稿与验证器需要额外训练，不是 training-free。与 PURA、ZenAttention、SPARC、TaRo 等视频缓存/量化/剪枝工作形成加速栈上的碰撞，但作用点不同：本文减少的是目标 DiT 被调用的块数。此外，门控用的是相对目标的误差，若提示本身含糊、目标轨迹在不同随机种子下发散，验证器可能频繁拒绝，草稿比例会随 prompt 分布变化；论文主表是 VBench 与固定 128 条提示子集上的平均，没有按运动强度或镜头切换频率拆开报告，高强度运动是否更常被拒绝仍不清楚。</p>
+<h4>Research Value 与 Migration</h4>
+<p>可迁移机制是“用已提交目标特征条件草稿，并在特征空间用相对误差门控，而不是用美学分”。最小实验：在同一 14B Self-Forcing 上比较周期接受、离线验证器和在线特征验证器，主指标为端到端倍速、SSIM 与 VBench 总分，draft ratio 控制在相近区间。计算成本主要是 1 万条目标轨迹、2.25 万步 LoRA 与 700 次验证器 rollout。撞题风险在推测视频生成与 KV 压缩组合，差异化应坚持“相对目标一致性”而不是新的外观打分。也值得把验证器的最低帧门控迁到交互式或智能体视频：只有当草稿块不会破坏已提交的控制状态时才接受，否则回退到目标模型，这样加速就不会以状态不一致为代价。</p>
+<h4>五句话总结</h4>
+<p>流式大视频模型的贵，往往贵在每个 chunk 都要跑目标 DiT。Draft Forcing 让 1.3B 草稿在目标历史特征上续写，并用在线特征验证器按相对误差决定是否接受。默认设置以 1.57 倍端到端加速把 VBench 总分从 84.55 放到 84.41，保真度高于无训练草稿和 SDVG。它与 KV 压缩可以相加，也能把一半以上的帧交给草稿去加速 RAVEN-H3。没有绝对时延与显存主表，跨骨干帧质量仍是明显折中。</p>
+</div>
+</article>
+</section>
+<section id="sec-a">
+<h2>10. Tier A</h2>
+<details class="paper-fold">
+<summary>Tier A · Action-Value Calibration via Continuation Sharing for Long-Horizon Agentic Reinforcement Learning</summary>
+<article class="paper" data-fulltext="yes" data-id="2610.37195" data-tier="A" id="concal">
+<h3>Action-Value Calibration via Continuation Sharing for Long-Horizon Agentic Reinforcement Learning</h3>
+<p class="meta"><span class="badge">Tier A</span> <span class="badge">RL</span> <span class="badge">Agent</span> <span class="badge">BACKFILL</span> · 2610.37195 · Yingjian Chen、Lang Zhou、Panbo He、Zixin Zhao、Pingfan Li、Weishi Zheng、Zhilin Zhao（中山大学 / 深圳环绕湾区研究院） · 投稿 2026-10-27，本报告依据 2026-11-27 的 v2 · 未标注会议 · <a href="https://arxiv.org/abs/2610.37195">arXiv</a> · <a href="https://arxiv.org/pdf/2610.37195">PDF</a> · <a href="https://arxiv.org/html/2610.37195">HTML</a> · <a href="https://github.com/Yingjian-Chen/ConCal">GitHub</a></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>长程智能体强化学习里，一个动作的好坏往往要等后面许多步才揭晓。GiGPO 一类方法会在共享状态上比较动作，但每个动作的续值仍然只来自这一次采样到的后续轨迹，因此前面动作的学分会被后面偶然的成功或失败拧歪。ConCal（Continuation Calibration）不额外采样，而是在同一批 rollout 里，按任务、前一状态、已执行动作和当前状态匹配访问，把共享到的续值证据与该访问自己的转移估计混合，再沿轨迹反向递归，校正更早的动作价值。它建立在 GiGPO 之上。用 Qwen2.5-1.5B-Instruct 时，ALFWorld 成功率 95.31%，WebShop 成功率 79.69%、任务分 90.59，分别比 GiGPO 高 4.43 和 5.86 个百分点；7B 上 ALFWorld 97.14%、WebShop 85.16%。匹配与递归校准在冻结批次上回放只需约 0.0375 秒和 0.0019 秒，相对 108.85 秒的 rollout 几乎可以忽略，但递归把共享覆盖从直接匹配的 55.4%/43.4% 提升到 92.5%/67.5%。</p>
+<h4>Background &amp; Core Insight</h4>
+<p>结局奖励或单次续值估计，都让早期动作的优势过度依赖这一条后续路径。状态相同并不足够：两条轨迹可能经不同的前序状态—动作对到达看起来一样的观察。ConCal 的匹配键是到来转移 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>z</mi><mi>t</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msubsup><mi>s</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><msubsup><mi>a</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><msubsup><mi>s</mi><mi>t</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，因此比较的是“怎么到达这里”，而不是“现在看起来一样”。匹配上的访问组成共享池，把各自的转移估计 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>r</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mi>&#x003B3;</mi><msub><mover accent="true"><mi>V</mi><mo>&#x0005E;</mo></mover><mrow><mi>b</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 平均成池均值，再用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mi>z</mi></msub><mo>&#x0003D;</mo><msub><mi>n</mi><mi>z</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mi>z</mi></msub><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 把自身估计与池均值混合，其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>n</mi><mi>z</mi></msub></mrow></math></span> 是池中不同轨迹数。递归向后传播后，即便某个动作的下一步在批内没有直接匹配，也能间接用到更后面的共享证据。</p>
+<h4>Method 与 RL Formulation</h4>
+<p>输入是任务 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 上的一批轨迹。对每个访问计算到来转移键并组建 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D49E;</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。递归深度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 上先算转移估计，再混合得到 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>V</mi><mo>&#x0005E;</mo></mover><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>s</mi><mi>t</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B1;</mi><mi>z</mi></msub><mo stretchy="false">&#x00029;</mo><msubsup><mi>Y</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>b</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><msub><mi>&#x003B1;</mi><mi>z</mi></msub><msub><mi>&#x003BC;</mi><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。没有后继（含截断）时后继项为零。校准后的续值再转成动作价值和相对优势，进入政策更新。奖励仍用环境原有奖励，ALFWorld 与 WebShop 跟随既有协议，Sokoban 用环境原生奖励。它不引入新的学习型奖励模型，也不改环境接口；代价是匹配规则只看到来转移，并不强制完整交互历史、隐状态或剩余步数预算一致，作者把这列为可能的偏差来源。</p>
+<h4>Experiment Setup 与 Results</h4>
+<p>主实验在 ALFWorld 与 WebShop 上训练 Qwen2.5-1.5B-Instruct 与 Qwen2.5-7B-Instruct，150 次更新，每次对 16 个任务各采 8 条轨迹。Sokoban <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo>&#x000D7;</mo><mn>6</mn></mrow></math></span> 上训练 Qwen2.5-VL-3B-Instruct，每次 256 条轨迹。对照包括 GPT-4o、Gemini-2.5-Pro、ReAct、Reflexion，以及 PPO、RLOO、GRPO、GiGPO、GraphGPO。ConCal 三次独立运行报均值与样本标准差；部分基线数字引自 GiGPO 与 GraphGPO 原文。</p>
+<p>1.5B 上，ConCal 的 ALFWorld 总成功率为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>95.31</mn><mi>&#x000B1;</mi><mn>1.35</mn></mrow></math></span>，高于 GiGPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>90.88</mn><mi>&#x000B1;</mi><mn>0.97</mn></mrow></math></span> 和 GraphGPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>92.71</mn><mi>&#x000B1;</mi><mn>1.32</mn></mrow></math></span>，也远高于 GRPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>77.86</mn><mi>&#x000B1;</mi><mn>1.33</mn></mrow></math></span>。WebShop 成功率为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>79.69</mn><mi>&#x000B1;</mi><mn>3.41</mn></mrow></math></span>，任务分为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>90.59</mn><mi>&#x000B1;</mi><mn>0.83</mn></mrow></math></span>，相对 GiGPO 的 73.83/87.94 与 GraphGPO 的 78.65/89.29 都更高。相对 GRPO，ALFWorld 与 WebShop 成功率分别高 17.45 和 8.34 个百分点。学习曲线上，ALFWorld 在早中期就拉开，WebShop 的优势出现在后期。Sokoban 上均值为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>84.90</mn><mi>&#x000B1;</mi><mn>2.26</mn></mrow></math></span>，比 GiGPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>76.30</mn><mi>&#x000B1;</mi><mn>1.97</mn></mrow></math></span> 高 8.6 个点，比 GraphGPO 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>83.59</mn><mi>&#x000B1;</mi><mn>3.13</mn></mrow></math></span> 高 1.3 个点。最强基线因此是 GraphGPO，不是 GiGPO；ConCal 的领先在 WebShop 与 1.5B ALFWorld 上更清楚，在 Sokoban 与 7B ALFWorld 上变窄。覆盖分析说明递归是必要的：只靠直接匹配，WebShop 只有 43.4% 的动作能用到共享续值。7B 上 ConCal 达到 ALFWorld 97.14%、WebShop 成功率 85.16%、任务分 92.92；相对 GiGPO，成功率分别高 2.87 与 6.78 个百分点，任务分高 6.20；相对 GraphGPO 则高 1.83、4.85 个成功点和 5.98 任务分。规模变大后 ALFWorld 已经接近饱和，WebShop 仍有清楚空间，说明续值校准的价值在轨迹更长、成功更稀疏的购物任务里更明显。智能体失败传播的含义也很直接：后面一步偶然失败不应把前面正确的搜索或定位动作一起打成负优势，共享续值就是为了削弱这种株连。</p>
+<div class="scroll">
+<table>
+<caption>表 1（摘自原文 Table 1–2）：主指标为成功率（%）或 WebShop 任务分。1.5B/Sokoban 为三次运行均值。</caption>
+<thead><tr><th>方法</th><th>ALFWorld 1.5B</th><th>WebShop Succ. 1.5B</th><th>WebShop Score 1.5B</th><th>Sokoban 3B-VL</th></tr></thead>
+<tbody>
+<tr><td>GRPO</td><td>77.86</td><td>71.35</td><td>84.73</td><td>67.1（引自前人）</td></tr>
+<tr><td>GiGPO</td><td>90.88</td><td>73.83</td><td>87.94</td><td>76.30</td></tr>
+<tr><td>GraphGPO</td><td>92.71</td><td>78.65</td><td>89.29</td><td>83.59</td></tr>
+<tr><td>ConCal</td><td>95.31</td><td>79.69</td><td>90.59</td><td>84.90</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Contribution、Limitation 与 Migration</h4>
+<p>Contribution 是 New Mechanism：在现有 rollout 批内按到来转移共享并递归校准续值，几乎不增加采样成本。Limitation 是匹配不看完整历史，复用率依赖批内是否出现相同到来转移；部分基线来自先前论文，7B 细表应回到原文核对。它与 GiGPO、GraphGPO、ProCredit、ProCAP 同属学分校正家族，差异在于校正的是续值估计方差，而不是发明新的中间奖励。最小实验：在 ALFWorld 1.5B 上比较 GiGPO、只做直接匹配的 ConCal、以及带递归的完整 ConCal，主看成功率与共享覆盖率。计算开销上，rollout 平均 108.85 秒、政策更新 19.00 秒，而访问匹配与递归校准只占 0.0375 秒和 0.0019 秒，所以这不是用更多环境交互换来的增益，而是把批内已经付过钱的轨迹用得更充分。若匹配键再并入剩余步数预算或关键历史摘要，覆盖可能会下降，但偏差也会变小，这是后续最值得做的权衡。Worth Deep Reading: YES，尤其是匹配键定义与覆盖分解。</p>
+</div>
+</article>
+</details>
+<details class="paper-fold">
+<summary>Tier A · MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.36706" data-tier="A" id="memrsi">
+<h3>MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</h3>
+<p class="meta"><span class="badge">Tier A</span> <span class="badge">RL</span> <span class="badge">Agent</span> <span class="badge">BACKFILL</span> · 2611.36706 · Litong Liu（Georgia Tech）；Tianxin Wei（Meta AI，项目负责人）；Yuanchen Bei、Xuying Ning、Zihao Li、Zhining Liu、Zhenrui Yue（UIUC）；Sikai Cheng（Georgia Tech）；Jiaru Zou（Stanford）；Haonan Wang（NUS）；以及 Dongqi Fu、Jianhui Sun、Haixu Ma、Yao Zhang、Qifei Wang、Ruiyi Li、Serena Li、Xiangjun Fan、Bo Peng、Weiwei Li、Lizhu Zhang（Meta AI）等 · 投稿 2026-11-26 · 未标注会议 · <a href="https://arxiv.org/abs/2611.36706">arXiv</a> · <a href="https://arxiv.org/pdf/2611.36706">PDF</a> · <a href="https://facebookresearch.github.io/RAM/blogs/self_improving_memory/">Project</a> · 官方 HTML 未提供</p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>个性化记忆智能体要把许多会话里的图像、笔记和更正长期存下来，供很久之后回答。现有做法通常先写死一套学习挽具（如何组织交互、如何给反馈、如何做优化），再只更新记忆管理政策。政策变强之后，失败模式也会变，固定挽具却还按原来的设计组织学习，改进容易到顶。MemRSI 先搭一个带分层 Memory Bank、校验操作、来源证据和结果反馈的多模态 Memory Environment，再用 SFT 与状态条件 GRPO（SC-GRPO）学记忆政策；然后进入 Recursive Policy–Harness Evolution：管理器诊断自己的失败、修改挽具，并且只有当继续学习提高记忆效用时才保留这次修改。三个主基准上，MemRSI 的平均 judge 分为 77.5，比最强受控基线 UniversalRAG 高 8.6 分。只在 Mem-Gallery 上训练的政策，在全部七个未见设置上无需适配也超过未训练管理器，其中 LongMemEval-v2 Enterprise 高 11.3 分。效果在 4B、9B 和 27B 管理器以及 GPT、Claude 等回答模型上仍然成立。</p>
+<h4>Background、Gap 与 Core Insight</h4>
+<p>个人助手场景里，用户可能先分享一张植物照片，几周后再更正名字并描述状态变化。需要的不是把全部历史检索一遍，而是决定写什么、合并什么、用什么结构保存，并且这些决策本身应随失败模式一起演化。固定挽具的漏洞在于：奖励规则、轨迹切片方式和记忆字段一旦写死，政策再强也只能在旧接口里打转。MemRSI 的洞察是把挽具也当成可修订对象，但修订必须经过继续学习的验证，而不是一次反思就覆盖政策。SC-GRPO 也很关键：它从共享记忆状态出发，对同一会话采样多笔交易来比较，而不是把整段多会话对话当作一条超长 rollout，后者在文中会被标准 GRPO 走成又长又吵的轨迹。</p>
+<h4>Agent Architecture 与 Method</h4>
+<p>环境侧是结构化 Memory Bank：分层字段、校验过的写操作、指向原始图像或会话的来源链接，以及可打回的结果反馈。政策侧的管理器每轮会话写一笔交易。学习分两段。Memory Policy Learning 先 SFT 教管理器写出合法交易，再用 SC-GRPO 根据“银行能否让固定回答智能体答对”给奖励。Recursive Policy–Harness Evolution 则让管理器根据成功与失败提出挽具修订，在新挽具下继续学习，并在验证集变好时才接受这对新的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。主实验默认管理器是 Qwen3.5-9B，另外用 Gemma4-4B 与 Qwen3.8-27B 看规模与家族；受控基线共用冻结的 Qwen3.5-9B 回答智能体和同一套解码，主指标是冻结 Llama-3.3 法官在五级量表上的平均分。检索时默认取 10 条证据并用 GME 解析到来源轮次。PersonaMem 改报归一化选择题准确率。一个长程失败传播问题是：早期写错或漏写会在数周后的问题上放大；来源链接和分层历史就是为了让后续回答能回到原始像素与时间顺序，而不是只信摘要。</p>
+<h4>Experiments 与 Main Findings</h4>
+<p>三个主基准是 Mem-Gallery、MemEye 和 LoCoMo；另五个设置（MemLens、LongMemEval、LongMemEval-v2 Web/Enterprise、PersonaMem）与 MemEye、LoCoMo 一起构成 Mem-Gallery 政策的七个未见场景。受控基线包括 Full Memory、FIFO、RAG、MemGPT、NGM、AUGUSTUS、UniversalRAG 等训练免费系统，以及 Memory-R2、MemAgent 等训练过的管理器；GPT-5.6 Luna 与 Claude Sonnet 5 作为用自身模型写记忆并回答的前沿参照，不纳入受控比较。</p>
+<p>Table 1 中，MemRSI 在三个主基准上的平均分为 88.0、70.6、74.0，未加权总平均 77.5。最强受控基线 UniversalRAG 为 83.3、63.4、60.0。不经后训练的 MemRSI-Env 已达 83.8、64.6、68.8，在 LoCoMo 上就已经贡献大部分优势，说明分层、带日期的 History 对跨会话推理很重要；Mem-Gallery 上更大的增益来自训练，其中推理题从 Env 的 78.5 升到 85.5。Table 2 在 Mem-Gallery 上拆组件：自由笔记 78.2，结构化银行 83.8，SFT 后 83.22，标准 GRPO 反而降到 81.65，SC-GRPO（E0）到 85.62，递归演化（E4）到 88.03，比固定的最佳演化挽具 86.33 再高 1.7 分。学到的银行在十四段历史里有十二段更短，中位 token 减少 48.4%，却仍然答得更好。失败边界之一是拒答：在 Mem-Gallery 的 answer refusal 上，MemRSI 相对 Env 从 90.5 降到 86.9，因为更丰富的银行会让回答模型更愿意给一个“看起来相关”的答案，而不是正确拒答。</p>
+<div class="scroll">
+<table>
+<caption>表 1（摘自原文 Table 1）：Llama-3.3 judge 分数（%）。Avg. 为各基准总平均。</caption>
+<thead><tr><th>方法</th><th>Mem-Gallery</th><th>MemEye</th><th>LoCoMo</th></tr></thead>
+<tbody>
+<tr><td>UniversalRAG</td><td>83.3</td><td>63.4</td><td>60.0</td></tr>
+<tr><td>MemRSI-Env（无后训练）</td><td>83.8</td><td>64.6</td><td>68.8</td></tr>
+<tr><td>MemRSI</td><td>88.0</td><td>70.6</td><td>74.0</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Contribution、Limitation 与 Migration</h4>
+<p>Contribution 包括 New Mechanism（政策与挽具递归共演化，且修订必须通过继续学习验证）和 Empirical Finding（三主基准平均 77.5，以及单基准训练后的七场景迁移）。Limitation：主指标依赖冻结法官；拒答变差说明记忆变丰富可能伤害“该拒绝时拒绝”；递归演化有多次修订与再训练成本。它与 X-Harness、Learning What vs. How 同属挽具问题，但对象是记忆写策略而非测试时选择。最小实验：在 Mem-Gallery 上比较 Env、SC-GRPO 与一次挽具修订，看 judge 分与银行 token 数。Worth Deep Reading: YES，优先看 SC-GRPO 的会话级比较和修订接受规则。若要把机制迁到工具智能体，最小改动是：不要一次性改奖励函数，而是让管理器提出挽具修订，并只在验证集工具成功率上升时接受，避免反思式改规则把已经学稳的政策冲掉。</p>
+</div>
+</article>
+</details>
+</section>
+<section id="sec-b">
+<h2>11. Tier B</h2>
+<details class="paper-fold">
+<summary>Tier B · Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.36916" data-tier="B" id="codance">
+<h3>Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning</h3>
+<p class="meta"><span class="badge">Tier B</span> <span class="badge">RL</span> <span class="badge">Video</span> <span class="badge">BACKFILL</span> · 2611.36916 · Yanzhe Hu（上海交通大学 / 华中科技大学）；Xiang Li、Zhijie Deng（上海交通大学）；Yuzheng Zhang（华东师范大学）；Qiuyue Li（香港理工大学） · 投稿 2026-11-27 · 未标注会议 · <a href="https://arxiv.org/abs/2611.36916">arXiv</a> · <a href="https://arxiv.org/pdf/2611.36916">PDF</a> · <a href="https://arxiv.org/html/2611.36916">HTML</a> · 官方代码未核实</p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>图像到视频模型可以看起来很真，却经常违反运动和相互作用的物理约束，这对后续的具身预测和规划是有害的。常见补救是先用推理模型改写提示，或只后训练生成器，两者都把推理与生成拆开优化。CoDance 把视觉语言推理器和基于流的视频生成器放进同一个强化学习过程 CoDanceRL，用共享的物理反馈做 Coupled Policy Optimization、Physics-Aware Feedback 和 Hierarchical Reward Normalization。以 Cosmos3-Nano 为基座，CoDance 在 Physics-IQ Verified 上的 IQ-Score 为 48.3，高于基座的 34.8、SFT 的 37.6，以及物理向方法 PhiZero 的 40.6；持有 VLM-Judge 为 61.4，对照 SFT 的 42.3。在具身视频基准 RBench 上平均 67.9，超过基座 58.7、SFT 61.5，也略高于商业模型 Seedance 2.0 的 66.3。闭环控制实验里，用 CoDance 特征的控制器在部分操作上明显优于 Cosmos3-Nano 特征。</p>
+<h4>Background 与 Core Method</h4>
+<p>只改提示，生成器仍可能画不出推理器已经说对的轨迹；只训生成器，又缺少对物理过程的显式推断。CoDanceRL 的耦合在于：推理器与生成器共享来自几何轨迹、物理一致性等反馈的奖励，并且用分层归一避免某一路奖励主导更新。它不是视频加速论文，主贡献是让生成内容更遵守物理，而不是减少步数或注意力。</p>
+<h4>Experiment 与 Main Finding</h4>
+<p>Physics-IQ Verified 上，CoDance 的 S-IoU 60.2、ST-IoU 50.0、W-S-IoU 48.3，均高于 PhiZero 的 57.4/36.3/26.8 和 Seedance 2.0 的 57.3/33.0/41.6；MSE 的反向归一分为 34.5，低于 PhiZero 的 41.7，说明这项并不是全面最好，综合 IQ-Score 的领先主要来自交并比类指标。RBench 上，操作、空间、多实体、长程和推理分别为 67.2、72.6、56.2、67.7、56.7，四类形体平均后得到 67.9。SFT 就能把操作分从 48.5 拉到 62.7，但空间分反而从 57.1 降到 53.6，Coupled RL 才把空间分拉到 72.6，说明联合优化不是 SFT 的单调加强。限制是：基座是 Cosmos3-Nano 而非更大的 Super 模型；官方代码未核实；物理奖励的构造细节需要回到附录才能完整复现。对当前研究的价值在于，视频生成 RL 不应只优化美学或提示对齐，而要把可检验的物理信号同时回传给推理器和生成器。它与 Draft Forcing、SANA-Video 2.5 不在同一加速栈上：CoDance 甚至可能因为耦合更新而更贵，换来的是物理一致性。迁移时最小实验可以把 Cosmos3-Nano 上的 SFT 与只训生成器的 RL、以及耦合 RL 三者对比，主看 Physics-IQ 的 IQ-Score 和 RBench 空间/长程两列，确认增益不是来自更长的提示或更强的美学奖励。闭环控制只提供了部分任务的成功率对照，外推到全部形体仍需谨慎。</p>
+<div class="scroll">
+<table>
+<caption>表 1（摘自原文 Table 1–2）：Physics-IQ Verified 的 IQ-Score 与 RBench 平均分。</caption>
+<thead><tr><th>模型</th><th>IQ-Score</th><th>VLM-Judge</th><th>RBench Avg.</th></tr></thead>
+<tbody>
+<tr><td>Cosmos3-Nano</td><td>34.8</td><td>31.7</td><td>58.7</td></tr>
+<tr><td>Cosmos3-Nano + SFT</td><td>37.6</td><td>42.3</td><td>61.5</td></tr>
+<tr><td>PhiZero / Seedance 2.0</td><td>40.6</td><td>33.9</td><td>66.3</td></tr>
+<tr><td>CoDance</td><td>48.3</td><td>61.4</td><td>67.9</td></tr>
+</tbody>
+</table>
+</div>
+<p>表中 PhiZero 只对应 IQ-Score 与 VLM-Judge，Seedance 2.0 只对应 RBench 平均，不要把两列读成同一模型。</p>
+</div>
+</article>
+</details>
+<details class="paper-fold">
+<summary>Tier B · SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</summary>
+<article class="paper" data-fulltext="yes" data-id="2611.37711" data-tier="B" id="sana">
+<h3>SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation</h3>
+<p class="meta"><span class="badge">Tier B</span> <span class="badge">VideoAcc</span> <span class="badge">BACKFILL</span> · 2611.37711 · Junsong Chen、Shuchen Xue、Enze Xie、Song Han 等（NVIDIA）；Ping Luo 等 · 投稿 2026-11-27 · 未标注会议 · 31 页 · <a href="https://arxiv.org/abs/2611.37711">arXiv</a> · <a href="https://arxiv.org/pdf/2611.37711">PDF</a> · <a href="https://arxiv.org/html/2611.37711">HTML</a> · <a href="https://github.com/NVlabs/Sana">GitHub (SANA)</a></p>
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>SANA-Video 2.5 把混合线性注意力骨干做成联合音频—视频生成器，并蒸馏成可在数秒内出片的少步学生模型。16B 的 40 步父模型在一块 GB200 上、短片设置下端到端要 42.2 秒，VBench 85.50；8 步学生降到 5.0 秒、VBench 85.39、HPSv3 10.18；4 步只要 2.9 秒、VBench 85.19。相对 50 步 MiniMax-H3 的 129 秒，4 步学生大约只需 1/45 的时间。音频上，8 步学生对 LTX-2.5 distilled 的 CLAP 为 0.180 对 0.123，Inception Score 3.64 对 2.58。部署侧用 FlashAttention-4、编译和 Sol-Engine：15 秒、1344×768 带音频的片段，学生基线 14.7 秒，BF16 加融合后 12.0 秒，MXFP8 加蒸馏 VAE 后 9.0 秒，4 步再降到 4.7 秒，约为实时的 3.2 倍。</p>
+<h4>Core Method</h4>
+<p>方法上不是再堆一个更重的 DiT，而是把混合线性注意力扩到联合音视频，并用跨潜在蒸馏、GAN 与梯度规范化 pullback、运动分数等把多步教师压成 4 或 8 步学生。效率数字必须分开读：Table 2 的 5.0 秒/2.9 秒是短片设置，Figure 11 的 14.7 秒到 4.7 秒是 15 秒 clips 的部署曲线，两者分辨率都是 1344×768 带音频，但不能当成同一测量。</p>
+<h4>Experiment / Main Finding</h4>
+<p>在短片设置下，8 步学生的端到端时延 5.0 秒快于 8 步 LTX-2.5 distilled 的 5.3 秒，同时 VBench 85.39 对 83.37、HPSv3 10.18 对 8.61、VideoReward 2.03 对 1.17。H3-Turbo 的 5 步仍要 20.0 秒，FastH3 的 4 步要 17.7 秒。15 秒 clips 上，8 步学生对 8 步 LTX-2.5 在 5 秒和 15 秒长度上分别快 1.06 倍和 1.41 倍，相对 8 步 H3-Turbo 则是 5.7、7.9 和 9.0 倍；从 5 秒到 15 秒，学生时延只增长 2.9 倍，LTX-2.5 为 3.9 倍，说明优势随时长扩大。Sol-Engine 的分析指出，BF16 基线里 GEMM 已到功耗墙并占去噪时间的 43–48%，注意力只占 8–18%，剩下大量是胶水与 kernel launch，因此融合和 CUDA graph 才能从 14.7 秒打到 12.0 秒。限制是：主效率测在单卡 GB200，换到消费级 GPU 的倍速未给出；4 步虽然快，但 Table 2 上 VBench 已从 85.50 降到 85.19，感知指标仍高于部分少步基线，不能说完全无损。</p>
+<div class="scroll">
+<table>
+<caption>效率分解。短片数字来自 Table 2（一块 GB200，1344×768 带音频）；15 秒数字来自部署节。</caption>
+<thead><tr><th>指标</th><th>Baseline</th><th>Proposed</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>短片端到端时延</td><td>40 步父模型 42.2 s；H3 50 步 129 s</td><td>8 步 5.0 s；4 步 2.9 s</td><td>约 8× / ~45× 对 H3</td></tr>
+<tr><td>VBench</td><td>父模型 85.50</td><td>8 步 85.39；4 步 85.19</td><td>−0.11 / −0.31</td></tr>
+<tr><td>15 s clip（部署）</td><td>学生基线 14.7 s</td><td>Sol-Engine 9.0 s（8 步）/ 4.7 s（4 步）</td><td>4 步约 3.2× 实时</td></tr>
+<tr><td>GPU Memory</td><td>Not Reported</td><td>Not Reported</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>对视频加速线的价值在于：少步蒸馏加系统融合，可以在基本保住 VBench 的同时把带音频的 15 秒片段做到快于播放时间；它与 Draft Forcing 的作用点不同，前者减采样步数和内核开销，后者减大模型被调用的块数。二者原则上可以叠：少步学生先把每块去噪步数打下去，再在块级用推测草稿减少大模型调用。读这篇时最该看 Table 2 与部署节的 Figure 11，并分清短片时延和 15 秒 clips，避免把 2.9 秒和 4.7 秒混成同一个设置。代码仓库沿用 NVlabs/Sana，是否已包含 2.5 的全部训练脚本需自行核对。另一处限制是音频评测主要看前 5 秒的单声道 48 kHz 片段，长镜头里的音画同步还要看 DeSync 等指标，不能只凭 CLAP 下结论。</p>
+</div>
+</article>
+</details>
+
+</section>
+
+<section id="sec-ideas">
+<h2>12. Idea Mining</h2>
+<p class="notice">以下是研究设想，不是已核验实验结果。Inspiration 来自今日精读，需独立实验检验。</p>
+
+<h3>Idea 1 · 把验收检查写成中间进度，并默认使用未折扣回合学分</h3>
+<p><strong>Inspiration</strong>：ProCredit 表明，只把最终进度加进轨迹分数几乎不提升，增益来自回合级项，且 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span> 会引入长度税。</p>
+<p><strong>Research Gap</strong>：许多软件工程或网页智能体没有 AppWorld 那样现成的单元测试集，但往往有最终断言、数据库状态或里程碑脚本。</p>
+<p><strong>Hypothesis</strong>：只要能把最终验收改写成可在中间状态重跑的检查，未折扣的两级学分就能在全失败组上提供非零梯度，并优于只比较结局的 GRPO。</p>
+<p><strong>Proposed Method</strong>：将最终测试拆成可独立执行的中间断言；每回合重跑并计算 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003A6;</mi><mi>t</mi></msub></mrow></math></span>；用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>A</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">j</mi></mrow></mrow></msup><mo>&#x0002B;</mo><msup><mi>A</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi></mrow></mrow></msup></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>；可选地只在混合组与全失败组打开回合级项。</p>
+<p><strong>Minimum Viable Experiment</strong>：Qwen3.5-4B，GRPO / GRPO-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> / ProCredit / 仅非全成功组启用回合级项，各三粒种子。</p>
+<p><strong>Model / Dataset / Baseline / Metric</strong>：Qwen3.5-4B；AppWorld 或带断言的小型 SWE 子集；GRPO 与 DAPO；TGC，以及全失败组中存在非零进度差的比例。</p>
+<p><strong>Expected Contribution</strong>：验证“可验证进度”能否离开 AppWorld 的现成测试套件。<strong>Novelty ★★★★☆ / Feasibility ★★★★☆ / Compute ★★★☆☆</strong>。Risk：检查设计本身被黑客；Collision Risk：高（ProCredit 已做主体，需换环境与检查来源）。Best Venue：ICML / ICLR workshop 或系统会议短文。</p>
+
+<h3>Idea 2 · 用到来转移共享来校准进度回报后的续值</h3>
+<p><strong>Inspiration</strong>：ProCredit 给出稠密可验证奖励后，回合回报仍来自本条轨迹自己的后续进度；ConCal 说明单次续值方差会污染早期动作。</p>
+<p><strong>Research Gap</strong>：进度奖励解决了“没有信号”，但没有解决“这一次后续采样很吵”。</p>
+<p><strong>Hypothesis</strong>：在 ProCredit 的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span> 上再做 ConCal 式匹配与递归校准，能在不增加 rollout 的情况下进一步提高 TGC，尤其在 4B 和困难任务上。</p>
+<p><strong>Proposed Method</strong>：保留 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math></span> 与 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span>；对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span> 改为经共享池校准的续值；匹配键同时包含已通过检查集合，以避免跨进度状态共享。</p>
+<p><strong>Minimum Viable Experiment</strong>：AppWorld 4B，对照 ProCredit、GiGPO（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>）与 ProCredit+ConCal，三次运行。</p>
+<p><strong>Model / Dataset / Baseline / Metric</strong>：Qwen3.5-4B；AppWorld Test-Normal/Challenge；ProCredit 与 GiGPO；TGC/SGC 与校准覆盖率。</p>
+<p><strong>Expected Contribution</strong>：把两类学分校正接到同一条训练环。<strong>Novelty ★★★☆☆ / Feasibility ★★★★☆ / Compute ★★★☆☆</strong>。Risk：匹配偏差与进度状态纠缠；Collision Risk：高。Best Venue：ICLR / NeurIPS。</p>
+
+<h3>Idea 3 · 把最低帧一致性门控接到智能体世界模型或交互视频</h3>
+<p><strong>Inspiration</strong>：Draft Forcing 用最低帧相对误差而不是美学分来决定是否接受草稿块。</p>
+<p><strong>Research Gap</strong>：交互式或智能体视频加速若只追求外观，可能提交已偏离控制状态的块。</p>
+<p><strong>Hypothesis</strong>：以相对已提交目标状态的误差做最小值门控，可以在提高草稿比例的同时保持下游控制成功率，优于美学过滤。</p>
+<p><strong>Proposed Method</strong>：在流式世界模型或视频控制环里训练特征验证器；低于阈值或超出误差预算则回退到目标模型并刷新 KV。</p>
+<p><strong>Minimum Viable Experiment</strong>：在公开流式视频骨干上比较周期接受、美学过滤与相对误差门控，报告端到端倍速、SSIM 与一项简单闭环控制成功率。</p>
+<p><strong>Model / Dataset / Baseline / Metric</strong>：1.3B 草稿 + 中等目标模型；短控制任务或合成轨迹；SDVG 风格过滤与固定周期接受；倍速、SSIM、控制成功率。</p>
+<p><strong>Expected Contribution</strong>：把推测视频生成的验证标准从美观改成状态一致。<strong>Novelty ★★★★☆ / Feasibility ★★★☆☆ / Compute ★★★★☆</strong>。Risk：控制任务难搭；Collision Risk：中高（Draft Forcing、Dummy Forcing、Forcing-KV）。Best Venue：CVPR / RSS。</p>
+</section>
+
+<section id="sec-collision">
+<h2>13. Collision Detection</h2>
+<p class="notice"><strong>Collision Warning: YES</strong>。今日正式论文与近一周学分分配家族、视频加速栈存在连续碰撞，但仍有可差异化的剩余 Gap。以下设想若继续做，必须显式对照这些工作。</p>
+<p><strong>学分分配 / 全失败组家族。</strong> 已覆盖或强相关：SPLICE、SAEPO、FReDraft、CARE-OPD、MedPACT、ViCARD、ProCAP、SPRM，以及今日的 ProCredit、ConCal，再加上 Watchlist 中的 Token-Level Credit Assignment（2611.35388）。已解决的是“结局奖励在全失败组失效”和“需要更细的学分单位”。重合处是都在组相对政策优化上加中间信号。剩余 Gap：ProCredit 要求可重跑的环境检查，ProCAP 用裁判标签与不可补偿上界，ConCal 不改奖励只改续值估计，SPLICE 针对全失败组的蒸馏或修复。差异化应写清信号来源是环境真值、裁判模型还是批内共享估计，避免再发一篇“我们也做了回合优势”。是否仍值得继续：值得，但必须换环境或换信号来源，并直接对照 ProCredit / ProCAP / ConCal。</p>
+<p><strong>视频缓存 / 量化 / 剪枝 / 少步 / 推测解码。</strong> 已覆盖：PURA、LongLive、SageAttention、ZenAttention、TaRo、SPARC、SpecGUI VTP、HorizonFlow、SAMR、Molt Forcing、JetDiffusion，以及今日的 Draft Forcing 与 SANA-Video 2.5。已解决的是 KV/注意力压缩、少步蒸馏和部分推测解码。重合处是都报告相对加速。剩余 Gap：Draft Forcing 减少目标被调用的块数，并用相对目标误差而非美学分验证；SANA 减少步数并做部署融合；二者墙钟测量边界不同。差异化必须同时报告端到端墙钟、质量与显存，不能只报 FLOPs。是否仍值得继续：值得做正交组合（少步 × 块级推测 × KV 压缩），但要避免把已有倍速换一种骨干再发一次。</p>
+<p><strong>挽具 / 测试时选择与记忆。</strong> Learning What vs. How、Best-of-N、X-Harness 与今日 MemRSI 都涉及“政策之外的接口或挽具”。MemRSI 的剩余 Gap 是修订必须通过继续学习验证，对象是记忆写策略。继续做需要避开只改提示词或只做一次反思的弱变体。</p>
+</section>
+
+<section id="sec-reading">
+<h2>14. Reading Priority</h2>
+<ul>
+<li><strong>READ NOW</strong>：ProCredit — 先读第 3.3 节两级学分、公式 (8)–(11)、Table 1 与 Table 3，以及 4.3.2 节关于长度税的讨论。</li>
+<li><strong>READ NOW</strong>：Draft Forcing — 先读目标特征融合与验证器最小值门控，再对 Table 1 的端到端倍速、SSIM 与 SDVG 对照，以及与 KV 压缩的组合行。</li>
+<li><strong>READ THIS WEEK</strong>：ConCal — 匹配键定义、递归覆盖从 55.4% 到 92.5% 的分解，以及 ALFWorld/WebShop 主表。</li>
+<li><strong>READ THIS WEEK</strong>：MemRSI — Table 1 三基准对照、Table 2 的 SC-GRPO 对标准 GRPO，以及修订接受规则。</li>
+<li><strong>SAVE</strong>：SANA-Video 2.5、CoDance；Watchlist 中的 Token-Level Credit Assignment、VideoNPC、PocketRL。</li>
+<li><strong>SKIP</strong>：11-23 至 11-30 已正式展开且无重大新实验的论文，包括 ProCAP、ZenAttention、ViCARD、SPARC、SPLICE、PURA 等。</li>
+</ul>
+</section>
+
+<section id="sec-watch">
+<h2>15. Candidate Watchlist</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.35388">Token-Level Credit Assignment via In-Context Value Learning (2611.35388)</a> · RL / Agent · Rohin Manvi、Joey Hong、Kevin Frans、Sergey Levine。用上下文价值学习做 token 级学分，与今日 ProCredit 的“不要把回合奖励稀释到 token”形成直接对照，值得对照阅读，但属同一撞题家族，故不占正式名额。</li>
+<li><a href="https://arxiv.org/abs/2611.35465">VideoNPC (2611.35465)</a> · Agent / Long Video · 用多模态记忆与预测控制做长视频代理导航，和 MemRSI、流式视频记忆都相关。</li>
+<li><a href="https://arxiv.org/abs/2611.37434">What to Reinforce (2611.37434)</a> · RL / Agent · 长程价值引导的测试时偏好优化，问的是“强化什么”，可与 ProCredit 的回合选择对照。</li>
+<li><a href="https://arxiv.org/abs/2611.37942">PocketRL (2611.37942)</a> · RL / Systems · 在一块 RTX 5090 上对 7B 做 RLVR，有明确的显存与 100 步成本表，适合作为训练效率参照，但机制新颖性低于今日正式论文。</li>
+<li><a href="https://arxiv.org/abs/2611.35833">StreamWeave (2611.35833)</a> 与 <a href="https://arxiv.org/abs/2611.36475">Remembering with Foresight (2611.36475)</a> · 流式视频理解中的多时间尺度证据与伪查询记忆。</li>
+<li><a href="https://arxiv.org/abs/2611.36404">G3PO (2611.36404)</a> · RL · EACL 2027 已接收，把可验证正确性与 PRM 偏好做成词典序优化。</li>
+<li><a href="https://arxiv.org/abs/2611.22755">Teaching What to Look For / PQ-OPD (2611.22755)</a> · 视频描述上的特权感知问题与在线蒸馏，11-26 有 v2。</li>
+</ul>
+</section>
+
+<section id="sec-stats">
+<h2>16. 今日统计</h2>
+<ul>
+<li>Candidate Pool：48（去重后的真实论文，全部按 BACKFILL 收录）</li>
+<li>Formal Papers：6</li>
+<li>RL Papers：4（ProCredit、ConCal、MemRSI、CoDance）</li>
+<li>Agent / Multi-Agent Papers：3（ProCredit、ConCal、MemRSI；与 RL 有重叠）</li>
+<li>Video Acceleration Papers：2（Draft Forcing、SANA-Video 2.5）</li>
+<li>Unlearning Papers：0</li>
+<li>Other formal：0（CoDance 计入 RL / Video，不单列 Other）</li>
+<li>Tier S / A / B：2 / 2 / 2</li>
+<li>Today's Most Important Paper：ProCredit（2609.27532）</li>
+<li>Best Research Idea：把验收检查写成中间可验证进度，并默认使用未折扣回合学分</li>
+<li>Collision Warning：YES</li>
+</ul>
+</section>
+
+<section id="sec-sources">
+<h2>17. Sources / Links</h2>
+<ul>
+<li>语料判定：2026-12-01 10:18 Asia/Shanghai，对 <a href="https://arxiv.org/list/cs.LG/new">arxiv.org/list/cs.LG/new</a> 及 cs.AI、cs.CL、cs.CV、cs.MA 做 <code>Cache-Control: no-cache</code> 抓取，页面均为 “Showing new listings for Monday, 30 November 2026”。原始快照在 <code>/workspace/radar/work-2026-12-01/lists/live/</code>。</li>
+<li>交叉核对：Hugging Face Daily Papers（<a href="https://huggingface.co/papers">huggingface.co/papers</a> 与 API）。</li>
+<li>正文来源：各论文 arXiv abs / PDF / HTML（MemRSI 无官方 HTML，使用 PDF 文本）。数字均对照原文表格或正文，未猜测。</li>
+<li>代码与项目：<a href="https://github.com/MBJinX/ProCredit">ProCredit</a>、<a href="https://mbjinx.github.io/procredit_web/">ProCredit 页面</a>、<a href="https://github.com/Yingjian-Chen/ConCal">ConCal</a>、<a href="https://github.com/SJTU-DENG-Lab/DraftForcing">Draft Forcing</a>、<a href="https://facebookresearch.github.io/RAM/blogs/self_improving_memory/">MemRSI 页面</a>、<a href="https://github.com/NVlabs/Sana">SANA</a>。CoDance 官方代码未核实。</li>
+</ul>
+</section>
+
+<section id="sec-audit">
+<h2>18. Depth Audit</h2>
+<p>字数统计排除标题、表格、元数据和链接，只计分析段落中的 CJK 统一汉字（U+4E00–U+9FFF）。Method / Results 对应 <code>data-part="method"</code> / <code>data-part="results"</code>。下面表格在生成后由审计脚本填写。</p>
+
+<table>
+<caption>Depth Audit（生成后由脚本复核）。字数排除标题、表格、元数据与链接，只计分析段落中的 CJK 统一汉字。</caption>
+<thead><tr><th>arXiv</th><th>Tier</th><th>Body CJK</th><th>Method</th><th>Experiments+Results</th><th>Tables</th><th>Numeric groups</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>2609.27532</td><td>S</td><td>3967</td><td>1047</td><td>955</td><td>2</td><td>105</td><td class="pass">PASS</td></tr>
+<tr><td>2611.30328</td><td>S</td><td>3686</td><td>1077</td><td>918</td><td>2</td><td>96</td><td class="pass">PASS</td></tr>
+<tr><td>2610.37195</td><td>A</td><td>1212</td><td>0</td><td>0</td><td>1</td><td>65</td><td class="pass">PASS</td></tr>
+<tr><td>2611.36706</td><td>A</td><td>1302</td><td>0</td><td>0</td><td>1</td><td>40</td><td class="pass">PASS</td></tr>
+<tr><td>2611.36916</td><td>B</td><td>676</td><td>0</td><td>0</td><td>1</td><td>40</td><td class="pass">PASS</td></tr>
+<tr><td>2611.37711</td><td>B</td><td>650</td><td>0</td><td>0</td><td>1</td><td>54</td><td class="pass">PASS</td></tr>
+</tbody>
+</table>
+<p>全部 6 篇正式论文通过相应 Tier 门槛。两篇 Tier S 均能访问全文；Method 与 Experiments+Results 达到 1000 / 900。正文访问：ProCredit、Draft Forcing、ConCal、CoDance、SANA-Video 2.5 使用 arXiv HTML 与 PDF；MemRSI 官方 HTML 为 404，使用 PDF 转文本。</p>
+
+</section>
+
+<section id="sec-pool">
+<h2>Candidate Pool（48）</h2>
+<p>同一 arXiv id 只计一篇。全部为 BACKFILL：优先来自周一 11-30 批次中未被 11-23 至 11-30 正式收录的工作，并补充最近 1–3 个月、带 11 月末重要修订的论文。</p>
+<ul class="pool">
+<li>【正式】<a href="https://arxiv.org/abs/2609.27532">2609.27532</a> · ProCredit: From Outcome Rewards to Progress Credit in Agentic Reinforcement Learning <span class="kicker">[RL, Agent]</span> — 可验证中间进度的两级学分，今日正式展开（BACKFILL，v4）。</li>
+<li>【正式】<a href="https://arxiv.org/abs/2611.30328">2611.30328</a> · Draft Forcing: Target-guided Speculative Drafting and Learned Verifier for Autoregressive Video Generation <span class="kicker">[VideoAcc]</span> — 目标特征引导的块级推测解码，今日正式展开（BACKFILL，v2）。</li>
+<li>【正式】<a href="https://arxiv.org/abs/2610.37195">2610.37195</a> · Action-Value Calibration via Continuation Sharing for Long-Horizon Agentic Reinforcement Learning <span class="kicker">[RL, Agent]</span> — 批内共享续值校准，今日正式展开（BACKFILL，v2）。</li>
+<li>【正式】<a href="https://arxiv.org/abs/2611.36706">2611.36706</a> · MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution <span class="kicker">[RL, Agent]</span> — 记忆政策与挽具递归共演化，今日正式展开（BACKFILL）。</li>
+<li>【正式】<a href="https://arxiv.org/abs/2611.36916">2611.36916</a> · Aligning Physical Reasoning and Video Generation via Coupled Reinforcement Learning <span class="kicker">[RL, Video]</span> — 耦合推理器与生成器的物理 RL，今日正式展开（BACKFILL）。</li>
+<li>【正式】<a href="https://arxiv.org/abs/2611.37711">2611.37711</a> · SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation <span class="kicker">[VideoAcc]</span> — 混合线性注意力的少步音视频生成，今日正式展开（BACKFILL）。</li>
+<li><a href="https://arxiv.org/abs/2611.35465">2611.35465</a> · VideoNPC: Agentic Navigation with Multimodal Memory and Predictive Control for Long-Video Understanding <span class="kicker">[Agent, VideoAcc, Multimodal]</span> — BACKFILL。Agent, VideoAcc, Multimodal. Agentic long-video understanding requires an agent to locate sparse, temporally distributed evidence to answer complex questions.</li>
+<li><a href="https://arxiv.org/abs/2611.37434">2611.37434</a> · What to Reinforce: Long-Horizon Value-Guided Preference Optimization for Test-Time Adaptation in Vision-Language Navigation <span class="kicker">[RL, Agent, Reasoning, Multimodal]</span> — BACKFILL。RL, Agent, Reasoning. Test-time adaptation (TTA) enables Vision-and-Language Navigation (VLN) agents to adapt to unseen environments using navigation experience</li>
+<li><a href="https://arxiv.org/abs/2611.35388">2611.35388</a> · Token-Level Credit Assignment via In-Context Value Learning <span class="kicker">[RL, Agent, Reasoning]</span> — BACKFILL。RL, Agent, Reasoning. Reinforcement learning has proven extraordinarily effective at fine-tuning large language models to align to human preferences and elicit </li>
+<li><a href="https://arxiv.org/abs/2611.37090">2611.37090</a> · FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation <span class="kicker">[Agent, VideoAcc, Reasoning]</span> — BACKFILL。Agent, VideoAcc, Reasoning. Video diffusion models (VDMs) generate visually convincing footage but routinely violate physical laws.</li>
+<li><a href="https://arxiv.org/abs/2611.35833">2611.35833</a> · StreamWeave: Curating Multi-Timescale Visual Evidence for Streaming Video Understanding <span class="kicker">[VideoAcc, Multimodal]</span> — BACKFILL。VideoAcc, Multimodal. Multimodal large language models have advanced offline video understanding, but streaming video systems must answer questions using only o</li>
+<li><a href="https://arxiv.org/abs/2611.36475">2611.36475</a> · Remembering with Foresight: Pseudo-Query Guided Memory for Streaming Video Understanding <span class="kicker">[VideoAcc, Multimodal]</span> — BACKFILL。VideoAcc, Multimodal. Recent advances in Multimodal Large Language Models have significantly improved video understanding.</li>
+<li><a href="https://arxiv.org/abs/2611.35321">2611.35321</a> · Verifying Visual Claims Step by Step for On-Policy Distillation <span class="kicker">[RL, Reasoning, EffInf, Multimodal]</span> — BACKFILL。RL, Reasoning, EffInf. On-policy distillation (OPD) for vision-language reasoning can transfer a teacher's visual errors to the student.</li>
+<li><a href="https://arxiv.org/abs/2611.37942">2611.37942</a> · PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090 <span class="kicker">[RL]</span> — BACKFILL。It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, a</li>
+<li><a href="https://arxiv.org/abs/2611.37561">2611.37561</a> · DMTP: A Better First Token for Block Drafting via MTP <span class="kicker">[VideoAcc, EffInf, Multimodal]</span> — BACKFILL。Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block d</li>
+<li><a href="https://arxiv.org/abs/2611.35786">2611.35786</a> · GUI-JEV: Grounded Action Selection for Fast GUI Automation <span class="kicker">[Reasoning]</span> — BACKFILL。Everyday \emph{type-free} workflows, such as organizing files and adjusting settings, require interface understanding, progress tracking, an</li>
+<li><a href="https://arxiv.org/abs/2611.36404">2611.36404</a> · G3PO: Leveraging a Hybrid Use of Verifiability and Preference in Reinforcement Learning <span class="kicker">[RL, Reasoning]</span> — BACKFILL。RL, Reasoning. Reinforcement Learning with Verifiable Rewards (RLVR) has shown strong performance in eliciting reasoning in LLMs on tasks with deterministi.</li>
+<li><a href="https://arxiv.org/abs/2611.37158">2611.37158</a> · Beyond Sharpening: Proper Scoring Policy Optimization for Online LLM Reasoning <span class="kicker">[RL, Reasoning]</span> — BACKFILL。RL, Reasoning. Online reinforcement learning methods such as GRPO have become the main way to improve the reasoning of large language models, yet it is sti.</li>
+<li><a href="https://arxiv.org/abs/2611.37026">2611.37026</a> · Revisit with Evidence: Agentic Video Generation with Spatial Memory <span class="kicker">[RL, Agent, VideoAcc]</span> — BACKFILL。RL, Agent, VideoAcc. Camera-controlled video generation should preserve scenes across revisits despite incomplete historical evidence.</li>
+<li><a href="https://arxiv.org/abs/2611.36134">2611.36134</a> · PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution <span class="kicker">[Agent]</span> — BACKFILL。Agent. LLM agents solve complex tasks through long-horizon interactions with APIs and tools.</li>
+<li><a href="https://arxiv.org/abs/2611.36825">2611.36825</a> · GROW: Grounding with Long-Term Awareness for Skill-Incremental Robotic Manipulation <span class="kicker">[Agent, VideoAcc, Continual]</span> — BACKFILL。Agent, VideoAcc, Continual. Skill-incremental robotic manipulation requires continuously acquiring new skills while preserving previously learned capabilities.</li>
+<li><a href="https://arxiv.org/abs/2611.37943">2611.37943</a> · Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding <span class="kicker">[RL, Agent, Multimodal]</span> — BACKFILL。RL, Agent, Multimodal. Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verificat</li>
+<li><a href="https://arxiv.org/abs/2611.35368">2611.35368</a> · VideoDispatch: Global Planning and Local Searching for Long Video Understanding <span class="kicker">[Agent, VideoAcc]</span> — BACKFILL。Agent, VideoAcc. We present VideoDispatch, a multi-agent pipeline for agentic long video understanding.</li>
+<li><a href="https://arxiv.org/abs/2611.37703">2611.37703</a> · CoT-Factory: Synthesizing the Missing Reasoning in Agent Trajectories <span class="kicker">[Agent, Reasoning]</span> — BACKFILL。Agent, Reasoning. Progress in long-horizon agents depends on scalable, high-quality interaction trajectories.</li>
+<li><a href="https://arxiv.org/abs/2611.37159">2611.37159</a> · Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory <span class="kicker">[RL, Agent, Reasoning, Interp]</span> — BACKFILL。RL, Agent, Reasoning. Future AI systems capable of recursive self-improvement could develop undesirable behaviors that were absent at deployment.</li>
+<li><a href="https://arxiv.org/abs/2611.36935">2611.36935</a> · G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning <span class="kicker">[RL, Agent]</span> — BACKFILL。RL, Agent. Equipping large language model agents with reusable skills improves exploration and generalization in agentic reinforcement learning.</li>
+<li><a href="https://arxiv.org/abs/2611.35460">2611.35460</a> · Game408: Deep Reasoning from Clues to Actions in Long-Horizon Narrative Game Worlds <span class="kicker">[Agent, Reasoning, EffInf]</span> — BACKFILL。Agent, Reasoning, EffInf. Long-horizon narrative reasoning games require agents to integrate clues, retrieve memories, acquire evidence and advance the story th</li>
+<li><a href="https://arxiv.org/abs/2611.36315">2611.36315</a> · ProxyVerse-15K: Scaling Editable 3D Proxies for Real Video through Harness Distillation <span class="kicker">[Agent, VideoAcc, EffInf, Multimodal]</span> — BACKFILL。Agent, VideoAcc, EffInf. We introduce ProxyVerse-15K, which pairs 14,923 real-video clips (112.0 hours) across driving, outdoor walking and indoor egocentric do</li>
+<li><a href="https://arxiv.org/abs/2611.37223">2611.37223</a> · PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation <span class="kicker">[RL, Reasoning, EffInf, Multimodal]</span> — BACKFILL。RL, Reasoning, EffInf. In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (</li>
+<li><a href="https://arxiv.org/abs/2611.22755">2611.22755</a> · Teaching What to Look For: Privileged Perception Questions for Agentic On-Policy Distillation in Video Captioning <span class="kicker">[RL, Agent, VideoAcc, Reasoning]</span> — BACKFILL。Detailed video captioning requires comprehensive and faithful descriptions of objects, actions, and temporal events. Fixed-frame sampling, h</li>
+<li><a href="https://arxiv.org/abs/2611.34010">2611.34010</a> · Asymmetric Speculative Decoding: Unlocking In-Context Learning in Draft Models <span class="kicker">[VideoAcc, Reasoning, EffInf]</span> — BACKFILL。Speculative decoding addresses Large Language Model (LLM) inference latency by first drafting and then verifying in parallel. Yet practical </li>
+<li><a href="https://arxiv.org/abs/2604.25819">2604.25819</a> · Mutual Forcing: Dual-Mode Self-Evolution for Fast Autoregressive Audio-Video Character Generation <span class="kicker">[RL, Agent, VideoAcc, EffInf]</span> — BACKFILL。In this work, we propose Mutual Forcing, a framework for fast autoregressive audio-video generation with long-horizon audio-video synchroniz</li>
+<li><a href="https://arxiv.org/abs/2602.05183">2602.05183</a> · Data-Centric Interpretability for LLM-based Multi-Agent Reinforcement Learning <span class="kicker">[RL, Agent, Interp]</span> — BACKFILL。Large language models (LLMs) are increasingly trained in complex Reinforcement Learning, multi-agent environments, making it difficult to un</li>
+<li><a href="https://arxiv.org/abs/2603.24324">2603.24324</a> · Large Language Model Guided Incentive Aware Reward Design for Cooperative Multi-Agent Reinforcement Learning <span class="kicker">[RL, Agent]</span> — BACKFILL。In cooperative multi-agent reinforcement learning (MARL), intermediate rewards are commonly added to a sparse task reward to guide learning.</li>
+<li><a href="https://arxiv.org/abs/2609.34633">2609.34633</a> · GenMem: Generative Symbolic Memory for Self-Evolving Harness <span class="kicker">[RL, Agent, Reasoning]</span> — BACKFILL。Long-term memory supports the self-evolution of LLM agents by retaining experience and skills across tasks and enabling their retrieval, reu</li>
+<li><a href="https://arxiv.org/abs/2611.34327">2611.34327</a> · MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems <span class="kicker">[RL, Agent]</span> — BACKFILL。Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substa</li>
+<li><a href="https://arxiv.org/abs/2611.31065">2611.31065</a> · Decoupling Solving from Abstention: Single-Rollout Conformal Risk Control for Hard-Budget LLM Reasoning <span class="kicker">[RL, Reasoning]</span> — BACKFILL。Hard token budgets often interrupt LLM reasoning before an answer is produced. Forcing reasoning to terminate recovers correct solutions but</li>
+<li><a href="https://arxiv.org/abs/2611.36559">2611.36559</a> · Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents <span class="kicker">[RL, Agent]</span> — BACKFILL。Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world software with limited huma</li>
+<li><a href="https://arxiv.org/abs/2611.35610">2611.35610</a> · IndoorMem: Floorplan as Spatial Scaffold for Consistent Indoor Video Worlds <span class="kicker">[Agent, VideoAcc]</span> — BACKFILL。Agent, VideoAcc. Generating immersive indoor worlds from a single image has become feasible with recent video generation models.</li>
+<li><a href="https://arxiv.org/abs/2606.18786">2606.18786</a> · R2D-RL: A RoboCup 2D Soccer Environment for Multi-Agent Reinforcement Learning <span class="kicker">[RL, Agent]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Robot soccer is a challenging testbed for multi-agent reinforcement learning because it combines partial observability, </li>
+<li><a href="https://arxiv.org/abs/2603.06607">2603.06607</a> · Multi-Agent Reinforcement Learning for V2X Resource Allocation: Disentangling MARL Challenges Through Benchmarking <span class="kicker">[RL, Agent]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Multi-agent reinforcement learning (MARL) has emerged as a promising approach to radio resource allocation (RRA) in cell</li>
+<li><a href="https://arxiv.org/abs/2611.36334">2611.36334</a> · BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving <span class="kicker">[Agent, VideoAcc, EffInf, Multimodal]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3D geometric coherence</li>
+<li><a href="https://arxiv.org/abs/2611.36908">2611.36908</a> · AutoPersona: Continuous Personalization Injection for Long-Horizon Tasks <span class="kicker">[RL, Agent]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Personal assistant agents increasingly perform long-horizon tasks that require planning and tool use across multiple sta</li>
+<li><a href="https://arxiv.org/abs/2611.33985">2611.33985</a> · MolGPAO: Molecular Generative Pre-trained Autoregressive Octrees with Seamless Speculative Decoding <span class="kicker">[RL, VideoAcc, Reasoning, EffInf]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Autoregressive generation over adaptive three-dimensional octrees offers an intrinsic <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D4AA;</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mi>log</mi><mi>N</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> spatial sp</li>
+<li><a href="https://arxiv.org/abs/2608.01964">2608.01964</a> · LongHorizon-Harness: Advancing Long-Horizon Agents for Real-World Tasks <span class="kicker">[Agent, Reasoning]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Large language model (LLM) agents increasingly undertake long-horizon tasks that require sustained reasoning, tool use, </li>
+<li><a href="https://arxiv.org/abs/2611.37029">2611.37029</a> · SAGA: A Surgical Agentic Generation Architecture for Perception-in-the-Loop Controllable Video Generation <span class="kicker">[Agent, VideoAcc]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Recent advances in video generation provide new opportunities for surgical video synthesis, yet controllable surgical vi</li>
+<li><a href="https://arxiv.org/abs/2611.37390">2611.37390</a> · Don't Model the Price, Model the Investors: Price Forecasting through Agent Role Learning with On-Policy Distillation <span class="kicker">[RL, Agent, Reasoning, EffInf]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。To date, there is limited theoretical justification to show that there exists any reliable way to reason over market inf</li>
+<li><a href="https://arxiv.org/abs/2609.26891">2609.26891</a> · Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity <span class="kicker">[Agent]</span> — BACKFILL。未在 11-23 至 11-30 正式展开。Modern language-model agents are built around the agent loop: the LLM is placed in an environment exposing a set of tool</li>
+</ul>
+</section>
+
+<footer>
+<p>Daily AI Research Radar · 2026-12-01 · Asia/Shanghai · BACKFILL · 本页自包含，无外部 JS/CSS。</p>
+</footer>
+</main>
+</body>
+</html>
