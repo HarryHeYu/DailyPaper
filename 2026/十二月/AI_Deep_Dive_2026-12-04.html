@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Daily Top Papers Deep Dive · 2026-12-04</title>
+<style>
+:root{--fg:#1a1a1a;--mut:#5b6472;--bg:#fbfaf7;--card:#fff;--ac:#9a3412;--ln:#e5e1d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","Georgia",serif;
+font-size:17px;line-height:1.8;letter-spacing:0}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+header h1{font-size:28px;line-height:1.35;margin:.2em 0;font-weight:700}
+.sub{color:var(--mut);font-size:15px}
+nav.toc{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 20px;margin:22px 0}
+nav.toc ol{margin:.3em 0;padding-left:1.4em}nav.toc li{margin:.15em 0}
+nav.toc details summary{cursor:pointer;font-weight:600}
+nav.toc .secs{columns:2;font-size:14px;gap:12px}
+a{color:#1d4ed8;text-decoration:none;word-break:break-all}a:hover{text-decoration:underline}
+section.paper{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 26px 26px;margin:30px 0}
+#overview,#verify{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 26px 26px;margin:30px 0}
+h2{font-size:23px;border-left:5px solid var(--ac);padding-left:12px;margin-top:1.4em;line-height:1.4}
+h3{font-size:18.5px;margin:1.55em 0 .5em;color:#7c2d12;border-bottom:1px dashed var(--ln);padding-bottom:4px}
+p{margin:.7em 0;text-align:start}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;background:#fff1e6;color:#9a3412;border:1px solid #fdba74;margin-right:6px}
+.tag.bf{background:#eef2ff;color:#3730a3;border-color:#a5b4fc}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--ln);border-radius:8px}
+table{border-collapse:collapse;min-width:640px;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f6f3ec;white-space:nowrap}tr:nth-child(even) td{background:#fcfbf8}
+.eq{overflow-x:auto;padding:10px 8px;margin:12px 0;background:#faf8f3;border-radius:6px}
+math{font-size:1.05em;font-family:"STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Serif","Noto Serif",math,serif}
+math[display="block"]{display:block;margin:.35em 0}
+li{margin:.3em 0}
+.note{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:10px 16px;font-size:15px}
+footer{color:var(--mut);font-size:14px;margin-top:40px}
+.cite{color:var(--mut);font-size:14px}
+ul,ol{padding-left:1.4em}
+code,kbd{font-family:"SF Mono","Menlo","Consolas",monospace;font-size:0.92em}
+math mi[mathvariant="normal"]{font-style:normal;letter-spacing:0.03em}
+.meta{color:var(--mut);font-size:15px;margin:.4em 0 1em}
+caption,.tcaption{caption-side:bottom;font-size:13.5px;color:var(--mut);padding:6px 10px;text-align:left}
+math mtext{font-style:normal;font-family:"Noto Serif","DejaVu Serif","Georgia",serif;letter-spacing:0.02em;padding:0 0.04em}
+</style>
+<style>math{font-size:1.08em}.math-display{overflow-x:auto;margin:.8em 0;text-align:center}.math-display math{display:block}code.tex{color:#b45309}</style></head>
+<body>
+<div class="wrap">
+<header>
+<h1>Daily Top Papers Deep Dive · 2026-12-04</h1>
+<p class="sub">Asia/Shanghai（UTC+8）· arXiv 公告窗口：Thursday, 3 December 2026（2026-12-04 09:11 检索时周五 /new 尚未切换）· 三篇均为该窗口 New submissions，无 BACKFILL · 精读 3 篇</p>
+</header>
+<nav class="toc">
+<p><strong>目录</strong></p>
+<ol>
+<li><a href="#overview">今日概览：检索、选题与去重</a></li>
+<li>
+<details open="">
+<summary><a href="#p1">论文 1｜COS（Agent / Multi-Agent）</a></summary>
+<div class="secs">
+<a href="#p1-s1">1. 基本信息</a><br/>
+<a href="#p1-s2">2. 一句话定位</a><br/>
+<a href="#p1-s3">3. 人话版</a><br/>
+<a href="#p1-s4">4. 背景与缺口</a><br/>
+<a href="#p1-s5">5. 核心 insight</a><br/>
+<a href="#p1-s6">6. 方法逐步拆解</a><br/>
+<a href="#p1-s7">7. 核心公式</a><br/>
+<a href="#p1-s8">8. Toy example</a><br/>
+<a href="#p1-s9">9. Baselines</a><br/>
+<a href="#p1-s10">10. 实验设置</a><br/>
+<a href="#p1-s11">11. 指标教学</a><br/>
+<a href="#p1-s12">12. 可核验结果</a><br/>
+<a href="#p1-s13">13. 真实表图阅读</a><br/>
+<a href="#p1-s14">14. Ablation</a><br/>
+<a href="#p1-s15">15. Claim vs Evidence</a><br/>
+<a href="#p1-s16">16. 贡献</a><br/>
+<a href="#p1-s17">17. 局限</a><br/>
+<a href="#p1-s18">18. 复现要点</a><br/>
+<a href="#p1-s19">19. 研究价值</a><br/>
+<a href="#p1-s20">20. 可执行迁移</a><br/>
+<a href="#p1-s21">21. 方向专用分析</a><br/>
+<a href="#p1-s22">22. Attack / Verification</a><br/>
+<a href="#p1-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="#p2">论文 2｜CRISP（RL for LLMs and Agents）</a></summary>
+<div class="secs">
+<a href="#p2-s1">1. 基本信息</a><br/>
+<a href="#p2-s2">2. 一句话定位</a><br/>
+<a href="#p2-s3">3. 人话版</a><br/>
+<a href="#p2-s4">4. 背景与缺口</a><br/>
+<a href="#p2-s5">5. 核心 insight</a><br/>
+<a href="#p2-s6">6. 方法逐步拆解</a><br/>
+<a href="#p2-s7">7. 核心公式</a><br/>
+<a href="#p2-s8">8. Toy example</a><br/>
+<a href="#p2-s9">9. Baselines</a><br/>
+<a href="#p2-s10">10. 实验设置</a><br/>
+<a href="#p2-s11">11. 指标教学</a><br/>
+<a href="#p2-s12">12. 可核验结果</a><br/>
+<a href="#p2-s13">13. 真实表图阅读</a><br/>
+<a href="#p2-s14">14. Ablation</a><br/>
+<a href="#p2-s15">15. Claim vs Evidence</a><br/>
+<a href="#p2-s16">16. 贡献</a><br/>
+<a href="#p2-s17">17. 局限</a><br/>
+<a href="#p2-s18">18. 复现要点</a><br/>
+<a href="#p2-s19">19. 研究价值</a><br/>
+<a href="#p2-s20">20. 可执行迁移</a><br/>
+<a href="#p2-s21">21. 方向专用分析</a><br/>
+<a href="#p2-s22">22. Attack / Verification</a><br/>
+<a href="#p2-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="#p3">论文 3｜Policy Forcing（Video / Multimodal Acceleration）</a></summary>
+<div class="secs">
+<a href="#p3-s1">1. 基本信息</a><br/>
+<a href="#p3-s2">2. 一句话定位</a><br/>
+<a href="#p3-s3">3. 人话版</a><br/>
+<a href="#p3-s4">4. 背景与缺口</a><br/>
+<a href="#p3-s5">5. 核心 insight</a><br/>
+<a href="#p3-s6">6. 方法逐步拆解</a><br/>
+<a href="#p3-s7">7. 核心公式</a><br/>
+<a href="#p3-s8">8. Toy example</a><br/>
+<a href="#p3-s9">9. Baselines</a><br/>
+<a href="#p3-s10">10. 实验设置</a><br/>
+<a href="#p3-s11">11. 指标教学</a><br/>
+<a href="#p3-s12">12. 可核验结果</a><br/>
+<a href="#p3-s13">13. 真实表图阅读</a><br/>
+<a href="#p3-s14">14. Ablation</a><br/>
+<a href="#p3-s15">15. Claim vs Evidence</a><br/>
+<a href="#p3-s16">16. 贡献</a><br/>
+<a href="#p3-s17">17. 局限</a><br/>
+<a href="#p3-s18">18. 复现要点</a><br/>
+<a href="#p3-s19">19. 研究价值</a><br/>
+<a href="#p3-s20">20. 可执行迁移</a><br/>
+<a href="#p3-s21">21. 方向专用分析</a><br/>
+<a href="#p3-s22">22. Attack / Verification</a><br/>
+<a href="#p3-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li><a href="#verify">核验说明</a></li>
+</ol>
+</nav>
+<section id="overview">
+<h2>今日概览：检索、选题与去重</h2>
+<p>今日例行于 2026-12-04 09:11 Asia/Shanghai（UTC+8）启动。先打开 arXiv 各科目 <code>/list/*/new</code>，页眉一律为 “Showing new listings for Thursday, 3 December 2026”，周五 4 December 窗口<strong>尚未切换</strong>。昨日（12-03）精读使用的是周三 2 December 窗口，因此周四窗口此前未被本系列占用，仍落在 24–72 小时公告范围内。全文以该窗口的 <strong>New submissions</strong> 为候选池；Cross submissions 与 Replacement 仅作对照，不作为入选来源。三篇入选论文均为 NEW，无 BACKFILL。</p>
+<p>独立检索路径包括：（1）科目列表页 <a href="https://arxiv.org/list/cs.LG/new">cs.LG</a>、<a href="https://arxiv.org/list/cs.AI/new">cs.AI</a>、<a href="https://arxiv.org/list/cs.CL/new">cs.CL</a>、<a href="https://arxiv.org/list/cs.CV/new">cs.CV</a>、<a href="https://arxiv.org/list/cs.MA/new">cs.MA</a>、<a href="https://arxiv.org/list/cs.DC/new">cs.DC</a>，去重后该日页面共 1046 条（New / Cross / Replacement 合计；各页 New 分别为 LG 132、AI 87、CL 48、CV 242、MA 4、DC 11，跨页合并后 New 唯一条目 524 篇，ID 区间 2612.02458–2612.04363）；（2）在 New 集合上按四个方向做标题与摘要关键词检索（agent / multi-agent / tool-calling / GUI agent；reinforcement learning / GRPO / RLVR / on-policy；video 与 token pruning / KV cache / acceleration；speculative decoding / efficient inference / KV cache quantization）；（3）对 cs.MA 的 4 篇 New submissions 全文过目。export.arxiv.org API 带日期范围的查询在本机 curl 下因 URL 括号被拦截，未能写入结果；选题不以单次 API 为准，而以列表页解析与关键词过滤为主。</p>
+<p>轮转约束：Agent / Multi-Agent 在 12-01 与 12-03 缺席，今日只要存在可核验全文就必须收录至少一篇。用户优先级为 RL for LLMs/Agents、Agent / Multi-Agent、Video / Multimodal Acceleration，然后才是 Inference。Video 与 Inference 近一周覆盖较密，可在质量接近时让位。据此理想组合定为「一篇纯多智能体编排 + 一篇语言智能体的 RL 信用分配 + 一篇视频生成侧 KV cache 策略」，三者方向互不重复。</p>
+<p>严肃短名单与去留理由如下（均为周四 New submissions，全文 HTML 与 PDF 均可下载；7 日去重清单中无此批 ID）。</p>
+<ul>
+<li><strong>2612.03504 COS</strong>（Agent / Multi-Agent）— 保留。cs.MA 主类，把多智能体协作写成可执行脚本并做任务内自演化；BrowseComp 等四基准有对照表与轮次/评估消融，代码仓库可核验。</li>
+<li><strong>2612.03272 CRISP</strong>（RL for LLMs and Agents）— 保留。针对语言智能体 step-level 信用分配，把历史 rollout 变成带符号的信用并加到 GRPO 类优势上；WebShop / ALFWorld / Search QA 有多基线与参考池消融。</li>
+<li><strong>2612.03240 Policy Forcing</strong>（Video Acceleration）— 保留。为自回归视频扩散学习逐去噪步的 KV cache 掩码策略，主表与跨生成器迁移表完整，项目页与代码链接可核验。</li>
+<li><strong>2612.03298 ReMAS</strong>（Agent）— 落选。同样是多智能体工作流搜索，证据扎实，但与 COS 同属编排/工作流，今日优先 COS 的任务内脚本演化。</li>
+<li><strong>2612.02795 ReAgent</strong>（Agent）— 落选。工具幻觉自愈闭环数字清楚，但更偏部署与 SFT 回路，多智能体结构较弱。</li>
+<li><strong>2612.02762 SparseGUI</strong>（Agent + Inference）— 落选。GUI 长程稀疏注意力很强，但今日已用 COS 覆盖 Agent，且 Inference 近一周较密。</li>
+<li><strong>2612.04357 GPL</strong>（Agent + RL）— 落选。计算机使用智能体的 grounded policy learning 完整，与 CRISP 同属智能体 RL，避免两条挤在同一子方向。</li>
+<li><strong>2612.02821 DR Tulu 2</strong>（Agent + RL）— 落选。模拟检索环境扩规模的工作量大，但与「语言智能体信用分配」重叠，且体积更像系统报告。</li>
+<li><strong>2612.02728 Hyperparameter Transfer for RL Post-Training</strong>（RL）— 落选。GRPO 学习率迁移有证明与多任务表，方法干净，但今日已用 CRISP 占据 RL 席位。</li>
+<li><strong>2612.03299 PSA</strong>、<strong>2612.03956 RLVR on MATH-Perturb</strong>、<strong>2612.03195 Target-Entropy DPO</strong>、<strong>2612.02954 MoE RL 诊断</strong> — 落选。分别为合并、现象分析、DPO 变体与系统诊断，不是本轮最需要的智能体 RL 主线。</li>
+<li><strong>2612.03269 TimeTD</strong>、<strong>2612.03818 Re2Re</strong>、<strong>2612.03856 AutoCache</strong> — 落选。都是合格的视频/多模态加速论文，今日把视频席位留给 Policy Forcing 的「可迁移掩码策略」。</li>
+<li><strong>2612.02985 LinearSpec</strong>、<strong>2612.03576 Far, Not Just Long</strong>、<strong>2612.04294 Cadence</strong> — 落选。推理加速质量高，但该方向近四日已连续覆盖，按轮转让出。</li>
+<li><strong>2612.03811 Agent Workflows</strong> — 落选。综述，且无 HTML。</li>
+<li><strong>2612.03215 Visa Agentic Commerce Benchmark</strong> 及其他偏基准/领域应用的 Agent 稿（DoctorGym、ρ-bench 等）— 落选。方法贡献不足以支撑今日精读席位。</li>
+</ul>
+<p>7 日去重核对：未重复 11-27 至 12-03 已精读的 2611.34912、2611.34703、2611.33542、2611.35172、2611.35150、2611.35156、2611.34954、2611.34978、2611.34983、2611.34985、2611.35081、2611.34943、2611.35056、2611.36681、2611.37561、2611.37942、2611.40952、2611.41862、2611.41446、2612.01998、2612.00081、2612.01942。入选三篇 ID 均在本窗口 New 区间内，PDF 页眉日期为 2 Dec 2026（与周四公告窗口一致）。最终三篇覆盖 Agent、RL for Agents、Video Acceleration，符合优先级与轮转。</p>
+</section>
+<section class="paper" id="p1">
+<h2>论文 1｜COS（Agent / Multi-Agent） <span class="tag">NEW</span></h2>
+<h3 id="p1-s1">1. 基本信息</h3>
+<p>标题：Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts。作者按论文首页印刷：Xuanwei Hu<sup>*</sup>、Ziyin Qiu<sup>*</sup>、Hanjun Wang<sup>*</sup>、Rui Wang<sup>*</sup>、Yiran Zhao<sup>*</sup>（均属 Huazhong University of Science and Technology）、Jing Kong、Yanchen Deng、Bo An（均属 Nanyang Technological University）。五位第一单位作者均标同等贡献。论文列出的联系邮箱为 huxuanwei@hust.edu.cn、yinziqiu666@gmail.com、wanghanjun@hust.edu.cn、ruirui2006.02.08@gmail.com、yiranz624@gmail.com、jing033@e.ntu.edu.sg、ycdeng@ntu.edu.sg、boan@ntu.edu.sg。arXiv：<a href="https://arxiv.org/abs/2612.03504">2612.03504</a>，v1 科目为 Multiagent Systems (cs.MA)，PDF 页眉日期 2 Dec 2026，列入 2026-12-03 周四新公告窗口。链接：<a href="https://arxiv.org/abs/2612.03504">abs</a>、<a href="https://arxiv.org/pdf/2612.03504">pdf</a>、<a href="https://arxiv.org/html/2612.03504">html</a>。代码：正文脚注与附录 Table 11 给出 <a href="https://github.com/yiranz624/COS">https://github.com/yiranz624/COS</a>（Apache-2.0）；本次已打开该仓库页面，标题与简介与论文一致，不把未在页面上核到的提交哈希写成已发布版本号。</p>
+<h3 id="p1-s2">2. 一句话定位</h3>
+<p>COS 把一次复杂任务的多智能体协作写成由运行时直接执行的脚本，并在证据不足以支撑答案时根据轨迹诊断、重写脚本、同时用事实库跨轮保留已审核发现，从而在不更新模型参数、也不依赖标准答案的前提下做任务内编排演化。</p>
+<h3 id="p1-s3">3. 人话版</h3>
+<p>可以先把常见的多智能体系统想成两种极端。一种是事先画好流程图：谁先检索、谁再验证、谁最后汇总，规则清楚，但任务一旦走偏，流程图不会自己改。另一种是运行时代理人互相委派，看起来灵活，可整条控制流要等执行完才看得清，出了错也很难判断是哪个环节该改、改了会不会把已经确认的事实一并丢掉。</p>
+<p>COS 的做法更像给每个任务写一份「导演剧本」，而且这份剧本是可运行的代码，而不是一段只供模型阅读的自然语言计划。剧本里写明调用哪些角色、按什么顺序或条件分支、中间结果怎样交接。运行时按剧本调度 Researcher、Solver、Verifier、Synthesizer 等工人智能体。若这一轮产出的答案在证据上站不住，系统并不直接把标准答案塞回去训练，而是从执行痕迹里切出失败片段，生成一份 Failure Report，再重新规划并生成下一轮剧本。已经通过审核的事实进 FactStore，换剧本时这些事实还在，因此演化针对的是协作策略，而不是把记忆一并推翻。</p>
+<p>这套设计的研究意图很明确：编排应当既可检查、又可修订。可检查，是因为控制流写在脚本里，人可以在执行前阅读；可修订，是因为修订本身也表现为新的脚本，并且能追溯到被诊断出的失败，而不是一次黑盒式的「再试一次」。</p>
+<h3 id="p1-s4">4. 背景与缺口</h3>
+<p>论文把现有路线拆成「预定义工作流」与「运行时委派」两极，并在 Table 1 里用四个可操作属性对照：是否 training-free、控制流是否代码化、是否支持任务内演化（固定程序内部的循环迭代不算）、适应过程是否不依赖标准答案，以及是否有跨轮持久的任务记忆。预定义工作流解释性好但修订成本高；运行时委派适应快，却把全局控制流推后到事后才可观察。若干自我改进系统会改提示、改图结构或做参数更新，但修订对象未必是一份可执行、可验证的编排脚本，也不一定在任务尚未结束时就把失败诊断写进下一轮代码。</p>
+<p>缺口因此不是「再做一个更强的工人模型」，而是协调层缺少一种同时满足可检查与可修订的表示。若修订不能落到明确的控制流上，就很难回答：这一轮到底改了什么、改动是否只触及编排、已经确认的证据有没有被下一轮覆盖。COS 把这一缺口表述为：需要一种由运行时直接执行的编排语言，并且任务内演化必须把失败报告与脚本再生显式地连起来。</p>
+<h3 id="p1-s5">5. 核心 insight</h3>
+<p>核心判断是：多智能体系统里最该被演化的对象，往往不是工人模型的权重，而是「谁在何时以何种信息交换方式被调用」这份协调结构；而代码是比自然语言计划更合适的协调结构，因为运行时可以执行它，校验器可以拒绝它，下一轮也可以整份替换它。进一步，演化必须把「诊断」和「再生」分开，并把已审核事实从剧本里剥离出来：剧本可以作废，事实应当可继承。这样，自我改进才被限制在编排策略上，而不会把记忆与策略绑死在同一次重写里。</p>
+<h3 id="p1-s6">6. 方法逐步拆解</h3>
+<p>系统角色目录记为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒞</mi><mo>=</mo><mo stretchy="false">(</mo><mi>ℛ</mi><mo>,</mo><mi>𝒯</mi><mo>,</mo><mi>ℐ</mi><mo stretchy="false">)</mo></mrow></math></span>，即角色集合、工具与调用接口，在整个任务中保持固定。第 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math></span> 轮先由 Planner 根据问题 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math></span>、角色目录、上一轮事实库 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ℱ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></span> 与失败报告 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></span> 写出自然语言计划 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>π</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span>，再由 Orchestrator 把它编译成可执行脚本 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>P</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span>：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>π</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">Planner</mi></mrow><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><mi>𝒞</mi><mo>,</mo><msup><mi>ℱ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><msup><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><msup><mi>P</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">Orchestrator</mi></mrow><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><msup><mi>π</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><mi>𝒞</mi><mo>,</mo><msup><mi>ℱ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><msup><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>.</mo></mrow></math></div></div>
+<p>生成不是一次通过。附录把 Plan-to-Code 写成带校验的流水线：PlanReviewer 以 JSON 决定是否接受计划；CodeReviewer 检查脚本是否只使用声明过的运行时 API、是否定义 <code>async def solve(ctx)</code>；被拒的计划重写，无效脚本在同一份已批准计划下最多修复三次（Table 9）。校验分层的目的是把「计划质量」和「脚本可执行性」分开，避免把语法失败误判成策略失败。</p>
+<p>脚本由运行时执行。工人不直接改全局记忆：他们提交证据包，由 EvidenceAgent 决定对 FactStore 的增量 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi></mrow></math></span>，再经由 Commit 写入，即 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mo>=</mo><mrow><mi mathvariant="normal">EvidenceAgent</mi></mrow><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>ℱ</mi><mo stretchy="false">)</mo></mrow></math></span>，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ℱ</mi><mrow><mo>+</mo></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">Commit</mi></mrow><mo stretchy="false">(</mo><mi>ℱ</mi><mo>,</mo><mi>Δ</mi><mo stretchy="false">)</mo></mrow></math></span>。依赖图 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>G</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 记录 Jobs 与事实之间的边，供后续诊断做有界检索，而不是把整份轨迹一次性塞进上下文。</p>
+<p>一轮结束后，评估模块只看问题、候选答案与当前事实，给出批准信号 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math></span> 与评估文本。若批准，则输出该轮答案；若不批准且尚未达到轮次上限 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub></mrow></math></span>，则构造诊断包 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>B</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span>，从 FactStore 与 TraceStore 检索失败切片 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mover><mrow><mi>τ</mi></mrow><mo>~</mo></mover><mrow><mi>k</mi></mrow></msup></mrow></math></span>，由 EvoReflector 的诊断阶段写成 Failure Report <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>d</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span>。下一轮计划与脚本以 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><msup><mi>ℱ</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>d</mi><mrow><mi>k</mi></mrow></msup><mo stretchy="false">)</mo></mrow></math></span> 为条件重新生成，不继承上一份脚本的结构。角色与工具接口保持不变。若生成失败、执行失败或轮次用尽，则退回到 best-effort 答案。主实验把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub></mrow></math></span> 设为 3，也就是首次编排之外最多两次自我演化（第 4.1 节）。</p>
+<h3 id="p1-s7">7. 核心公式与变量 / 目标 / 直觉</h3>
+<p>任务内循环的决策规则可以写成：当 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mn>1</mn></mrow></math></span> 时提交 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mrow><mi>k</mi></mrow></msup></mrow></math></span>；否则若 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>&lt;</mo><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub></mrow></math></span> 且（执行失败或 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mn>0</mn></mrow></math></span>），则</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>B</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">BuildDiagnosticBundle</mi></mrow><mo stretchy="false">(</mo><mi>q</mi><mo>,</mo><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>v</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>a</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>ℱ</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>τ</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>G</mi><mrow><mi>k</mi></mrow></msup><mo stretchy="false">)</mo><mo>,</mo></mrow></math></div>
+<div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mover><mrow><mi>τ</mi></mrow><mo>~</mo></mover><mrow><mi>k</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">RetrieveFailureSlice</mi></mrow><mo stretchy="false">(</mo><msup><mi>B</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><mtext mathvariant="monospace">FactStore</mtext><mo>,</mo><mtext mathvariant="monospace">TraceStore</mtext><mo stretchy="false">)</mo><mo>,</mo></mrow></math></div>
+<div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>d</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">GenerateFailureReport</mi></mrow><mo stretchy="false">(</mo><msup><mi>B</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mover><mrow><mi>τ</mi></mrow><mo>~</mo></mover><mrow><mi>k</mi></mrow></msup><mo stretchy="false">)</mo><mo>.</mo></mrow></math></div></div>
+<p>符号含义如下。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math></span> 是任务题面；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>P</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是第 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math></span> 轮脚本；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mover accent="true"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是该轮候选答案；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>v</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是执行状态；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>τ</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是本轮轨迹；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>ℱ</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是本轮结束时的事实库；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>G</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是依赖图；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>a</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是评估文本；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是是否批准合成；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>d</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span> 是失败报告；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub></mrow></math></span> 是轮次上限。直觉是：评估只判断「现有证据能否支撑该回答」，诊断才负责「下一轮脚本该改哪里」。二者分开，才能避免评估器既当裁判又当编剧。</p>
+<p>对外报告的准确率也写得很谨慎。设提交集合大小为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span>、得到有效裁判结果的为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mi>v</mi></mrow></msub></mrow></math></span>、判对的为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></span>，则</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi mathvariant="normal">Acc</mi></mrow><mrow><mrow><mi mathvariant="normal">E</mi><mn>2</mn><mi mathvariant="normal">E</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mi>C</mi></mrow><mrow><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msub><mrow><mi mathvariant="normal">Acc</mi></mrow><mrow><mrow><mi mathvariant="normal">valid</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mi>C</mi></mrow><mrow><msub><mi>N</mi><mrow><mi>v</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msub><mrow><mi mathvariant="normal">Cov</mi></mrow><mrow><mrow><mi mathvariant="normal">judge</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mrow><mi>v</mi></mrow></msub></mrow><mrow><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></mfrac><mo>.</mo></mrow></math></div></div>
+<p>Table 2 与 Table 14 的主分数用的是端到端 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi mathvariant="normal">Acc</mi></mrow><mrow><mrow><mi mathvariant="normal">E</mi><mn>2</mn><mi mathvariant="normal">E</mi></mrow></mrow></msub></mrow></math></span>，裁判失败仍留在分母里，不会因为丢掉难判样本而抬高分数。附录还给出方法侧与裁判侧的 token 合计，用于把准确率变化和代价变化放在同一套记号下阅读。</p>
+<h3 id="p1-s8">8. Toy example</h3>
+<p>设想一道需要同时满足两个约束的检索题：既要核对某项赛事的举办年份，又要核对一位人物当时的公开身份。第一轮脚本可能让同一个 Researcher 沿一条关键词链路把两件事一起搜完，再交给 Synthesizer。评估发现年份证据充分，但身份约束未被覆盖，于是 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>e</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mn>0</mn></mrow></math></span>。Failure Report 不必重写工人模型，只需指出「一条搜索路径同时承担两件互不蕴含的核实」，并建议下一轮把核实拆成两个可并行的 Jobs，同时把已审核的年份事实留在 FactStore。第二轮脚本于是只围绕缺口重建控制流。附录 E 的 BrowseComp Question 49 就是这一逻辑的实例级展开：两轮执行被逐项记录，第二轮改的是编排而不是把第一轮已确认证据作废。这个玩具图景要说明的是：演化的最小单位是脚本，不是整段对话历史。</p>
+<h3 id="p1-s9">9. Baselines</h3>
+<p>匹配设置下的三个基线都使用同一骨干 DeepSeek-V4.1-Flash，这也是论文强调「编排贡献」而不是「换一个更强模型」的前提。ReAct（Yao et al., 2023）代表单线程推理—行动循环，没有显式的多角色脚本，也没有跨轮脚本再生，用来回答「一个会用工具的智能体是否已经足够」。Frontier Agent（An et al., 2026）代表更完整的智能体系统对照，用来衡量 COS 相对当代智能体框架的增量。DeepSeek Harness（DeepSeek-AI, 2026a）是与骨干同门的官方/配套编排或评测装置，用来排除「只是换了一套厂商默认脚手架」这种解释。Table 2 上半部分还列出了公开报告系统（如 MiroThinker-H1、Kimi K2.6、GPT-6 Astra 等），但它们不在同一骨干与同一协议下，只能当作外部参照，不能当作受控基线。Table 1 中的 AFlow、Magentic-One、TextGrad 等则是方法谱系对照，并未全部进入 Table 2 的匹配评测。</p>
+<h3 id="p1-s10">10. 实验设置</h3>
+<p>四个基准：BrowseComp（Table 14 记 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub><mo>=</mo><mn>1266</mn></mrow></math></span>）、FrontierScience-Olympiad（FSO，100 题，无网络搜索）、FrontierScience-Research（FSR，60 题，无网络搜索）、xbench-DeepSearch-2510（100 题）。匹配设置下全部系统使用 DeepSeek-V4.1-Flash。主实验轮次上限 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub><mo>=</mo><mn>3</mn></mrow></math></span>。Appendix 记录的执行环境（Table 11）包括：代码仓库上述 GitHub 地址；检索与抓取为 Serper Google 与 Jina reader（带 HTTP 回退）；代码执行为 E2B；BrowseComp 裁判为经 OpenRouter 调用的 gpt-4.1。轮次消融中的采样配置见 Table 8：Planner / Orchestrator 温度为 0.1，PlanReviewer / CodeReviewer 温度为 0.0，工人与 EvoReflector 使用 profile 默认温度；工人最多 25 个 turn，输出上限至 32,768。并发为每任务 4 个平行 Jobs，每轮最多 128 个 Jobs，每轮脚本修复最多 3 次（Table 9）。总 token 上限与单任务墙钟上限均明确写为 Not configured，时长来自实测。训练算力、参数更新步数不适用：方法声明 training-free。主结果的随机种子数 Not Reported；消融使用冻结的 50 题 BrowseComp 子集，题号在条件之间保持不变。</p>
+<h3 id="p1-s11">11. 指标教学</h3>
+<p>准确率一律以百分数报告，但必须先看分母。端到端准确率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>/</mo><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span> 把裁判失败也算作未成功，适合比较系统级交付；有效样本准确率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>/</mo><msub><mi>N</mi><mrow><mi>v</mi></mrow></msub></mrow></math></span> 只在裁判给出判定时计算，容易偏高，论文把它列为辅助量。裁判覆盖率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mi>v</mi></mrow></msub><mo>/</mo><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span> 用来检查是不是「只评分好评的那部分题」。代价方面，Table 3 的 Tokens per task 与 Method time per task 是对每个问题最终有效尝试取平均（Appendix C.3）；Table 15 还拆出 method tokens、judge tokens、LLM 调用次数、工具调用次数，以及 group wall time。阅读时不要把 method time 直接当成可上线延迟：它是任务内编排与工人调用的累计方法时间，且 50 题消融里部分条件有重跑，导致总计 token 会超过「50 乘以每任务均值」。批准（approved）与 best-effort 是主机制状态，不是裁判对错：Table 16 表明被批准的答案仍可能被裁判判错，best-effort 答案也可能判对，因此不能用批准率代替准确率。</p>
+<h3 id="p1-s12">12. 可核验结果</h3>
+<p>以下数字均来自正文或表格，可按引用位置回查。</p>
+<ul>
+<li>匹配设置下 COS 在 BrowseComp 上为 89.65%，高于 Frontier Agent 的 87.28%、DeepSeek Harness 的 80.33%、ReAct 的 73.93%（Table 2；Table 14 给出计数 1135/1266、1105/1266、1017/1266、936/1266）。相对最强匹配基线的绝对差为 2.37 个百分点，与摘要一致。</li>
+<li>在 FSR 上 COS 为 53.33%（32/60），DeepSeek Harness 31.67%（19/60），ReAct 23.33%（14/60），Frontier Agent 20.00%（12/60）（Table 2、Table 14）。正文用 paired 比较写明：同一批题目上 COS 单独做对 20 题、ReAct 单独做对 2 题，exact McNemar 检验 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>≈</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></math></span>。这是全文最明确的统计检验。</li>
+<li>在 FSO 上 COS、Frontier Agent 与 DeepSeek Harness 均为 87.00%（87/100），ReAct 为 85.00%（85/100）（Table 2、Table 14）。这里没有编排优势，需在 Claim vs Evidence 中单独对待。</li>
+<li>在 xbench-2510 上 COS 为 78.00%（78/100），低于 DeepSeek Harness 的 79.00%（79/100），高于 Frontier Agent 的 74.00% 与 ReAct 的 72.00%（Table 2、Table 14）。摘要只声称在 BrowseComp 与 FSR 上超过三个基线，并未声称四项全胜，这一限制与表格一致。</li>
+<li>公开报告组里 GPT-6 Astra 的 BrowseComp 为 91.5%、GPT-5.6 Sol 为 90.4%、Apodex 1.0-H 为 90.3%，均高于匹配设置下的 COS 89.65%，但骨干与协议不同，不能直接改写为「COS 落后」或「COS 已是最好」（Table 2 上半部分）。</li>
+<li>50 题 BrowseComp 消融中，轮次上限 1/3/5 的准确率为 64.00%、72.00%、74.00%，每任务 token 为 2.60M、4.51M、5.88M，每任务方法时间为 30.30、53.16、71.65 分钟（Table 3）。正文称 3 轮设置拿到 5 轮所获 10 个百分点中的 8 个，同时更省 token 与时间。</li>
+<li>Table 16：3 轮上限下 26 题只用 1 轮、8 题用 2 轮、16 题用满 3 轮；批准 39 题中 32 题判对，best-effort 11 题中 4 题判对。5 轮上限下平均实际轮次为 2.50（正文第 4.3 节）。</li>
+<li>完成评估消融（Table 4）：默认 Evidence-Only 为 72.00%，向评估器额外提供当前脚本降到 68.00%，用由标准答案导出但不向任何智能体展示标准答案本身的裁决升到 74.00%。默认规则并不是该子集上的最高点，但提供脚本反而有害，这一点比「评估器越知情越好」的直觉更值得记住。</li>
+</ul>
+<h3 id="p1-s13">13. 真实表图阅读</h3>
+<p>先读 Table 2 的结构：上下两部分不可混用。上半是公开报告，下半才是同一骨干下的受控比较。把下半四列并排看，COS 的优势集中在 BrowseComp 的小幅领先与 FSR 的大幅领先；FSO 持平，xbench 则被 DeepSeek Harness 以 1 个百分点反超。若只引用摘要中的 89.65% 与 53.33%，会丢掉这张表真正的分布信息。</p>
+<div class="tbl">
+<table>
+<caption>Table 2 下半：匹配设置（骨干均为 DeepSeek-V4.1-Flash；数字为准确率 %，摘自论文 Table 2 / Table 14）</caption>
+<thead><tr><th>系统</th><th>BrowseComp</th><th>FSO</th><th>FSR</th><th>xbench-2510</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek Harness</td><td>80.33</td><td>87.00</td><td>31.67</td><td>79.00</td></tr>
+<tr><td>Frontier Agent</td><td>87.28</td><td>87.00</td><td>20.00</td><td>74.00</td></tr>
+<tr><td>ReAct</td><td>73.93</td><td>85.00</td><td>23.33</td><td>72.00</td></tr>
+<tr><td>COS（本文）</td><td>89.65</td><td>87.00</td><td>53.33</td><td>78.00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 3 应与 Figure 4 的文字一起读：准确率从 1 轮到 3 轮跳 8 个百分点，从 3 轮到 5 轮只再跳 2 个百分点，而 token 与时间几乎线性上升。这是典型的边际收益递减。Table 14 还提供了消融子集与全量主结果的计数对账，例如 50 题上 3 轮是 36/50，5 轮是 37/50，全量 BrowseComp 是 1135/1266，避免只看百分比造成的舍入错觉。</p>
+<div class="tbl">
+<table>
+<caption>Table 3：BrowseComp 50 题消融的轮次上限、准确率与代价（摘自论文 Table 3）</caption>
+<thead><tr><th>轮次上限</th><th>准确率</th><th>每任务 token</th><th>每任务方法时间</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>64.00%</td><td>2.60M</td><td>30.30 分钟</td></tr>
+<tr><td>3</td><td>72.00%</td><td>4.51M</td><td>53.16 分钟</td></tr>
+<tr><td>5</td><td>74.00%</td><td>5.88M</td><td>71.65 分钟</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 4 是更「反直觉」的一张表：把当前脚本交给评估器，准确率从 72% 降到 68%；提供由标准答案导出的裁决则升到 74%。阅读这张表时要守住附录 D 的协议：Provided GT 并不把标准答案文本展示给任何智能体，只替换批准规则。因此它更像「若评估器几乎不会错批，上限能到哪里」，而不是一个可部署的默认开关。默认 Evidence-Only 介于两者之间，说明评估器自身也是误差源。</p>
+<div class="tbl">
+<table>
+<caption>Table 4：完成评估信息设置对 50 题准确率的影响（摘自论文 Table 4）</caption>
+<thead><tr><th>信息设置</th><th>准确率</th></tr></thead>
+<tbody>
+<tr><td>Provided Script <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>P</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span></td><td>68.00%</td></tr>
+<tr><td>Evidence-Only（默认）</td><td>72.00%</td></tr>
+<tr><td>Provided GT</td><td>74.00%</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="p1-s14">14. Ablation</h3>
+<p>轮次上限消融是主消融。1 轮相当于几乎关闭任务内演化（仍有单轮脚本生成与评估），3 轮是主设置，5 轮探测更多演化是否还值得。收益主要出现在第一次补轮，继续加轮代价上升而准确率接近平台。Table 16 补充了机制层面的解释：相当一部分题目首轮就被批准，加轮主要服务硬例；同时 3 轮条件出现 3 次生成失败与 2 次执行失败，5 轮条件为 2 次与 1 次，说明演化循环本身会引入脚本生成与执行风险，不是免费的。</p>
+<p>评估信息消融表明，给评估器看脚本有害，给它更接近正确性的裁决有益但依赖不可部署的信号。把这两项放在一起，更合理的结论不是「评估模块已经最优」，而是「评估模块对输入十分敏感，默认证据协议是一种折中」。论文没有提供拆除 FactStore、拆除依赖图检索、或把代码脚本换成纯自然语言计划的完整对照，这些缺失应视为消融覆盖上的空白，而不是已经得到否定结果。</p>
+<h3 id="p1-s15">15. Claim vs Evidence</h3>
+<p><strong>主张一</strong>：在同一骨干下，COS 在 BrowseComp 与 FSR 上优于三个匹配基线。证据充分：Table 2 与 Table 14 的计数一致，FSR 还有 McNemar 检验。缺口是 BrowseComp 的领先幅度只有 2.37 个百分点，正文未给出该基准上对 Frontier Agent 的配对检验，统计把握不如 FSR。</p>
+<p><strong>主张二</strong>：任务内脚本演化带来可观收益。50 题上 1 轮到 3 轮的 8 个百分点是直接证据，但该子集准确率（72%）明显低于全量 89.65%，子集不是全量的无偏缩影；把 50 题消融的增益外推到 1266 题，需要更谨慎。此外，1 轮条件并不是「无编排的单智能体」，而是「有编排但不允许跨轮改写」，因此增益应解读为「允许多轮再生」的贡献，而不是「从 ReAct 到 COS」的全部贡献。</p>
+<p><strong>主张三</strong>：代码化编排加持久记忆构成独特组合（Table 1）。这张表是谱系对照，若干单元格为 dash（证据不足），不能当成受控实验。独特组合是否因果地解释 Table 2，仍然缺少逐模块拆除。</p>
+<p><strong>主张四</strong>：公开数字暗示 COS 已接近最强公开系统。证据不支持这一改写：匹配设置未包含那些公开系统，骨干不同，且至少三份公开 BrowseComp 分数高于 89.65%。</p>
+<h3 id="p1-s16">16. 贡献</h3>
+<p>方法上，论文给出一种把多智能体协调表示为可执行脚本、并以失败报告驱动脚本再生的任务内演化框架，同时用 FactStore 把证据与剧本解耦。系统上，Plan-to-Code 的多层校验、运行时 API、角色合约与诊断检索构成一套可复现的实现描述，附录表格相当完整。实证上，在同一 DeepSeek-V4.1-Flash 骨干下提供了四基准对照，并在 FSR 上给出明确的配对检验，在 BrowseComp 子集上给出轮次与评估协议消融。开源仓库与附录中的环境清单降低了「只能看故事、不能看装置」的风险。</p>
+<h3 id="p1-s17">17. 限制</h3>
+<p>论文自身的限制写得很短（第 5 节），主要包括：演化仍受轮次与预算约束；评估器会错批；脚本生成与执行可能失败；科学基准关闭了网络搜索，场景不能代表全部工具使用。还需要补上几条阅读后的限制。第一，主结果高度绑定 DeepSeek-V4.1-Flash，换成其他骨干或闭源长推理模型后编排增益是否还在，Not Reported。第二，代价很高：3 轮设置每任务约 4.51M token、约 53 分钟方法时间，讨论「可检查、可修订」时不能默认它是便宜的测试时计算。第三，FSO 持平、xbench 未取得最优，说明编排演化不是普遍主导项。第四，缺少对 FactStore、代码表示本身、以及诊断检索深度的拆除实验。第五，主表未见多次独立随机种子，BrowseComp 全量对 Frontier Agent 的差异也未见显著性检验。第六，工人工具栈依赖 Serper、Jina、E2B 与外部裁判 gpt-4.1，复现成本与网络环境耦合，不是纯本地可跑的闭环。</p>
+<h3 id="p1-s18">18. 复现要点</h3>
+<p>应先固定骨干为 DeepSeek-V4.1-Flash，并按 Table 8 设置各角色温度与输出上限，按 Table 9 设置 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mo>max</mo></mrow></msub><mo>=</mo><mn>3</mn></mrow></math></span>、每轮最多 3 次修码、每任务 4 并发。裁判必须与论文一致：BrowseComp 用 gpt-4.1，FSR 用文中的 LLM rubric judge，且端到端分母不得丢掉裁判失败样本。工具侧需对齐 Serper / Jina / E2B，或在论文中显式声明替代实现并做差异记录。50 题消融应使用附录给出的题集路径与 experiment.json 中的 SHA-256，而不是自行再抽 50 题。评估信息消融必须遵守「Provided GT 不向智能体展示标准答案文本」。报告时同时给出 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></span>、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span>、批准/best-effort 分解和 token / 时间，否则很难与 Table 14–16 对账。硬件型号 Not Reported，复现时应自行记录并避免把未出现的 GPU 名称写进对照。</p>
+<h3 id="p1-s19">19. 研究价值</h3>
+<p>对多智能体研究，这篇工作把讨论从「再加一个角色」拉回到「协调结构本身应被写成可执行、可替换的对象」。它与工作流搜索类论文形成互补：后者往往在任务家族上离线搜拓扑，COS 则在单任务执行中改脚本。对做 Agent 系统的人，Failure Report 与 FactStore 的分离是可迁移的工程原则：记忆不应随策略重写而消失，评估也不应偷偷充当策略作者。价值主要在协调层的表示与演化机制，而不在提出新的工人模型或新的强化学习算法。</p>
+<h3 id="p1-s20">20. 可执行迁移</h3>
+<p>第一，把 COS 的脚本再生接到已有编码或检索智能体时，先做一项受控实验：同一骨干、同一工具，比较「固定工作流」「固定工作流加多轮重试但不改控制流」「允许按 Failure Report 重写脚本」三种条件，在 50–100 道难题上同时记录准确率、平均轮次与 token。若第三种条件不能在 1 到 3 轮区间给出类似 Table 3 的边际曲线，就不要急着把脚本演化做成默认开关。</p>
+<p>第二，针对 Table 4 的反向结果，专门训练或提示一个评估器，比较「只看证据」「看证据加脚本」「看证据加计划但不看代码」三种输入，统计错批、错拒与最终准确率。若「看脚本」再次降低准确率，说明评估器会被编排细节干扰，后续应把评估上下文冻结为事实快照，而不是把整份源代码送进裁判。</p>
+<h3 id="p1-s21">21. 方向专用分析</h3>
+<p>从 Agent / Multi-Agent 角度看，COS 属于「显式编排 + 运行时自适应」的合流，而不是辩论式多智能体，也不是参数级的群体学习。它把 MAS 里长期存在的可解释性与适应性张力，落实成一种可执行中间表示。和近期工作流搜索（如同窗口的 ReMAS）相比，COS 的搜索发生在任务内部、以失败诊断为条件，不在验证集上用执行器 token 评估候选拓扑；和纯 ReAct 相比，它承认单线程轨迹难以表达需要分叉、复核与重分配的协调。值得警惕的是：角色目录固定，意味着这不是开放的角色发现；演化上限很小，意味着它更像带修订的测试时计算，而不是长期自我改进。若要把它推进到通用智能体操作系统，还需要回答脚本语言的安全边界、工具权限，以及评估器被操纵时的失败模式。</p>
+<h3 id="p1-s22">22. Attack / Verification lens</h3>
+<p>攻击面首先在评估器。Table 4 已经显示评估输入会改变批准行为；一个对抗性工人如果在事实包里写入看似完整、实则错引的证据，评估器可能错误批准，从而提前终止演化。其次在脚本本身：Orchestrator 生成的是可执行 Python，尽管有 API 白名单与 CodeReviewer，仍需把运行时沙箱、工具权限与外部副作用视为主要风险，而不是假设「生成代码已经被审查完」。再次，FactStore 的跨轮持久性会放大一次错误提交：错误事实被 Commit 后，可能在后续轮次被当成已审核证据。核验上，应当重跑 Table 14 的计数对账，检查端到端分母是否含裁判失败；对 FSR 复现 McNemar 的 20 对 2 分割；并对 50 题轮次消融核对 SHA-256。未在论文中看到对抗评估或提示注入实验，这类验证目前为 Not Reported。</p>
+<h3 id="p1-s23">23. 记忆总结</h3>
+<p>COS 把多智能体协调写成可执行脚本，而不是只写自然语言计划。任务内演化的单位是整份脚本，失败报告驱动再生，FactStore 负责跨轮保留已审核事实。匹配设置下它在 BrowseComp 上以 89.65% 小幅超过 Frontier Agent，在 FSR 上以 53.33% 大幅超过其余基线，并有 McNemar 检验支持。FSO 持平、xbench 未取得最优，不能把结果写成四基准全胜。3 轮是准确率与代价之间较划算的工作点，继续加到 5 轮收益很小而 token 明显上升。把脚本交给评估器会伤害 50 题准确率，说明评估上下文需要被约束。方法是 training-free 的测试时编排，不更新工人权重，因此贡献在协调层。代价以每任务数百万 token 和数十分钟计，讨论实用性必须带着这张账单。复现要同时锁定骨干、裁判、工具栈和端到端分母，否则数字无法与 Table 14 对上。</p>
+</section>
+<section class="paper" id="p2">
+<h2>论文 2｜CRISP（RL for LLMs and Agents） <span class="tag">NEW</span></h2>
+<h3 id="p2-s1">1. 基本信息</h3>
+<p>标题：Beyond the Rollout Group: Training Language Agents with Credit from Past Decisions。作者按首页印刷：Mingxuan Jiang<sup>*</sup>、Keyang Chen<sup>*</sup>、Zeping Li（Fudan University），Liming Liu（Tsinghua University），Yiwen Zhao、Yifan Wang、Jiehui Li（Fudan University），Hongyi Nie<sup>†</sup>（Northwestern Polytechnical University），Tian Qi<sup>†</sup>、Cheng Ye（Shanghai Dewu Information Group Co., Ltd.）。前两位同等贡献，Hongyi Nie 与 Tian Qi 为通讯作者，邮箱按 PDF 为 hy_nie@mail.nwpu.edu.cn 与 qitian@dewu.com。arXiv：<a href="https://arxiv.org/abs/2612.03272">2612.03272</a>，v1 科目为 Artificial Intelligence (cs.AI)，PDF 页眉日期 2 Dec 2026，列入 2026-12-03 周四新公告窗口。链接：<a href="https://arxiv.org/abs/2612.03272">abs</a>、<a href="https://arxiv.org/pdf/2612.03272">pdf</a>、<a href="https://arxiv.org/html/2612.03272">html</a>。公开代码或项目页：正文与附录均未给出，记为 Not Reported。</p>
+<h3 id="p2-s2">2. 一句话定位</h3>
+<p>CRISP 针对语言智能体强化学习里「当前 rollout 组里可比动作太少、难以做逐步信用分配」的问题，把历史回合按决策问题与决策条件检索出来，用策略条件的动作核比较成功与失败轨迹，得到带符号的历史信用，再加到当前组的基线优势上。</p>
+<h3 id="p2-s3">3. 人话版</h3>
+<p>用分组相对策略优化（GRPO）一类方法训练语言智能体时，常见做法是：对同一个任务采样一组轨迹，用组内回报的相对高低来给每个回答打分。这个办法在最终答案可以比较时很有效，但语言智能体的一步往往是一次点击、一次搜索或一句指令，组内在「同一个决策点」上未必能看到足够多的替代动作。若某个状态下只出现了一种动作，组内对比就失去了对照，逐步信用分配会变空。</p>
+<p>最直接的补救是在中间状态再分叉采样，可那会显著增加 rollout 成本。另一条路是回看过去的轨迹，可过去的成功或失败不能直接当成当前动作的分数：任务上下文变了，策略也变了，把旧回报硬套到新动作上会闹出「在不同问题里做对过，所以现在也该奖励」的错误类比。</p>
+<p>CRISP 的比喻来自实例学习：人做判断时会回忆「当时面临的是什么问题、已知条件是什么、我做了什么、后来是成是败」。系统先用决策问题与决策条件检索可比较的历史回合，再问一个更细的问题：就当前这个动作而言，它与那些成功回合里的动作更像，还是与失败回合里的动作更像？更像成功则给正信用，更像失败则给负信用。于是同一批历史记录，对不同的当前动作可以给出相反的更新方向，而不是给整个时间步贴同一张旧标签。</p>
+<h3 id="p2-s4">4. 背景与缺口</h3>
+<p>语言智能体的强化学习已经从单轮答案级奖励，走到 WebShop、ALFWorld、搜索增强问答这类多轮交互。GRPO 及其变体用当前组内归一化提供无批评器的优势估计；GiGPO、SkillRL、ECPO 等则分别从组结构、技能或回合级信用入手，试图让稀疏的轨迹回报更可分。缺口在于：当前组提供的是「同一批新采样之间的相对好坏」，它不一定提供「同一决策点上不同动作之间的对照」。历史轨迹数量丰富，但若缺少与当前决策上下文和当前动作对齐的比较机制，历史就会变成噪声或错误迁移。论文要填的，不是再发明一种新的轨迹级奖励，而是一种能把过去的动作—结果关系，翻译成对当前动作有符号、有幅度的信用的方法。</p>
+<h3 id="p2-s5">5. 核心 insight</h3>
+<p>历史信用不应当直接等于历史回报，而应当等于「当前动作与历史动作在策略更新意义上的相容性」和「这些历史回合最终成败」之间的协方差。若当前动作与成功轨迹中的动作沿着相近的参数更新方向，就应当被抬升；若它更接近失败轨迹中的动作，就应当被压低。为此，相容性必须是策略条件的，并且要随策略漂移降权，否则早期策略下的动作核会误导后期更新。把负相容性截断为零，是为了避免「很不像」被误读成「应该朝相反的成败标签走」。</p>
+<h3 id="p2-s6">6. 方法逐步拆解</h3>
+<p>第一步是决定哪些当前回合值得向历史借力。论文默认只对高熵回合计算历史信用，具体是每条轨迹中熵最高的 20% 回合（Table 7 的默认设置）。回合平均熵为</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover><mrow><mi>H</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">|</mo><msub><mi>ℛ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">|</mo></mrow></mfrac><munder><mo>∑</mo><mrow><mi>ℓ</mi><mo>∈</mo><msub><mi>ℛ</mi><mrow><mi>i</mi></mrow></msub></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>𝒱</mi></mrow></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi>log</mi><msub><mi>p</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>,</mo></mrow></math></div></div>
+<p>其中 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ℛ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 是第 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>i</mi></mrow></math></span> 个回合的回复 token 位置，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub></mrow></math></span> 是词表 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒱</mi></mrow></math></span> 上的预测分布。直觉是：模型已经很确定的步骤，组内信号往往也够用；不确定的步骤才更需要额外对照。</p>
+<p>第二步是检索。对候选历史回合，用决策问题与决策条件匹配当前回合，形成可比的实例集合。不是整段轨迹拿来就用，而是对齐「当时在问什么、已知什么」。</p>
+<p>第三步构造策略条件的动作核。设当前动作与某条历史动作对应的局部损失为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>L</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></mrow></math></span>、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>L</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></mrow></math></span>，在当前策略参数处取梯度 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mo>∇</mo><mrow><mi>U</mi></mrow></msub><msub><mi>L</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo><msub><mo stretchy="false">|</mo><mrow><mi>U</mi><mo>=</mo><msub><mi>U</mi><mrow><mi>s</mi></mrow></msub></mrow></msub></mrow></math></span>。一阶展开表明，沿 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mrow><mi>j</mi></mrow></msub></mrow></math></span> 走一小步对 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>L</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 的影响由 Frobenius 内积 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>⟨</mi><msub><mi>G</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>G</mi><mrow><mi>j</mi></mrow></msub><msub><mi>⟩</mi><mrow><mi>F</mi></mrow></msub></mrow></math></span> 决定。于是把核定义为经 token 选择算子 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>TS</mo></mrow></math></span> 后的余弦相似度</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>cos</mi><mo maxsize="1.2em" minsize="1.2em">(</mo><mo>TS</mo><mo stretchy="false">(</mo><msub><mi>G</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mo>TS</mo><mo stretchy="false">(</mo><msub><mi>G</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo maxsize="1.2em" minsize="1.2em">)</mo><mo>≈</mo><mfrac><mrow><mi>⟨</mi><msub><mi>G</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>G</mi><mrow><mi>j</mi></mrow></msub><msub><mi>⟩</mi><mrow><mi>F</mi></mrow></msub></mrow><mrow><mo fence="false" stretchy="false">‖</mo><msub><mi>G</mi><mrow><mi>i</mi></mrow></msub><msub><mo fence="false" stretchy="false">‖</mo><mrow><mi>F</mi></mrow></msub><mspace width="0.167em"></mspace><mo fence="false" stretchy="false">‖</mo><msub><mi>G</mi><mrow><mi>j</mi></mrow></msub><msub><mo fence="false" stretchy="false">‖</mo><mrow><mi>F</mi></mrow></msub></mrow></mfrac><mo>.</mo></mrow></math></div></div>
+<p>第四步处理策略漂移。对历史动作，比较它在记录时的 token 对数概率与在当前策略下的对数概率，定义均方漂移 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>d</mi><mrow><mi>j</mi></mrow></msub></mrow></math></span> 与权重 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ω</mi><mrow><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>d</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>。漂移大的记录降权，避免用过期策略的动作方向。</p>
+<p>第五步把核与成败聚合成带符号信用，并按当前任务内的幅度归一化后，加到基线优势上，得到最终逐步优势。训练时，CRISP 与 GRPO、GiGPO、SkillRL、ECPO 共享同一套模型、环境与 rollout 超参（Table 6），差别主要在优势怎么构造。</p>
+<h3 id="p2-s7">7. 核心公式与变量 / 目标 / 直觉</h3>
+<p>对当前回合 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>i</mi></mrow></math></span>，设检索到的有效历史记录为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi></mrow></math></span>，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Y</mi><mrow><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math></span> 表示该记录所属轨迹是否成功，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo>=</mo><mo>max</mo><mo stretchy="false">(</mo><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></span>。局部成功率与原始历史信用为</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mo>∑</mo><mrow><mi>j</mi></mrow></msub><msub><mi>ω</mi><mrow><mi>j</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>j</mi></mrow></msub></mrow><mrow><msub><mo>∑</mo><mrow><mi>j</mi></mrow></msub><msub><mi>ω</mi><mrow><mi>j</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mo>mean</mo><mrow><mi>j</mi></mrow></msub><mo maxsize="1.2em" minsize="1.2em">[</mo><msub><mi>ω</mi><mrow><mi>j</mi></mrow></msub><msubsup><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo stretchy="false">(</mo><msub><mi>Y</mi><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo maxsize="1.2em" minsize="1.2em">]</mo><mo>.</mo></mrow></math></div></div>
+<p>附录命题给出等价形式 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mover><mrow><mi>ω</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mo>Cov</mo><mrow><mi>ω</mi></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup><mo>,</mo><msub><mi>Y</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>，以及在同时包含成功与失败记录时</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mover><mrow><mi>ω</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mspace width="0.167em"></mspace><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo maxsize="1.2em" minsize="1.2em">(</mo><msub><mi>μ</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">succ</mi></mrow></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">fail</mi></mrow></mrow></msub><mo maxsize="1.2em" minsize="1.2em">)</mo><mo>.</mo></mrow></math></div></div>
+<p>这里 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>μ</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">succ</mi></mrow></mrow></msub></mrow></math></span>、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>μ</mi><mrow><mi>i</mi><mo>,</mo><mrow><mi mathvariant="normal">fail</mi></mrow></mrow></msub></mrow></math></span> 是两类记录上正相容性的漂移加权均值。公式的直觉非常清楚：不是「历史很成功就加分」，而是「当前动作与成功动作的相容性是否系统性高于它与失败动作的相容性」。若检索集里只有一种结局，或两类的平均相容性相同，则 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math></span>。</p>
+<p>随后在当前状态的比较集合 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ℐ</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span> 上做幅度归一化：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mrow><mi>s</mi></mrow></msub><mo>=</mo><msub><mo>max</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>ℐ</mi><mrow><mi>s</mi></mrow></msub></mrow></msub><mo stretchy="false">|</mo><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">|</mo></mrow></math></span>，</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><mtable><mtr><mtd columnalign="left"><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>/</mo><msub><mi>M</mi><mrow><mi>s</mi></mrow></msub><mo>,</mo></mtd><mtd columnalign="left"><mi>i</mi><mo>∈</mo><msub><mi>ℐ</mi><mrow><mi>s</mi></mrow></msub><mo>,</mo><mtext> </mtext><msub><mi>M</mi><mrow><mi>s</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left"><mtext>otherwise,</mtext></mtd></mtr></mtable></mrow><mspace width="2em"></mspace><msubsup><mi>A</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow><mrow><mrow><mi mathvariant="normal">final</mi></mrow></mrow></msubsup><mo>=</mo><msubsup><mi>A</mi><mrow><mi>i</mi></mrow><mrow><mrow><mi mathvariant="normal">base</mi></mrow></mrow></msubsup><mo>+</mo><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><mspace width="1em"></mspace><mi>ℓ</mi><mo>∈</mo><msub><mi>ℛ</mi><mrow><mi>i</mi></mrow></msub><mo>.</mo></mrow></math></div></div>
+<p><span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>A</mi><mrow><mi>i</mi></mrow><mrow><mrow><mi mathvariant="normal">base</mi></mrow></mrow></msubsup></mrow></math></span> 是当前 rollout 组提供的基线优势，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 是历史信用。二者相加，而不是互相替换。需要记住：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 只是组内相对尺度上的校正，正文明确说它不是对 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 的校准置信区间。</p>
+<h3 id="p2-s8">8. Toy example</h3>
+<p>设想 WebShop 里当前要在两个看似相似的商品之间选择。当前组里八条轨迹在这一步几乎都点了「加入购物车」，组内没有「返回并改筛选条件」的对照，GRPO 就很难判断这一步该不该负责最终买错。历史里却有若干次在相似决策问题（「要满足材质与价格约束的商品」）和相似条件（已打开筛选面板、当前列表偏贵）下：有的轨迹选择了更严的价格过滤并最终成功，有的继续点击昂贵商品并失败。若当前动作的更新方向更接近后者，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow><mrow><mo>+</mo></mrow></msubsup></mrow></math></span> 会在失败记录上更高，于是 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 为负，当前「加购」被压低，即使当前组里大家几乎都这样做。反过来，若当前动作是「收紧价格过滤」，它与成功记录更相容，就会得到正信用。这个例子要强调：历史信用是动作条件的，同一批记忆不会给该状态下的所有动作发同一张奖状。</p>
+<h3 id="p2-s9">9. Baselines</h3>
+<p>WebShop 与 ALFWorld 上的受控基线是 GRPO、GiGPO、SkillRL 与 ECPO，并且 Table 6 写明它们共享模型、环境、优化器与 rollout 设置，这样差异才可归因于信用构造。GRPO 是组相对策略优化的直接底线，代表「只用当前组」。GiGPO 改进组内结构，代表「把组用得更精细，但仍主要依赖当前批次」。SkillRL 从技能或分层角度利用经验，代表另一条「复用过去」的路径。ECPO 是最强的逐步/回合信用对照之一，Table 1 显示它在 ALFWorld 上整体最高，因此是必须认真对待的对手，而不是弱基线。搜索增强问答额外列入 Search-R1、ZeroSearch、StepSearch、EvolveR，其中标 * 的数字是复现 Xia et al. (2026) 的报告值，阅读时要与作者自己跑的 SkillRL / GiGPO / ECPO / CRISP 分开，不要把跨报告数字当成完全同实现。</p>
+<h3 id="p2-s10">10. 实验设置</h3>
+<p>Table 6 是共享设置的主来源。WebShop 与 ALFWorld 使用 Qwen3-4B 与 Qwen3-8B；搜索问答使用 Qwen2.5-7B-Instruct。最大交互轮次分别为 15、50、4；prompt token 上限为 4096、2048、4096；回复 token 上限为 512、512、500。Thinking mode 在 WebShop 关闭，在 ALFWorld 与 Search QA 打开。优化器均为 AdamW，学习率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math></span>，PPO minibatch 为 64 / 256 / 256，PPO 比率边界 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">[</mo><mn>0.8</mn><mo>,</mo><mn>1.2</mn><mo stretchy="false">]</mo></mrow></math></span>。每个迭代的任务组数为 16 / 16 / 256，每组轨迹数为 8 / 8 / 5，训练温度为 1.0。ALFWorld 上所有策略在 RL 前先做任务特定 SFT（Table 1 题注与 Appendix B.4）。评估：附录写明报告三次评估种子的均值与样本标准差；WebShop 每个种子 500 个任务，任务列表在方法间相同。训练墙钟在 Table 7 中给出 WebShop + Qwen3-4B 上若干设置的小时数，例如默认 CRISP 为 8.66 小时，GiGPO 为 8.72 小时。训练用的具体 GPU 型号 Not Reported。公开代码 Not Reported。</p>
+<h3 id="p2-s11">11. 指标教学</h3>
+<p>WebShop 同时报告 Task Score 与 Success (%)。Success 是任务是否达成目标的硬指标；Task Score 通常纳入部分完成或商品匹配程度，因此可以高于成功率，阅读时不要把 86.09 的分数直接说成 86% 成功率。ALFWorld 报告 All 以及 Pick、Look、Clean、Heat、Cool、Pick2 等子类型成功率，All 是总体，子类型用于看增益是否集中在某一类交互。Search QA 按单跳与多跳分列 NQ、TriviaQA、PopQA、HotpotQA、2Wiki、MuSiQue、Bamboogle，并给出平均；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>†</mi></mrow></math></span> 表示训练域内，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>⋆</mo></mrow></math></span> 表示域外，平均把迁移和拟合放在同一行，需要分开看。Table 5 的 Spearman 相关不是任务分数，而是核分数与「若对历史动作做一步对数概率更新」之间的单调关系，用来检查动作核是否真的预测了局部更新效应。Table 3 的命令占比用来描述历史信用落在哪些动作类型上，不是性能指标。</p>
+<h3 id="p2-s12">12. 可核验结果</h3>
+<ul>
+<li>WebShop、Qwen3-4B：CRISP 的 Task Score 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>86.09</mn><mi>±</mi><mn>0.96</mn></mrow></math></span>、Success 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>77.07</mn><mi>±</mi><mn>0.81</mn></mrow></math></span>，高于 ECPO 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>83.91</mn><mi>±</mi><mn>1.22</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>74.27</mn><mi>±</mi><mn>1.14</mn></mrow></math></span>，也高于 GRPO、GiGPO、SkillRL（Table 1）。</li>
+<li>WebShop、Qwen3-8B：CRISP 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>91.12</mn><mi>±</mi><mn>0.69</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>83.53</mn><mi>±</mi><mn>0.58</mn></mrow></math></span>，ECPO 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>89.43</mn><mi>±</mi><mn>0.74</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>73.73</mn><mi>±</mi><mn>0.70</mn></mrow></math></span>。8B 上成功率的领先比分数更醒目（Table 1）。</li>
+<li>ALFWorld All：4B 上 CRISP 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>90.95</mn><mi>±</mi><mn>1.80</mn></mrow></math></span>，低于 ECPO 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>91.43</mn><mi>±</mi><mn>0.71</mn></mrow></math></span>；8B 上 CRISP 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>91.90</mn><mi>±</mi><mn>2.18</mn></mrow></math></span>，低于 ECPO 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>93.33</mn><mi>±</mi><mn>1.09</mn></mrow></math></span>（Table 1）。CRISP 并非在所有环境、所有骨干上都压过最强基线。4B 的 Pick 上 CRISP 与 GiGPO 同为 100.00；8B 的 Look 上 CRISP 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>87.18</mn><mi>±</mi><mn>8.88</mn></mrow></math></span>，标准差很大，不宜过度解释单类领先。</li>
+<li>Search QA：CRISP 平均 46.2，高于 GiGPO 的 44.7、ECPO 的 42.1、EvolveR* 的 43.1（Table 2）。域内 NQ 49.6、HotpotQA 45.4 为该行最高；域外 2Wiki 46.9 明显好于 ECPO 的 42.4。但并非每列第一：PopQA 上 ZeroSearch* 为 51.5，高于 CRISP 的 47.2；MuSiQue 上 StepSearch* 为 22.6，高于 21.2；Bamboogle 上 EvolveR* 为 54.4，高于 47.2。带 * 的数字来自复现文献，比较时需保留标记。</li>
+<li>参考池消融（Table 4，WebShop、Qwen3-4B）：用过去回合为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>86.09</mn><mi>±</mi><mn>0.96</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>77.07</mn><mi>±</mi><mn>0.81</mn></mrow></math></span>；改用当前 rollout 组降到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>83.19</mn><mi>±</mi><mn>0.98</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>72.20</mn><mi>±</mi><mn>0.87</mn></mrow></math></span>；用当前 rollout batch 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>85.24</mn><mi>±</mi><mn>0.44</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>74.53</mn><mi>±</mi><mn>0.23</mn></mrow></math></span>。过去回合优于「只用此刻的组或批」，这一项直接支持标题中的 Beyond the Rollout Group。</li>
+<li>动作核诊断（Table 5）：在「只更新输出头、只看动作 token」时，WebShop / ALFWorld 的 Spearman 为 0.710 / 0.571；全模型只看动作时降为 0.550 / 0.177；全模型看完整回复时进一步降为 0.230 / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>0.021</mn></mrow></math></span>。核与真实更新方向的一致性，强烈依赖于表示范围和是否只聚焦动作 token。</li>
+<li>回合选择（Table 7）：默认 top entropy 20% 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>86.09</mn><mi>±</mi><mn>0.96</mn></mrow></math></span> / <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>77.07</mn><mi>±</mi><mn>0.81</mn></mrow></math></span>、耗时 8.66 小时；扩到 50% 与 80% 分数升至 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>87.42</mn><mi>±</mi><mn>1.31</mn></mrow></math></span> 与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>89.99</mn><mi>±</mi><mn>0.96</mn></mrow></math></span>，但时间升至 14.15 与 18.77 小时；随机 20% 为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>84.68</mn><mi>±</mi><mn>0.47</mn></mrow></math></span>，低于按熵选择。默认设置接近 GiGPO 的 8.72 小时，却高出约 5 个 Task Score 点。</li>
+<li>Table 3：ALFWorld 全部回合中导航或检查占 68.23%，但在历史信用非零的回合里占 87.58%（样本量为 421,344 与 23,197）。历史信用更常落在探索与检查，而不是「其他命令」。</li>
+</ul>
+<h3 id="p2-s13">13. 真实表图阅读</h3>
+<p>Table 1 要按环境和骨干分块读，不能只看 WebShop 的加粗数字。WebShop 上 CRISP 两规模都领先；ALFWorld 上 ECPO 的 All 更高，CRISP 在若干子类型上互有胜负。把 ALFWorld 写成「全面超过」会与表格冲突。标准差在部分子类型（如 Look）上很大，三点估计的排序可能不稳定。</p>
+<div class="tbl">
+<table>
+<caption>Table 1 摘录：WebShop 与 ALFWorld All（均值 ± 标准差，摘自论文 Table 1）</caption>
+<thead><tr><th>方法</th><th>WS Score 4B</th><th>WS Succ. 4B</th><th>ALF All 4B</th><th>WS Score 8B</th><th>WS Succ. 8B</th><th>ALF All 8B</th></tr></thead>
+<tbody>
+<tr><td>GRPO</td><td>80.42 ± 0.61</td><td>70.13 ± 1.15</td><td>71.67 ± 1.49</td><td>81.21 ± 0.74</td><td>75.47 ± 0.76</td><td>89.05 ± 1.49</td></tr>
+<tr><td>GiGPO</td><td>81.09 ± 0.23</td><td>71.07 ± 1.03</td><td>88.33 ± 2.06</td><td>83.77 ± 0.77</td><td>75.80 ± 0.60</td><td>88.33 ± 1.49</td></tr>
+<tr><td>SkillRL</td><td>72.55 ± 1.67</td><td>59.87 ± 1.70</td><td>74.52 ± 1.65</td><td>86.31 ± 0.35</td><td>73.27 ± 0.42</td><td>84.29 ± 1.24</td></tr>
+<tr><td>ECPO</td><td>83.91 ± 1.22</td><td>74.27 ± 1.14</td><td>91.43 ± 0.71</td><td>89.43 ± 0.74</td><td>73.73 ± 0.70</td><td>93.33 ± 1.09</td></tr>
+<tr><td>CRISP</td><td>86.09 ± 0.96</td><td>77.07 ± 0.81</td><td>90.95 ± 1.80</td><td>91.12 ± 0.69</td><td>83.53 ± 0.58</td><td>91.90 ± 2.18</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 4 是标题主张的直接证据：把参考从「过去回合」换成「当前组」后，成功率从 77.07 降到 72.20，已经接近或低于 ECPO 在同设置下的 74.27，说明历史对照不是可有可无的装饰。当前 batch 介于两者之间，说明扩大「此刻」的对照有帮助，但仍不如跨迭代记忆。</p>
+<div class="tbl">
+<table>
+<caption>Table 4：参考池消融（WebShop，Qwen3-4B，摘自论文 Table 4）</caption>
+<thead><tr><th>设置</th><th>Task Score</th><th>Success (%)</th></tr></thead>
+<tbody>
+<tr><td>CRISP（过去回合）</td><td>86.09 ± 0.96</td><td>77.07 ± 0.81</td></tr>
+<tr><td>当前 rollout batch</td><td>85.24 ± 0.44</td><td>74.53 ± 0.23</td></tr>
+<tr><td>当前 rollout group</td><td>83.19 ± 0.98</td><td>72.20 ± 0.87</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 7 则揭示默认 20% 是计算预算下的工作点，不是性能最优。把覆盖提高到 80%，Task Score 可以到 89.99，几乎再涨 4 点，但时间翻倍以上。若只报告默认数字，会低估方法上限，也会低估代价弹性。</p>
+<div class="tbl">
+<table>
+<caption>Table 7：回合选择与训练时间（WebShop，Qwen3-4B，摘自论文 Table 7）</caption>
+<thead><tr><th>设置</th><th>Task Score</th><th>Success (%)</th><th>时间（小时）</th></tr></thead>
+<tbody>
+<tr><td>Top entropy 20%（默认）</td><td>86.09 ± 0.96</td><td>77.07 ± 0.81</td><td>8.66</td></tr>
+<tr><td>Top entropy 50%</td><td>87.42 ± 1.31</td><td>79.27 ± 1.85</td><td>14.15</td></tr>
+<tr><td>Top entropy 80%</td><td>89.99 ± 0.96</td><td>80.93 ± 1.22</td><td>18.77</td></tr>
+<tr><td>Random 20%</td><td>84.68 ± 0.47</td><td>75.53 ± 0.90</td><td>9.20</td></tr>
+<tr><td>GiGPO</td><td>81.09 ± 0.23</td><td>71.07 ± 1.03</td><td>8.72</td></tr>
+<tr><td>SkillRL</td><td>72.55 ± 1.67</td><td>59.87 ± 1.70</td><td>9.75</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="p2-s14">14. Ablation</h3>
+<p>参考池消融支持「必须超出当前组」。回合选择消融支持「应当优先选高熵回合」：同样 20% 预算下，随机选择弱于按熵选择；加大覆盖能继续涨点，说明默认阈值偏保守。Table 5 虽不是标准性能消融，但功能上是对核定义的诊断：一旦核的计算离开「动作 token、较局部的参数」，它与真实一阶更新的相关会迅速变弱，这为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>TS</mo></mrow></math></span> 与动作聚焦提供了证据，也提醒实现者不要把整段思维链的梯度随便拿来当核。尚未在主表看到「去掉漂移权重 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ω</mi><mrow><mi>j</mi></mrow></msub></mrow></math></span>」「保留负相容性」「去掉中心化 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover><mrow><mi>Y</mi></mrow><mo stretchy="true">¯</mo></mover><mrow><mi>i</mi></mrow></msub></mrow></math></span>」的完整性能对照；这些更接近公式核心的拆除，主要在附录的数学性质中讨论，经验强度弱于 Table 4 与 Table 7。</p>
+<h3 id="p2-s15">15. Claim vs Evidence</h3>
+<p><strong>主张一</strong>：历史对照能补充当前组监督，并提升语言智能体 RL。WebShop 与 Search QA 平均上的证据较强，参考池消融也指向同一机制。缺口是 ALFWorld 总体被 ECPO 压过，不能写成「全面新 SOTA」。</p>
+<p><strong>主张二</strong>：信用是动作条件的，同一批历史可以对不同当前动作给出不同方向。这更多由公式与案例分析支撑；主表没有一项直接把「动作条件符号翻转」量化成数据集级别的统计，除个案与协方差恒等式外。主张合理，但群体证据偏间接。</p>
+<p><strong>主张三</strong>：方法在可接受的额外时间下工作。默认设置与 GiGPO 几乎同样是 8.7 小时左右，这一点成立；但 Table 7 显示若追更高分数，时间会到 18.77 小时，不能把默认成本说成方法的全部成本。</p>
+<p><strong>主张四</strong>：域外搜索问答同样受益。2Wiki 上的领先支持迁移，但若干域外列的最高值来自带 * 的外部报告方法，且 Search QA 只在 Qwen2.5-7B-Instruct 上报告，规模外推不足。</p>
+<h3 id="p2-s16">16. 贡献</h3>
+<p>概念上，论文把实例学习式的「按决策问题与条件回忆」写成可插入现有组相对 RL 的信用模块。方法上，策略条件动作核、漂移加权、中心化协方差与组内归一化构成一条完整的从检索到优势的管道，并且明确与基线优势相加而非替换。实证上，在共享超参下提供了三个环境、两个规模（购物与家居）以及一组搜索问答数字，并用参考池和熵选择消融支撑「为什么要看过去、看哪些步」。分析上，Table 5 与 Table 3 尝试打开核与信用落点，而不是只交任务分数。</p>
+<h3 id="p2-s17">17. 限制</h3>
+<p>论文 Limitations 承认历史检索与核计算引入额外开销，信用在缺乏成败对照时为零，以及核只是局部一阶近似。还需补充：没有公开代码，复现门槛高于声称「插入现有 RL」的叙述；GPU 类型与完整训练步数/迭代次数在主表中不完全，部分细节需到附录逐项核对；ALFWorld 未超过 ECPO，说明历史核不是普遍更强的逐步信用；Search QA 混入跨论文复现数字；评估是三种子，对标准差较大的子类型说服力有限；高熵 20% 是成本折中，论文没有在 ALFWorld 与 Search QA 上同样完整地展示覆盖率—时间曲线；动作核依赖梯度，应用到更大模型时的内存与稳定性 Not Reported。</p>
+<h3 id="p2-s18">18. 复现要点</h3>
+<p>必须与基线共享 Table 6 的全部 rollout 与优化设置，否则优势函数的比较无效。实现上先复现默认：只对 top entropy 20% 回合检索历史，使用动作聚焦的核、漂移权重、中心化信用与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mrow><mi>s</mi></mrow></msub></mrow></math></span> 归一化，再把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span> 加到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>A</mi><mrow><mi>i</mi></mrow><mrow><mrow><mi mathvariant="normal">base</mi></mrow></mrow></msubsup></mrow></math></span>。ALFWorld 不要跳过任务特定 SFT。评估按三个种子、WebShop 每种子 500 题且任务列表固定来报告均值与样本标准差。若要对照 Table 7，需记录墙钟，并分别跑随机 20% 与更高熵覆盖。核的实现应能复现 Table 5 的相关模式，否则很可能算错了 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>TS</mo></mrow></math></span> 或用了整段回复梯度。因无官方仓库，应在实验日志中固定检索索引、历史池容量与更新频率，这些量若被漏写，结果会不可比。</p>
+<h3 id="p2-s19">19. 研究价值</h3>
+<p>对 RL for LLMs and Agents，这篇工作击中一个非常具体的瓶颈：组相对方法在逐步决策上「对照不足」，而补对照不一定要当场分叉采样。它提示一条比「更大 group size」更便宜的路径——有条件地重用过去决策。对做过程奖励或回合信用的人，中心化协方差是一个可检查的设计原则：避免把局部成功率误当成当前动作的质量。价值主要在信用分配机制，而不在新环境或新骨干。</p>
+<h3 id="p2-s20">20. 可执行迁移</h3>
+<p>第一，在已有 GiGPO / GRPO 的 WebShop 或同类购物环境里，插入一个「当前组 vs 当前 batch vs 过去回合」的三路参考池开关，严格锁定 Table 6 超参，只改参考来源，看能否复现 Table 4 的排序。若排序复现失败，先查检索特征是不是真的用了决策问题与决策条件，而不是整段观察的相似度。</p>
+<p>第二，把 Table 7 做成一条覆盖率—分数—时间曲线，并在一个不在原文中的环境（例如计算机使用或多跳工具调用）上重跑。若 20% 高熵在新环境里不再优于随机，或 80% 的额外收益消失，说明熵选择是环境依赖的启发式，需要重新校准，而不是当成通用超参。</p>
+<h3 id="p2-s21">21. 方向专用分析</h3>
+<p>在 RL for language agents 的谱系里，CRISP 站在「不增加在线分叉、只改优势估计」这一侧，与过程奖励模型、树搜索式展开、以及纯结果奖励的 GRPO 都不同。它依赖可检索的历史决策，因此更适合回合结构清晰、成败标签可定义的任务，对开放式长程任务，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Y</mi><mrow><mi>j</mi></mrow></msub></mrow></math></span> 本身可能延迟且含噪。和同窗口其他 RL 稿相比，它不是在讨论学习率迁移或专家合并，而是直接改智能体逐步更新信号，和用户优先的「RL for LLMs and Agents」更贴合。一个开放问题是：历史池会不会强化早期的错误技能模板，从而在后期形成自举偏差；漂移权重减轻了策略过期，但不自动处理「过去系统性偏差」。另一个问题是与 ECPO 的互补：若二者在 ALFWorld 与 WebShop 上各有胜场，更有价值的后续或许是组合而不是替换。</p>
+<h3 id="p2-s22">22. Attack / Verification lens</h3>
+<p>若历史池被污染——例如早期探索大量「看起来相似但标签错误」的轨迹，或环境奖励被绕过——协方差项会把错误成败关联写入 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></span>。检索若只看表面相似的决策问题，也可能把不同约束的任务误配在一起，造成错误的正信用。核基于梯度，存在被极端 token 或超长思维链主导的风险，Table 5 已显示全回复梯度会破坏相关。核验应优先复现 Table 1 的 WebShop 排序与 Table 4 的参考池排序，这两项对实现错误最敏感；再检查 Table 5 的相关是否仍随「输出头 / 全模型 / 全回复」单调下降。论文未提供针对奖励黑客或恶意历史注入的实验，记为 Not Reported。没有代码仓库，使得第三方核验必须从公式与超参表重新实现，不确定性高于有官方实现的工作。</p>
+<h3 id="p2-s23">23. 记忆总结</h3>
+<p>CRISP 要解决的是语言智能体 RL 里当前 rollout 组缺少可比动作的问题。它用决策问题与条件检索历史回合，再用策略条件动作核比较当前动作与历史动作。信用等于正相容性与成败标签的中心化协方差，而不是把旧回报直接贴到新步骤上。最终优势是基线优势加归一化历史信用，两者共存。WebShop 上 4B 与 8B 都超过所列基线，搜索问答平均也最高，但 ALFWorld 总体仍由 ECPO 领先。参考池消融说明「看过去」确实比只看当前组更强。默认只处理 20% 高熵回合是成本选择，把覆盖提到 80% 还能再涨分，但时间明显增加。动作核应当聚焦动作 token，否则与真实更新方向的相关会塌掉。正文未提供公开代码，复现需严格对齐 Table 6 与评估种子协议。</p>
+</section>
+<section class="paper" id="p3">
+<h2>论文 3｜Policy Forcing（Video / Multimodal Acceleration） <span class="tag">NEW</span></h2>
+<h3 id="p3-s1">1. 基本信息</h3>
+<p>标题：Policy Forcing: Learning KV Cache Masking Policy for AR Video Generation。作者按首页印刷：Jaa-Yeon Lee、Jong Chul Ye<sup>†</sup>，单位均为 Kim Jaechul Graduate School of AI, KAIST，通讯作者为 Jong Chul Ye，邮箱 {jaayeon, jong.ye}@kaist.ac.kr。arXiv：<a href="https://arxiv.org/abs/2612.03240">2612.03240</a>，v1 科目为 Computer Vision and Pattern Recognition (cs.CV)；Artificial Intelligence (cs.AI)；Machine Learning (cs.LG)，PDF 页眉日期 2 Dec 2026，列入 2026-12-03 周四新公告窗口。链接：<a href="https://arxiv.org/abs/2612.03240">abs</a>、<a href="https://arxiv.org/pdf/2612.03240">pdf</a>、<a href="https://arxiv.org/html/2612.03240">html</a>。项目页：<a href="https://jaayeon.github.io/PolicyForcing/">https://jaayeon.github.io/PolicyForcing/</a>。本次打开项目页，可见 Paper / Code / BibTeX，并给出代码仓库 <a href="https://github.com/jaayeon/PolicyForcing">https://github.com/jaayeon/PolicyForcing</a>。论文本身没有在正文中另列第二个官方仓库。</p>
+<h3 id="p3-s2">2. 一句话定位</h3>
+<p>Policy Forcing 不改冻结的自回归视频扩散生成器，而是学习一个轻量策略，在每个去噪步、生成每一视频块之前，决定掩蔽 KV cache 里的哪些历史帧，从而使长视频与多提示生成既能利用有用历史、又能丢掉会引发漂移、伪影或提示冲突的缓存。</p>
+<h3 id="p3-s3">3. 人话版</h3>
+<p>自回归视频扩散按时间块依次生成。为了让新块接得上旧块，模型会把已经生成内容的键值缓存下来，供后续注意力使用。缓存一旦出错或变得过时，错误会被下一块继续引用，于是出现漂移：主体慢慢走样、运动冻住、或提示已经切换而画面还在重复旧内容。</p>
+<p>已有 forcing 策略往往用固定规则决定保留哪些历史 KV，例如滑窗、特殊的 RoPE 或记忆 token。规则的好处是不用训练，坏处是它不太区分「这段历史现在还该看」和「这段历史已经与当前提示或当前去噪阶段冲突」。同一套保留规则在静态镜头里可能刚好，在高运动或提示切换时却把不该留下的帧留了下来，或者反过来丢掉仍有用的帧。</p>
+<p>Policy Forcing 把「隐藏哪些缓存帧」交给一个小策略网络。生成器冻结，策略在每个去噪步单独做决定。因为一条缓存是否有用，取决于其他缓存还在不在，所以不能只给整段视频打一个分、再回传给所有掩码位。作者把掩码过程写成一个顺序 MDP：一次只考虑丢掉一帧（或停止），并用在相同条件下的反事实比较来给这一步打分。训练好的策略还可以在不重新训练的情况下接到其他生成器上，这是它相对「为每个骨架单独调规则」的实际吸引力。</p>
+<h3 id="p3-s4">4. 背景与缺口</h3>
+<p>背景是自回归视频扩散把长视频与多提示生成变成了「块间缓存 + 块内少步去噪」的计算图，KV cache 既是效率来源也是误差放大器。Self Forcing、Deep Forcing、Relax Forcing、Infinity-RoPE、MemRoPE 等分别从蒸馏、一致性、位置编码或记忆机制入手，核心仍多是规则化的保留或滚动缓存。缺口有三层。第一，规则难以在静态与动态、提示切换前后使用不同的保留集合。第二，缓存条目的效用是组合性的：留下 A 是否有好处，取决于 B 是否还在，视频级奖励无法给单个掩码位提供信用。第三，若策略坍缩成几乎固定的掩码，迁移到其他生成器时就会失效。论文要解决的不是再造一个生成器，而是为冻结生成器学习可迁移的缓存阅读策略。</p>
+<h3 id="p3-s5">5. 核心 insight</h3>
+<p>应当把缓存掩码看成逐步做减法的决策过程，而不是一次性输出整张掩码。顺序地丢掉条目，每一步的奖励取「掩码变化带来的视频级质量差」，等价于在相同其余条件下做反事实比较，于是组合效用被拆成可学习的逐步优势。再配合在去噪步与缓存帧上保持足够熵，策略才不会塌成另一条规则，也才有可能转到训练时没见过的生成器。MemRoPE 一类规则缓存仍被用作底座：策略学的是「在这座缓存之上再隐藏什么」，而不是从零设计缓存格式。</p>
+<h3 id="p3-s6">6. 方法逐步拆解</h3>
+<p>先回顾块级生成。对第 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math></span> 块，生成器在去噪步 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>τ</mi><mrow><mi>d</mi></mrow></msub></mrow></math></span> 上利用当前缓存 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>𝒞</mi><mrow><mi>t</mi></mrow></msup></mrow></math></span> 产生增量，并在块结束后更新缓存 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>𝒞</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mi mathvariant="normal">Update</mi></mrow><mo stretchy="false">(</mo><msup><mi>𝒞</mi><mrow><mi>t</mi></mrow></msup><mo>,</mo><msup><mi>x</mi><mrow><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mrow></math></span>。策略不改这一内核，只在注意力前把缓存子集藏起来。对每个去噪步 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math></span>，有效缓存为尚未被掩蔽的条目 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>𝒞</mi><mrow><mi>d</mi></mrow><mrow><mi>t</mi></mrow></msubsup><mo>=</mo><mo stretchy="false">{</mo><mo stretchy="false">(</mo><msub><mi>K</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>V</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>∈</mo><msup><mi>𝒞</mi><mrow><mi>t</mi></mrow></msup><mo>∣</mo><mo stretchy="false">[</mo><msup><mi>m</mi><mrow><mi>t</mi></mrow></msup><msub><mo stretchy="false">]</mo><mrow><mi>d</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false">}</mo></mrow></math></span>。</p>
+<p>掩码过程定义为 MDP。状态为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msup><mi>𝒞</mi><mrow><mi>t</mi></mrow></msup><mo>,</mo><msub><mi>h</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><mi>y</mi><mo>,</mo><msub><mi>μ</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>，其中 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>h</mi><mrow><mi>t</mi></mrow></msub></mrow></math></span> 是块索引相关特征，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math></span> 是文本提示，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>μ</mi><mrow><mi>t</mi></mrow></msub></mrow></math></span> 是运动相关的侧信息，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub></mrow></math></span> 是已累积掩码，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>m</mi><mrow><mn>0</mn></mrow></msub><mo>=</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math></span>。动作空间是「丢掉一个尚未丢掉的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>,</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></math></span>」或 STOP。转移把对应位置置 1。逐步奖励为视频级回报的差分</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><msub><mi>ℛ</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>T</mi></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mspace width="1em"></mspace><mo stretchy="false">(</mo><mi>γ</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>.</mo></mrow></math></div></div>
+<p>于是整条回合的目标是最大化相对空掩码的质量提升。附录讨论了该顺序掩码 MDP 与直接优化最终掩码之间的关系。</p>
+<p>因为在每一步评估所有反事实掩码代价过高，训练采用组内采样：在同一 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub></mrow></math></span> 上采样 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math></span> 个候选动作（主实验 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow></math></span>），用反事实回报与价值基线构造优势，再用 PPO 风格的裁剪目标更新策略，并用价值函数拟合回报。为避免过早 STOP 或固定模式，目标中加入熵项，并在多种 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>λ</mi></mrow></math></span> 的多步回报之间混合（Table 4 中 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>0.9</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math></span>）。推理时按贪心依次选择动作直至 STOP，得到每个去噪步的掩码。多提示场景下，长视频策略与多提示策略在切换后的块上对 logits 相加，其余块只用长视频策略（第 5.3 节）。</p>
+<h3 id="p3-s7">7. 核心公式与变量 / 目标 / 直觉</h3>
+<p>反事实组的即时奖励与优势写为：对候选 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi></mrow></math></span>，先应用动作得到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>m</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo>⊕</mo><msubsup><mi>a</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow></math></span>，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>r</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><msubsup><mi>m</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo><mo>−</mo><mi>R</mi><mo stretchy="false">(</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></span>，再</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>r</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><mover><mrow><mi>V</mi></mrow><mo stretchy="true">¯</mo></mover><mo stretchy="false">(</mo><msubsup><mi>s</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><msubsup><mi>A</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>−</mo><msub><mi>b</mi><mrow><mi>k</mi></mrow></msub><mo>,</mo></mrow></math></div></div>
+<p>其中基线 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>b</mi><mrow><mi>k</mi></mrow></msub></mrow></math></span> 混合了 STOP 的价值与其余丢掉动作的平均 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Q</mi></mrow></math></span>，并用旧策略的 STOP 概率加权。直觉是：每一步都在问「在当前已掩蔽集合之上，再丢掉这一帧，质量期望会升还是降」，而不是事后把整段视频分摊给所有被丢掉的帧。</p>
+<p>视频级奖励是多项质量项的加权和 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>w</mi><mrow><mi>c</mi></mrow></msub><mo>/</mo><msub><mi>σ</mi><mrow><mi>c</mi></mrow></msub><mo stretchy="false">)</mo><msub><mi>R</mi><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></span>，权重 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0.41</mn><mo>,</mo><mn>0.251</mn><mo>,</mo><mn>0.370</mn><mo>,</mo><mn>0.290</mn><mo stretchy="false">)</mo></mrow></math></span>（附录公式处）。时间质量项还包含对 flicker / spike 的惩罚：先从局部对数密度比构造 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mrow><mi>j</mi></mrow></msub></mrow></math></span>，再对超阈的单帧与短窗峰值做铰链惩罚，得到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mrow><mrow><mi mathvariant="normal">TQ</mi></mrow></mrow></msub></mrow></math></span>。因此优化目标并不是单纯把 VBench 的动态程度拉满，而是在运动与稳定性之间找可学习的折中。策略输入缓存与一个 STOP token，输出在去噪步—缓存帧上的丢掉概率以及 STOP；两个策略的 logits 可相加，以便组合长视频与多提示行为，而无需再训一个统一网络。</p>
+<h3 id="p3-s8">8. Toy example</h3>
+<p>考虑一个 60 秒镜头：前 20 秒小狗在雪地里几乎不动，后 40 秒开始跑动；或者多提示序列里从「女孩与狗」切到「海浪打来」。规则缓存可能在全程保留相近的早期帧。前半段这是安全的，后半段或切换后，早期帧会把旧姿态或旧场景重新注入注意力，于是出现反复闪回或提示不跟随。顺序策略可以在低运动块少丢帧，在高运动块或切换后的前几个块对较早的缓存更积极地掩蔽，并在去噪前期与后期使用不同的丢掉集合——因为不同噪声水平对历史的依赖不同。Figure 4 与 Figure 9、10 正是这一现象的实验观察：丢掉密度随运动和提示切换变化，而不是一条水平规则。玩具例子的要点是：策略学的是条件化阅读，不是一个新的固定窗长。</p>
+<h3 id="p3-s9">9. Baselines</h3>
+<p>Table 1 在 Self Forcing 生成器上比较原版 Self Forcing、Infinity-RoPE、Deep Forcing、Relax Forcing、MemRoPE，以及 MemRoPE+Ours。Self Forcing 是训练载体和底线滚动缓存；Infinity-RoPE 代表位置编码扩展；Deep / Relax Forcing 代表其他 forcing 规则，它们往往会抬高动态程度但牺牲稳定性；MemRoPE 是最强的规则缓存底座，也是「+ Ours」的直接对照，用来回答「学习掩码是否还比已经很好的规则多一截」。Table 2、Table 3 则在 CausVid、Causal Forcing、RAVEN 以及经过 CM-GRPO 微调的 RAVEN<sup>*</sup> 上比较原缓存、换上 MemRoPE、再叠加策略，用来检验无再训练迁移。消融中的 GRPO 与 Counterfactual GRPO（Table 5、6 与 Figure 7）不是视频生成器，而是策略学习器的变体：用来证明顺序 MDP 与反事实逐步优势，比把视频级奖励直接套进普通 GRPO 更可迁移。</p>
+<h3 id="p3-s10">10. 实验设置</h3>
+<p>所有策略都在 Self Forcing 上训练，该生成器基于 Wan2.1-T2V-1.3B，并使用 MemRoPE 缓存（第 5 节与 Table 4 上下文）。长视频策略的训练提示为 VidProM 的 4,096 条；多提示策略为 SVI 的 2,070 条。长视频评估是 128 条 MovieGenBench 提示、各 60 秒；多提示评估是 MemFlow 的 100 条六提示序列。硬件与并行：长视频为 3 GPU <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>×</mo></mrow></math></span> 7 个状态/GPU，多提示为 2 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>×</mo></mrow></math></span> 5；具体 GPU 型号 Not Reported。组大小 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow></math></span>；截断深度 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mrow><mi>K</mi></mrow><mo stretchy="true">¯</mo></mover></mrow></math></span> 分别在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">{</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn><mo stretchy="false">}</mo></mrow></math></span> 与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">{</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn><mo stretchy="false">}</mo></mrow></math></span> 上均匀采样；均匀混合权重 0.1；STOP 混合权重在长视频为 0.1、多提示为 0；PPO clip / dual clip 为 0.4 / 1.4；4 个 epoch，minibatch 为 21 与 32；目标 KL 0.15；熵系数 0.03；批评器 EMA <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.995</mn></mrow></math></span>；actor / critic 学习率为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow></math></span> 与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></math></span>；训练步数均为 1,000（Table 4）。生成器冻结。评估指标为 VBench 六维质量，加上每视频 flicker / spike 次数（越低越好），多提示另报 ViCLIP 文本对齐。随机种子数 Not Reported。推理为贪心顺序掩码，至 STOP 或达到截断深度。</p>
+<h3 id="p3-s11">11. 指标教学</h3>
+<p>VBench 的 Subj. / Bkg. 是主体与背景一致性，越高越说明身份与场景不漂移；Mot. 是运动平滑，Dyn. 是动态程度，Aes. / Img. 是审美与成像质量。阅读时必须把 Dyn. 和一致性、闪烁放在一起：单纯更高的 Dyn. 可能来自不稳定的大幅变化。Flick. 与 Spike 是每视频事件计数，越低越好，论文用向下箭头标出；它们是对「看起来更动」是否变成频闪的直接约束。多提示的 ViCLIP 衡量切换后五段（或 All/Post 两档，见表注）与新文本的对齐，用来检查缓存是否还在把旧提示的内容留下。Table 3 的 All / Post 在消融表 Table 6 中出现，Post 更针对「切换之后」，比全程平均更敏感。迁移表中的「+ MemRoPE」与「+ Ours」是累加关系：先替换原滑窗缓存，再叠加策略，不能把「+ Ours」理解成完全抛开 MemRoPE。</p>
+<h3 id="p3-s12">12. 可核验结果</h3>
+<ul>
+<li>Table 1（Self Forcing，128 条 60 秒 MovieGenBench）：+Ours 的 Subj./Bkg./Mot./Dyn./Aes./Img. 为 96.86 / 96.10 / 98.25 / 59.27 / 57.57 / 69.28，Flick./Spike 为 0.56 / 1.08。相对 MemRoPE（96.76 / 96.06 / 98.11 / 56.54 / 57.24 / 68.54，Flick./Spike 0.15 / 0.91），质量六项中多数提高，尤其 Dyn. 从 56.54 升到 59.27、Img. 从 68.54 升到 69.28；但闪烁与尖峰差于 MemRoPE，只明显好于 Self Forcing 的 1.93 / 3.93 以及 Infinity-RoPE、Deep / Relax Forcing 的更高闪烁。正文也写 Relax / Deep Forcing 运动更多但不稳定，每视频闪烁数次，而本文少于一次。</li>
+<li>Table 2 无再训练迁移。以 CausVid 为例：原版 Img. 57.78、Dyn. 45.26；+MemRoPE 后 Img. 64.02、Dyn. 63.57；+Ours 再把 Subj. 提到 97.04、Aes. 到 56.10、Img. 到 65.67，Dyn. 保持 63.57，但 Flick. 从 1.82 升到 2.30。Causal Forcing 上 +Ours 的 Img. 69.40、Aes. 57.75 为该组最高，Dyn. 89.43 略低于 MemRoPE 的 91.02，Flick. 从 0.26 升到 3.03。RAVEN 与 RAVEN<sup>*</sup> 上同样看到质量项常最好或并列最好，同时 Flick. 相对纯 MemRoPE 上升。正文声称在每个生成器上取得最好的主体一致性、运动平滑与成像质量，并提高审美；这一表述与 Table 2 的加粗趋势大体一致，但「最好」是在该生成器的三行内部比较，且不包含闪烁。</li>
+<li>Table 3 多提示。Self Forcing 上 +Ours 的 ViCLIP 为 24.19，高于原版 23.96 与 +MemRoPE 的 23.68，说明规则缓存单独甚至可能降低文本对齐，叠加策略后才超过原版。CausVid 上 ViCLIP 从 18.00 到 20.81 再到 22.00；Causal Forcing 从 24.69 到 24.17（MemRoPE 下降）再到 25.91；RAVEN 到 26.20，RAVEN<sup>*</sup> 到 26.12。动态程度上 +Ours 常低于纯 MemRoPE（例如 RAVEN 84.00 vs 86.60，RAVEN<sup>*</sup> 89.17 vs 92.03），同时 Aes./Img. 与 ViCLIP 更好，闪烁再次高于 MemRoPE、低于原缓存。</li>
+<li>Table 5、6 的学习器消融：在训练用的 Self Forcing 上，普通 GRPO、Counterfactual GRPO 与 Ours 的质量接近，例如长视频 Dyn. 为 56.56 / 57.03 / 59.27；但迁移到 Causal Forcing、RAVEN 等时，顺序 MDP 的 Ours 更常在主体一致性、审美与 ViCLIP 上保持优势，而消融学习器的迁移不稳定（与 Figure 7 的文字一致）。掩码熵从 Ours 的 8.38 bits 降到 GRPO 的 4.62 与 Counterfactual GRPO 的 3.98，说明去掉顺序 MDP 后掩码更易塌缩。</li>
+<li>定性与时间曲线：Figure 5 称本文在一分钟内维持动态与成像，Self Forcing 逐渐冻住，MemRoPE 从第一个 10 秒到最后 10 秒两项都下降。这些是图上的趋势描述，本文不把未读出的精确点值写成数字。</li>
+</ul>
+<h3 id="p3-s13">13. 真实表图阅读</h3>
+<p>Table 1 的正确读法是两条轴同时看：质量轴上 +Ours 相对 MemRoPE 小幅全面偏强，稳定性轴上 MemRoPE 仍是闪烁最少的。若只引用 Dyn. 与 Img. 的上升，会把方法写成「全指标优于规则缓存」，这与 Flick. 0.56 vs 0.15 不符。Deep / Relax Forcing 则展示另一种极端：Dyn. 可以到 67.76 与 72.19，但 Flick. 为 3.61 与 5.05，说明高动态很容易用闪烁买来。</p>
+<div class="tbl">
+<table>
+<caption>Table 1：Self Forcing 上的长视频生成（128 条 MovieGenBench，60 秒；摘自论文 Table 1）</caption>
+<thead><tr><th>方法</th><th>Subj.</th><th>Bkg.</th><th>Mot.</th><th>Dyn.</th><th>Aes.</th><th>Img.</th><th>Flick.↓</th><th>Spike↓</th></tr></thead>
+<tbody>
+<tr><td>Self Forcing</td><td>96.51</td><td>96.09</td><td>98.21</td><td>38.62</td><td>55.40</td><td>66.23</td><td>1.93</td><td>3.93</td></tr>
+<tr><td>Infinity-RoPE</td><td>96.28</td><td>95.76</td><td>98.07</td><td>58.15</td><td>57.96</td><td>66.95</td><td>5.16</td><td>7.16</td></tr>
+<tr><td>Deep Forcing</td><td>96.37</td><td>95.92</td><td>98.01</td><td>67.76</td><td>58.18</td><td>67.99</td><td>3.61</td><td>3.09</td></tr>
+<tr><td>Relax Forcing</td><td>96.41</td><td>95.77</td><td>97.67</td><td>72.19</td><td>58.48</td><td>68.60</td><td>5.05</td><td>1.27</td></tr>
+<tr><td>MemRoPE</td><td>96.76</td><td>96.06</td><td>98.11</td><td>56.54</td><td>57.24</td><td>68.54</td><td>0.15</td><td>0.91</td></tr>
+<tr><td>+ Ours</td><td>96.86</td><td>96.10</td><td>98.25</td><td>59.27</td><td>57.57</td><td>69.28</td><td>0.56</td><td>1.08</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 2、3 应成对阅读：迁移的亮点是同一个在 Self Forcing 上训练的策略，能在四套生成器上改善对齐与若干质量项，而不用为每个骨架重训。代价模式也迁移了——相对 MemRoPE，闪烁几乎总会上升。若应用场景把闪烁视为硬约束，MemRoPE 可能仍更安全；若场景更在乎提示跟随与成像，叠加策略才有明确理由。</p>
+<div class="tbl">
+<table>
+<caption>Table 3 摘录：多提示 ViCLIP 与闪烁（100 条 MemFlow 六提示序列；摘自论文 Table 3）</caption>
+<thead><tr><th>方法</th><th>ViCLIP</th><th>Dyn.</th><th>Aes.</th><th>Img.</th><th>Flick.↓</th><th>Spike↓</th></tr></thead>
+<tbody>
+<tr><td>Self Forcing / +MemRoPE / +Ours</td><td>23.96 / 23.68 / 24.19</td><td>44.93 / 43.40 / 44.00</td><td>60.51 / 60.02 / 60.52</td><td>71.78 / 73.60 / 73.82</td><td>5.54 / 0.04 / 0.34</td><td>8.77 / 0.55 / 0.64</td></tr>
+<tr><td>CausVid / +MemRoPE / +Ours</td><td>18.00 / 20.81 / 22.00</td><td>26.97 / 43.67 / 47.03</td><td>53.13 / 58.39 / 59.05</td><td>63.31 / 71.03 / 71.58</td><td>3.91 / 0.88 / 1.12</td><td>3.78 / 2.43 / 2.92</td></tr>
+<tr><td>Causal Forcing / +MemRoPE / +Ours</td><td>24.69 / 24.17 / 25.91</td><td>66.27 / 81.43 / 80.80</td><td>59.03 / 58.84 / 60.49</td><td>70.60 / 72.57 / 73.63</td><td>5.02 / 0.21 / 4.54</td><td>7.78 / 1.19 / 3.11</td></tr>
+<tr><td>RAVEN / +MemRoPE / +Ours</td><td>25.27 / 25.38 / 26.20</td><td>62.30 / 86.60 / 84.00</td><td>57.67 / 58.56 / 59.66</td><td>63.29 / 67.25 / 67.71</td><td>6.87 / 0.27 / 3.05</td><td>12.89 / 3.00 / 4.56</td></tr>
+<tr><td>RAVEN<sup>*</sup> / +MemRoPE / +Ours</td><td>25.26 / 24.70 / 26.12</td><td>61.93 / 92.03 / 89.17</td><td>57.37 / 56.15 / 58.27</td><td>64.95 / 68.54 / 68.97</td><td>10.53 / 0.20 / 3.03</td><td>13.61 / 2.78 / 5.48</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 5 说明：若只在 Self Forcing 上看 Dyn.，三种学习器差距不算戏剧性；迁移行才拉开。把消融只做在训练域上，会得出「普通 GRPO 也够」的错误结论。这张表是方法贡献的关键证据，而不仅是附录补充。</p>
+<h3 id="p3-s14">14. Ablation</h3>
+<p>学习器消融是主消融：顺序反事实 MDP、相对普通 GRPO 与非顺序的反事实 GRPO。训练域内质量接近，掩码熵与跨生成器迁移才暴露差异——塌缩的掩码相当于又学回一条准规则，规则一旦绑定 Self Forcing 的缓存统计，就难转到 CausVid 或 RAVEN。策略组合方式（切换后对 logits 求和）属于系统设计，论文用 Table 3 的全生成器提升来支撑，但没有把「只使用长视频策略」「只使用多提示策略」「logits 相加」三行完整列在同一张主表，组合规则的必要性因此略弱于学习器消融。超参表列出了 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi></mrow></math></span>、熵系数与截断深度，但这些量的逐项拆除数字主要在附录与训练曲线（Figure 11）中，正文没有同等篇幅的表格。</p>
+<h3 id="p3-s15">15. Claim vs Evidence</h3>
+<p><strong>主张一</strong>：学习到的掩码改善长视频质量并保持一致性。Table 1 支持相对 Self Forcing 与多数 forcing 规则的质量提升，也支持相对 MemRoPE 的小幅质量增益。缺口是闪烁与尖峰不如 MemRoPE，不能写成无代价的全面超越。</p>
+<p><strong>主张二</strong>：同一策略可在无再训练下迁移。Table 2、3 覆盖四套生成器，方向一致，证据较强。缺口是没有报告迁移时的方差或多次随机种子，部分指标（尤其 Causal Forcing 上 Flick. 从 0.26 到 3.03、4.54）显示稳定性代价在某些骨架上会被放大，迁移并非「免费午餐」。</p>
+<p><strong>主张三</strong>：顺序 MDP 是可迁移性的原因。掩码熵与 Figure 7 / Table 5、6 提供了比单纯最终分数更有说服力的机制证据。缺口是消融学习器的实现细节若与主方法在网络容量或采样上不完全对齐，归因会变弱；正文对这一点的说明有限。</p>
+<p><strong>主张四</strong>：方法加速了生成。论文主题是质量与提示跟随，不是延迟或吞吐。策略本身要在每块、每去噪步上跑一个小网络并做顺序决策，额外开销的毫秒数 Not Reported。不宜把本文当作已经验证的推理加速论文，它首先是「更会读缓存的视频生成控制」。</p>
+<h3 id="p3-s16">16. 贡献</h3>
+<p>方法上，把 KV cache 掩码写成逐步反事实 MDP，并为冻结自回归视频扩散学习可组合、可迁移的轻量策略。系统上，明确把 MemRoPE 当作可掩蔽的底座，而不是另起一套缓存格式，降低了接入成本。实证上，在 Self Forcing 上给出与多种 forcing 规则的对照，并在四个未参与训练的生成器上展示无再训练迁移，同时用学习器消融把可迁移性与掩码不塌缩联系起来。项目页与代码链接使定性视频与实现可以被核验。</p>
+<h3 id="p3-s17">17. 限制</h3>
+<p>生成器被冻结，策略无法补偿底座模型本身的能力上限；训练只在 1.3B 级 Self Forcing / Wan2.1-T2V 上进行，更大或非 Wan 家族的迁移仍属外推。闪烁相对最佳规则缓存上升，是稳定性和动态之间的真实折中，不是表格噪声。GPU 型号、评估种子与策略推理耗时 Not Reported，效率主张缺乏数字。奖励是手工加权的质量组合，权重给定后没有完整的权重敏感性表。顺序决策的截断深度很浅（最多约 5–6 次丢掉），策略探索的掩码空间有限。LLM Usage Statement 表明写作过程使用了语言模型，但不影响对表中数字的核验。多提示组合规则缺少一张完整的三路对照表。</p>
+<h3 id="p3-s18">18. 复现要点</h3>
+<p>必须冻结 Self Forcing（Wan2.1-T2V-1.3B）并在 MemRoPE 缓存上训练，否则与 Table 1 的「+ Ours」定义不一致。超参应对齐 Table 4：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow></math></span>、1,000 步、所列学习率、熵系数 0.03、混合 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi></mrow></math></span>。评估提示集要分开：长视频用 128 条 MovieGenBench 60 秒，多提示用 MemFlow 100 条六提示序列，并同时报告 VBench 六维与 Flick./Spike，多提示加 ViCLIP。迁移实验应只加载在 Self Forcing 上训好的策略，不得在目标生成器上继续更新。消融至少复现 GRPO 与 Counterfactual GRPO，并记录掩码熵，否则无法对应「不塌缩才能迁移」的机制主张。推理用贪心顺序掩码至 STOP。硬件需自行记录型号与墙钟，因为原文未给出。</p>
+<h3 id="p3-s19">19. 研究价值</h3>
+<p>对 Efficient Video AI，这篇工作把「缓存里该看什么」从启发式规则变成可学习、且可迁移的策略，而且不必重训昂贵的视频生成器。它连接了视频扩散中的 forcing 文献与强化学习中的反事实逐步信用，提供了一条对 KV cache 做条件化阅读的路径。对做测试时控制或插件式加速的人，可迁移性比在单一骨架上再涨一点 Dyn. 更有信息量。它也提醒：缓存控制的目标函数必须显式包含稳定性，否则动态指标会引向闪烁。</p>
+<h3 id="p3-s20">20. 可执行迁移</h3>
+<p>第一，在一个已有 MemRoPE 或滑窗缓存的自回归视频生成器上，插入冻结的 Policy Forcing 策略，先不重训，直接复现 Table 2 式的三行对照（原缓存 / +规则缓存 / +策略），并强制同时记录 Flick./Spike。若质量上升而闪烁越界，再只调整奖励里 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mrow><mrow><mi mathvariant="normal">TQ</mi></mrow></mrow></msub></mrow></math></span> 的阈值或权重，做一次小规模重训，观察能否在不失去 ViCLIP 增益的前提下把闪烁拉回规则缓存附近。</p>
+<p>第二，把同样的顺序掩码 MDP 接到非视频的长上下文 KV 淘汰，例如把「丢掉哪一帧」换成「丢掉哪一段历史 token」，在一个冻结 LLM 上用任务奖励做反事实逐步优势，并检查掩码熵是否同样预测跨模型迁移。若熵塌缩伴随迁移失败，就复制了本文最重要的机制发现，而不是只搬运了视频指标。</p>
+<h3 id="p3-s21">21. 方向专用分析</h3>
+<p>从 Video / Multimodal Acceleration 看，本文加速的是「错误缓存造成的质量崩溃与提示不跟随」，不是用量化或 token 剪枝直接减 FLOPs。它与同窗口的 TimeTD、Re2Re 不同：后两者压缩理解侧视觉 token，本文控制生成侧 KV 阅读。和 AutoCache 那种用智能体搜索缓存策略相比，Policy Forcing 把策略本身当成强化学习对象，并强调逐步反事实信用。这对长视频自回归尤其关键，因为缓存会跨数十秒累积。局限也清楚：若评估协议不报告延迟，就很难把它排进严格的 serving 加速榜；它更应被放在「可控的长视频生成」与「可迁移的缓存策略」交叉处。对多提示生成，ViCLIP 在若干骨架上出现「MemRoPE 单独下降、加策略后再上升」的模式，说明规则记忆可能过度绑定旧提示，学习掩码的价值正在于有条件地遗忘。</p>
+<h3 id="p3-s22">22. Attack / Verification lens</h3>
+<p>策略若被对抗提示或异常运动统计推向过度掩蔽，可能把仍需要的身份帧丢掉，造成主体替换；若掩蔽不足，则回到规则缓存的漂移。因为生成器冻结，攻击者不能直接改权重，但可以寻找让策略在 STOP 前丢掉关键帧的提示。奖励加权是另一处可被「刷指标」的地方：若评估只看 Dyn.，策略会被推向 Deep / Relax Forcing 那一类高闪烁解。核验应同时盯住 Table 1 的质量与 Flick.，并在迁移表上检查「质量增益是否总伴随着闪烁回升」。项目页提供并排视频，应用来核对表格趋势是否与可见伪影一致，但不能替代指标复算。评估种子与置信区间缺失，小幅指标差（例如 Img. 的 0.2–0.5）应视为点估计。代码仓库已在项目页给出，复现时应核对是否包含训练脚本还是仅推理演示。</p>
+<h3 id="p3-s23">23. 记忆总结</h3>
+<p>Policy Forcing 为冻结的自回归视频扩散学习一个 KV cache 掩码策略，生成器本身不更新。掩码被写成顺序 MDP，用反事实差分奖励给每一步「再丢掉哪一帧」分配信用。它通常叠在 MemRoPE 这类规则缓存之上，学的是有条件地隐藏，而不是替换整套缓存格式。Self Forcing 上，质量六项相对 MemRoPE 小幅更好，但闪烁与尖峰略差，稳定性不是全面胜利。同一策略能在 CausVid、Causal Forcing、RAVEN 及其 CM-GRPO 版本上无再训练迁移，对多提示 ViCLIP 尤其明显。普通 GRPO 在训练域可能够用，却更容易让掩码塌缩，从而伤害迁移。不要把本文理解成已经量过的解码加速，延迟数字并未报告。奖励里显式惩罚闪烁是必要的，否则动态指标会买来频闪。复现必须冻结底座、对齐 Table 4，并同时报告质量与闪烁。</p>
+</section>
+<section id="verify">
+<h2>核验说明</h2>
+<p>全文来源为本次重新下载的 arXiv HTML 与 PDF：2612.03504（COS）、2612.03272（CRISP）、2612.03240（Policy Forcing）。主表数字与 HTML/PDF 交叉核对，Table 2/3/4（COS）、Table 1/2/4/7（CRISP）、Table 1/2/3/5（Policy Forcing）均按原文抄录，不凭记忆近似。检索窗口在 2026-12-04 09:11 Asia/Shanghai 仍为 Thursday, 3 December 2026 新公告，周五 /new 未切换；三篇均为该窗口 New submissions，非 BACKFILL。昨日例行使用的是周三 2 December 窗口，本窗口此前未被本系列占用。7 日去重清单中的 ID 均未入选。</p>
+<p>公式由 latex2mathml 离线转为 MathML，页面无外部字体、脚本或 CDN。表格置于可横向滚动容器。CSS 未使用会误伤 HTML <code>&lt;s&gt;</code> 的全局选择器 <code>s</code>。作者、单位、邮箱与代码链接均取自论文首页、附录或已打开的项目页/仓库页：COS 仓库 <code>yiranz624/COS</code> 与 Policy Forcing 仓库 <code>jaayeon/PolicyForcing</code> 已确认页面存在；CRISP 正文未给出代码，保持 Not Reported。未知量未编造，包括 COS 主结果的随机种子与硬件型号、CRISP 的 GPU 型号与官方仓库、Policy Forcing 的 GPU 型号、评估种子与策略推理耗时。export.arxiv.org 带方括号日期过滤器的 API 查询在本环境被 curl 拒绝，选题依据是列表页解析与关键词过滤，不把空 API 结果写成「没有新文」。</p>
+<p>残留风险：部分 HTML 表格（尤其 Policy Forcing 的 Table 1–3）在源码中以 span/MathML 而非 <code>&lt;table&gt;</code> 标记，本文依据 HTML 文本与 PDF 交叉重建；若日后官方 HTML 修正单元格，应以新版为准。COS Table 2 上半的公开系统分数来自各原报告，本文只转载、不做二次评测。CRISP Table 2 中带 * 的行是复现文献中的数字，已在正文标明。中文字数按论文 23 节正文统计，不含标题装饰与表格单元格。</p>
+</section>
+<footer>
+<p>Daily Top Papers Deep Dive · 2026-12-04 · Asia/Shanghai（UTC+8）· 单文件 UTF-8 HTML，离线 MathML。</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 AI 研究雷达 · 2026-12-04（BACKFILL）</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf1f4;color:#172b3a;font:17px/1.95 system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1100px;margin:auto;padding:32px 40px;background:#fff}header{border-bottom:5px solid #127b83;padding-bottom:25px}h1{font-size:39px;line-height:1.3}h2{margin-top:55px;border-bottom:2px solid #d4e6e9;padding-bottom:10px}h3{margin-top:30px}h4{font-size:18px;color:#176b72}a{color:#086a9b;text-underline-offset:3px}p{margin:15px 0}nav{background:#eef6f7;padding:20px;border-radius:10px}nav a{display:inline-block;margin:3px 10px}.kicker,.meta{font-size:14px;color:#4e6470}.badge{display:inline-block;padding:2px 9px;border-radius:4px;background:#dff1ec;color:#0b6552}.notice{border-left:5px solid #c28b20;background:#fff8e7;padding:14px 20px}.paper{border:1px solid #ccdadf;border-radius:10px;padding:25px;margin:25px 0}.paper h3{margin-top:0}.analysis p{text-align:justify}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;margin:20px 0}th,td{border:1px solid #cedbe0;padding:10px;vertical-align:top}th{background:#edf5f6}details>summary{cursor:pointer;font-weight:bold;padding:15px;background:#edf5f6}.pass{color:#0a7358}.fail{color:#a52c25}.evidence{font-size:14px;color:#45616d}footer{border-top:1px solid #ccdade;font-size:14px;margin-top:40px}code{word-break:break-all}.scroll{overflow-x:auto}@media(max-width:700px){main{padding:20px 16px}.paper{padding:15px}h1{font-size:29px}table{font-size:12px}}@media print{body{background:white}main{max-width:none}.paper{break-inside:auto}nav{display:none}}
+.math-display{margin:1.2em 0;overflow-x:auto;text-align:center}
+.math{font-style:normal}
+details.paper-fold{border:1px solid #ccdadf;border-radius:10px;margin:25px 0;background:#fff}
+details.paper-fold>summary{list-style:none}
+details.paper-fold article.paper{border:none;margin:0}
+ul.pool{column-count:1;padding-left:1.2em}
+ul.pool li{margin:0.4em 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.stat{background:#eef6f7;padding:12px;border-radius:8px;text-align:center}
+.stat b{display:block;font-size:28px;line-height:1.2;color:#127b83}
+</style>
+<style>math{font-size:1.08em}.math-display{overflow-x:auto;margin:.8em 0;text-align:center}.math-display math{display:block}code.tex{color:#b45309}</style></head>
+
+<body>
+<main>
+<header id="sec-header">
+<p class="kicker">Daily AI Research Radar &amp; Idea Miner · Asia/Shanghai</p>
+<h1>每日 AI 研究雷达 · 2026-12-04 <span class="badge">BACKFILL</span></h1>
+<p class="meta">周五早间 BACKFILL 版 · 语料日期：Thursday, 3 December 2026 新公告中昨日下午正式版尚未正式展开的遗留论文 · 现场无缓存核对时间：10:32、10:34 与 10:44（Asia/Shanghai）· 主来源 arxiv.org <code>/list/{cs.LG,cs.AI,cs.CL,cs.CV,cs.MA}/new</code> · <strong>BACKFILL</strong></p>
+</header>
+
+<div class="notice">
+<p>本文件是<strong>BACKFILL</strong>。2026-12-04（周五）10:32、10:34 与 10:44（Asia/Shanghai）对 arxiv.org 的无缓存查询中，cs.LG、cs.AI、cs.CL、cs.CV、cs.MA 的 <code>/new</code> 仍显示 “Showing new listings for Thursday, 3 December 2026”，周五新公告尚未上线。周四新批次已由昨日下午正式版 <code>AI_Research_Radar_2026-12-03.html</code> 覆盖（DiffusionPOND、DR Tulu 2 等），因此今日早间报告从周四候选池中昨日尚未正式展开的遗留高价值论文里补选，不重复正式化 11-23 至 12-03 已正式展开的论文。若周五批次稍后上线，由下午的正式版另行处理，本 BACKFILL 不被替换。</p>
+</div>
+
+<nav id="toc">
+<strong>目录</strong>
+<a href="#sec-exec">执行摘要</a>
+<a href="#sec-important">今日最重要</a>
+<a href="#sec-top3">Top 3</a>
+<a href="#sec-top5">Top 5</a>
+<a href="#sec-rl">RL</a>
+<a href="#sec-agent">Agent</a>
+<a href="#sec-video">Video Acceleration</a>
+<a href="#sec-s">Tier S</a>
+<a href="#sec-a">Tier A</a>
+<a href="#sec-b">Tier B</a>
+<a href="#sec-ideas">Idea Mining</a>
+<a href="#sec-collision">Collision</a>
+<a href="#sec-reading">阅读优先级</a>
+<a href="#sec-watch">Watchlist</a>
+<a href="#sec-stats">统计</a>
+<a href="#sec-sources">来源</a>
+<a href="#sec-audit">Depth Audit</a>
+<a href="#sec-pool">Candidate Pool</a>
+</nav>
+
+<section id="sec-exec">
+<h2>执行摘要</h2>
+<div class="statgrid">
+<div class="stat"><b>49</b>Candidate Pool</div>
+<div class="stat"><b>6</b>Formal Papers</div>
+<div class="stat"><b>3</b>RL</div>
+<div class="stat"><b>2</b>Agent / Multi-Agent</div>
+<div class="stat"><b>2</b>Video Acceleration</div>
+<div class="stat"><b>0</b>Unlearning</div>
+<div class="stat"><b>2 / 2 / 2</b>Tier S / A / B</div>
+</div>
+<p>今日是 BACKFILL：周五新公告在 10:34（Asia/Shanghai）仍未上线，所以从周四遗留池里挑出六篇正式展开。视频主线有两篇 Tier S。<strong>Policy Forcing</strong> 把 AR 视频生成中「KV cache 该读哪些历史」变成一个 RL 问题：把 mask 选择写成逐步删除的 MDP，用同一状态下、同一噪声下的反事实候选组给每次删除单独算优势。它在 Self Forcing 上训练，可以不重训迁移到 CausVid、Causal Forcing、RAVEN；但相对它依托的 MemRoPE，flicker 从 0.15 升到 0.56。<strong>StreamBalance</strong> 把流式视频记忆压缩重新表述为「时间覆盖均衡」，用状态感知的最优传输写入和每槽自适应衰减率保留；Qwen2-VL 上 OVOBench overall 从 50.4 升到 74.6，16K 帧处查询后的端到端延迟 64.3 ms，比 HERMES 快 3.3 倍。Agent 主线是 <strong>LatentCommBench</strong>：在统一基线和成本口径下审计七种 latent 通信方法，没有任何一种在平均分上超过单模型或文本通信，表现最好的可学习接口比同智能体文本通信低 11.81 分，通信量约为其 12,700 倍。RL 主线是 <strong>RLVR old answers</strong>：在 MATH-Perturb 上 RLVR 让「原题旧答案」更常见（RLVR ratio 1.21），但在新写的 260 道题上是 0.68，而且把六个公开配对当作样本时区间包含 1。两篇 Tier B 分别是机器人扩散策略的链重放 <strong>CHORD</strong> 和把多智能体编排写成可执行脚本的 <strong>COS</strong>。Machine Unlearning 在遗留池里有三篇，全部放入 Watchlist，不占 S/A。</p>
+</section>
+
+<section id="sec-important">
+<h2>今日最重要论文</h2>
+<p><strong>Policy Forcing</strong>（<a href="https://arxiv.org/abs/2612.03240">2612.03240</a>）是今天最值得先读的一篇。它处在 RL 与视频生成加速的交叉点：不是去改生成器，而是学习一个 8.35M 参数的小策略，决定在每个去噪步屏蔽哪些 KV cache 帧。它的方法价值在学分分配：一次预测整张 mask 时，每一次删除共享同一个优势；改成逐步删除后，每一步的奖励是相邻 mask 的得分差，奖励望远镜相消，所以最优 mask 不变，但每一次删除可以有自己的优势。反事实候选组在同一状态下、同一噪声下评估多个候选删除，进一步降低噪声。</p>
+<p>可复核的关键数字（Table 1，Self Forcing 骨干，60 秒，128 条 MovieGenBench 提示词）：MemRoPE 的 Subj./Bkg./Mot. 为 96.76 / 96.06 / 98.11，dynamic degree 56.54，imaging 68.54，flicker 0.15，spike 0.91；加上策略后为 96.86 / 96.10 / 98.25，59.27，69.28，0.56，1.08。消融中 mask 熵为 8.38 bits，GRPO 4.62，counterfactual GRPO 3.98，说明序列化 MDP 防止了 mask 塌缩。边界同样清楚：flicker 和 spike 比 MemRoPE 差；dynamic degree 低于 Relax Forcing 的 72.19；论文没有报告推理延迟、FLOPs 或显存；策略只学「读」，换 cache 写入规则就要重训。</p>
+<p>最值得看的部分：第 4.1 节对「整张 mask 共享优势」的梯度分析（公式 5 与 6）、第 4.2–4.3 节的序列 MDP 与反事实组（公式 7–19）、Table 1–3、以及第 5.5 节和附录 D.3 的消融。</p>
+</section>
+
+<section id="sec-top3">
+<h2>Top 3 必读</h2>
+<ol>
+<li><strong>Policy Forcing</strong>（Tier S，Video + RL）— 学什么机制：把组合式离散决策序列化，用同条件反事实组分配学分。优先读第 4.1–4.3 节、Table 1 与 Table 5。</li>
+<li><strong>StreamBalance</strong>（Tier S，Video / Streaming Memory）— 学什么机制：带容量约束的最优传输写入 + 每槽自适应衰减。优先读第 3.1–3.2 节、Table 1、Table 3 消融、Table 4 延迟和 Table 6 证据移除。</li>
+<li><strong>LatentCommBench</strong>（Tier A，Multi-Agent）— 学什么机制：用因果消息干预检验接收方是否真的读了 latent 消息。优先读 Table 2、Table 3 和第 5 节机制分析。</li>
+</ol>
+</section>
+
+<section id="sec-top5">
+<h2>Top 5</h2>
+<ol>
+<li>Policy Forcing（2612.03240）— 今日最重要。</li>
+<li>StreamBalance（2612.02863）— 流式视频记忆的均衡覆盖，延迟与准确率同时改善。</li>
+<li>LatentCommBench（2612.03355）— 多智能体 latent 通信的受控反例。</li>
+<li>RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems（2612.03956）— RLVR 错误类型分析，结论范围有限但方法细致。</li>
+<li>CHORD（2612.02746）— 扩散策略去噪链的 off-policy 重放，预注册复现。</li>
+</ol>
+</section>
+
+<section id="sec-rl">
+<h2>RL Highlights</h2>
+<p>今天的 RL 有三种形态。第一种是<strong>把视频生成的 cache 控制写成 RL</strong>：Policy Forcing 的动作是「删除某个去噪步上的某个 cache 帧或停止」，奖励是视频奖励模型的得分差，学分通过逐步分解和反事实组分配。第二种是<strong>RLVR 的行为分析</strong>：RLVR old answers 用 RLVR ratio 和三个对照（最常见其他错误答案、同等常见错误答案、sibling answer）衡量 RLVR 是否放大特定错误；在 MATH-Perturb 上 old answer 的 RLVR ratio 为 1.21 [1.07, 1.35]，自训的 Qwen2.5-1.5B 为 1.66，但新写的 260 道题上七个配对平均为 0.68。第三种是<strong>机器人扩散策略的 off-policy 重放</strong>：CHORD 保留最近 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 轮去噪链，TRANSPORT <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 上从 DPPO 的 0.047 提到 0.523，并在预注册新种子上复现；但 locomotion 上没有优势。Watchlist 里还有超参迁移、奖励优化偏好未被发现的违规、Trait Selection Decomposition 等 RL 工作。</p>
+</section>
+
+<section id="sec-agent">
+<h2>Agent / Multi-Agent Highlights</h2>
+<p>Agent 主线今天以「审计」和「编排」为主。<strong>LatentCommBench</strong> 在共享输入协作和私有证据传递两个设定下比较七种 latent 通信方法，并沿消息生命周期做因果干预：除 Draft-KV 外，接收方对换题消息的反应不超过重采样噪声；连续递归还会放大批次大小引起的数值扰动（LatentMAS 约 40 倍，KITE 约 70 倍）。<strong>COS</strong> 把多智能体协作写成可执行脚本，失败时根据执行轨迹重写脚本，BrowseComp 89.65 高于 Frontier Agent 87.28，FSR 53.33 高于 DSH 31.67，但 xbench 78.00 低于 DSH 79.00。Watchlist 中还有 DISSENT（多智能体辩论中的虚假共识）、预注册检验的多智能体交接、CONMAN（世界模型投毒）、DoctorGym、SC2SE 等。</p>
+</section>
+
+<section id="sec-video">
+<h2>Video Acceleration Highlights</h2>
+<p>视频主线今天分成「生成侧的 cache 读取」和「理解侧的流式记忆」。<strong>Policy Forcing</strong> 不减少计算量，而是改变读取方式以提升长视频质量：相对 MemRoPE，一致性和成像质量上升，但 flicker/spike 变差。<strong>StreamBalance</strong> 是真正的效率改进：固定记忆 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>128</mn><mo>&#x000D7;</mo><mn>8</mn></mrow></math></span> cells，检索 top-64，16K 帧处查询后的端到端延迟 64.3 ms，HERMES 209.5 ms、StreamReady 1387.9 ms；TTFT 16 ms 对 HERMES 128 ms；同时准确率提升。Watchlist 中还有 TimeTD（时间 Mahalanobis 引导的视频 token 剪枝）、两个 AutoCache、EventBridgeVLM、MotionCast、VideoSGR 等。</p>
+</section>
+<section id="sec-s">
+<h2>Tier S</h2>
+
+<article class="paper" data-fulltext="yes" data-id="2612.03240" data-tier="S" id="policyforcing">
+<h3>Policy Forcing: Learning KV Cache Masking Policy for AR Video Generation</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.03240">2612.03240</a> ·
+<a href="https://arxiv.org/pdf/2612.03240">PDF</a> ·
+<a href="https://arxiv.org/html/2612.03240">HTML</a> ·
+Authors: Jaa-Yeon Lee, Jong Chul Ye · Affiliation: Kim Jaechul Graduate School of AI, KAIST ·
+项目页：<a href="https://jaayeon.github.io/PolicyForcing/">jaayeon.github.io/PolicyForcing</a> ·
+Comments: 18 pages · 类别：Video Acceleration / RL · 全文：是（arXiv HTML 与 PDF）</p>
+
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>自回归视频扩散模型是一段一段往下生成的，每一段都要回头看前面存下来的 KV cache。已有的 forcing 方法（Self Forcing、MemRoPE、Deep Forcing、Relax Forcing 等）用固定规则决定哪些历史帧留在 cache 里，比如 attention sink、滑动窗口、记忆帧。问题在于，这些规则不知道「当前这一段、当前这个去噪步」到底需要哪段历史：该动起来的场景会被旧画面钉住，上一个提示词留下的内容又会污染下一个提示词。Policy Forcing 不动生成器，只训练一个很小的策略网络（8.35M 参数），在每一段生成之前，按去噪步逐条决定把 cache 里哪些帧从注意力里屏蔽掉。难点是学分分配：一整段视频只有一个奖励，而各个 cache 条目的作用又互相依赖，所以作者把「选 mask」改写成一个逐步删除的 MDP，每一步在同一个状态、同一份噪声下并行试几个候选删除动作，用奖励差给每一次删除单独算优势，再用 PPO 更新。结果是：在 60 秒长视频上，它在一致性、运动平滑度和成像质量上拿到最好，但 flicker 和 spike 比它依托的 MemRoPE 略差；在 Self Forcing 上训练的策略可以直接搬到 CausVid、Causal Forcing、RAVEN 上，不用重训。</p>
+
+<h4>Background &amp; Research Gap</h4>
+<p>自回归视频扩散把视频切成 chunk，第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 段 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mi>t</mi></msup></mrow></math></span> 由少步去噪器 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 在噪声水平 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C4;</mi><mn>1</mn></msub><mo>&#x0003E;</mo><mo>&#x022EF;</mo><mo>&#x0003E;</mo><msub><mi>&#x003C4;</mi><mi>D</mi></msub></mrow></math></span> 上逐步生成，条件是文本 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> 和之前各段写入的 KV cache <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mi>t</mi></msup></mrow></math></span>。以 Self Forcing 为例，它把 Wan2.1 蒸馏成四步生成器（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span>），每个 chunk 三个 latent 帧。生成完一段后，再在零噪声下把这段写回 cache：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D49E;</mi><mi>t</mi></msup><mo>&#x0002C;</mo><msup><mi>x</mi><mi>t</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。注意这里有一个容易忽略的设定：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mi>t</mi></msup></mrow></math></span> 在整段去噪过程中是固定的，所有去噪步看到的是同一份 cache。</p>
+<p>长视频的麻烦是误差会沿 cache 累积，多提示词的麻烦是旧提示词的内容留在 cache 里干扰新提示词。现有 training-free 方法靠预定义规则保留 sink、滑窗和记忆 token；学习式方法则学习压缩完整历史，但它们以「保住历史」为目标，并没有显式问：把某些 cache 条目删掉，生成的视频会不会反而更好？论文指出两点缺口。第一，扩散模型在早期去噪步决定粗粒度的语义、布局和运动，后期只修细节，所以同一条历史帧在不同去噪步的价值不一样；但现有 AR 视频模型让每个去噪步看到相同的 cache。第二，cache 条目之间是冗余且相互依赖的：单独删掉一条可能几乎没影响，和别的一起删却可能明显改变结果。因此，视频级奖励很难告诉策略「哪一次删除起了作用」。</p>
+
+<h4>Core Insight</h4>
+<p>把「一次性预测整张 mask」拆成「从完整 cache 出发，一次删一条，直到选择停止」的序列决策。因为逐步奖励定义为相邻两个 mask 的得分差，奖励会望远镜式地相消，最终只取决于最终 mask；所以这种拆分改变的是学分怎么分，而不是最优 mask 是什么。再配合「同一状态下、同一噪声下」的反事实候选组，每一次删除就有了自己的优势，而不是整张 mask 共享一个优势。</p>
+</div>
+
+<div class="analysis method" data-part="method">
+<h4>Method Deep Dive</h4>
+<p><strong>输入与对象。</strong>策略建立在 MemRoPE 的有界 cache 之上：一共 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span> 帧，包括 3 帧 sink、2 帧记忆（慢、快两个指数滑动平均）和 4 帧最近帧。策略要决定的是一张 mask <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x0007D;</mo><mrow><mi>D</mi><mo>&#x000D7;</mo><mi>N</mi></mrow></msup></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 表示在第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 个去噪步把第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 个 cache 帧屏蔽掉。生成时，第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 步的注意力只看到未被屏蔽的条目：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>&#x1D49E;</mi><mrow><mi>d</mi></mrow><mrow><mi>t</mi></mrow></msubsup><mo>&#x0003D;</mo><mo minsize="1.2em" maxsize="1.2em">\{</mo><mo stretchy="false">&#x00028;</mo><msub><mi>K</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>V</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi></mrow></msup><mo>&#x02223;</mo><mo stretchy="false">[</mo><msup><mi>m</mi><mrow><mi>t</mi></mrow></msup><msub><mo stretchy="false">]</mo><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>0</mn><mo minsize="1.2em" maxsize="1.2em">\}</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><mi>D</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>实现上从不删除最近的那一帧，即只允许 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003C;</mo><mi>N</mi></mrow></math></span>。</p>
+<p><strong>为什么不能一次预测整张 mask。</strong>如果像 GRPO 或把整张 mask 当一个动作的 PPO 那样，从一个分解式策略里一次采出整张 mask，那么在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><msub><mi>&#x003B8;</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></math></span> 处的代理梯度是</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x02207;</mo><mrow><mi>&#x003B8;</mi></mrow></msub><msub><mi>&#x02112;</mi><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><munder><mo>&#x02211;</mo><mrow><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></munder><msub><mo>&#x02207;</mo><mrow><mi>&#x003B8;</mi></mrow></msub><mi>log</mi><msub><mi>&#x003C0;</mi><mrow><mi>&#x003B8;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>也就是说，每一次删除都拿到同一个优势 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，不管它自己的作用是好是坏；而且每一条删除是独立采样的，尽管它们的效果相互依赖。这正是论文要解决的学分问题。</p>
+<p><strong>序列化的 mask MDP。</strong>mask 的得分定义为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 是生成器 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span> 在 cache <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mi>t</mi></msup></mrow></math></span>、噪声 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span> 下用 mask <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 生成的帧，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span> 是奖励模型。MDP 的状态、动作空间和确定性转移为</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi></mrow></msup><mo>&#x0002C;</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>&#x003BC;</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>m</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0</mn></mrow><mo>&#x0002C;</mo></mrow></math></div>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D49C;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02223;</mo><mo stretchy="false">[</mo><msub><mi>m</mi><mi>k</mi></msub><msub><mo stretchy="false">]</mo><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>0</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0222A;</mo><mo stretchy="false">&#x0007B;</mo><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">[</mo><msub><mi>m</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><msub><mo stretchy="false">]</mo><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><msub><mi>m</mi><mi>k</mi></msub><msub><mo stretchy="false">]</mo><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002B;</mo><mi>&#x1D540;</mi><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>a</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>这里 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow></math></span> 是生成器的隐特征，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BC;</mi><mi>t</mi></msub></mrow></math></span> 编码第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 段的时间位置，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math></span> 表示完整 cache。一个动作要么删掉某个去噪步上的某个 cache 帧，要么停止。每一步的奖励是转移带来的得分增益：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math></div>
+<p>stop 的奖励为 0。因为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>k</mi></msub></mrow></math></span> 里已有的删除被固定住，这个差值只衡量当前这一次删除的作用。取折扣 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span> 时奖励望远镜相消，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x0211B;</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>T</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。由于得分依赖策略看不到的噪声 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span>，比较 mask 时用期望得分 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>&#x1D53C;</mi><mrow><mi>&#x003F5;</mi></mrow></msub><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span>。每个 mask 都可以按任意顺序删除它的条目再 stop 到达，所以</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>max</mo><mrow><mi>&#x003C0;</mi></mrow></msub><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>m</mi></mrow></msub><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">0</mn></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p><strong>反事实候选组。</strong>在状态 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math></span>，策略从 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><msub><mi>&#x003B8;</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub></mrow></msub></mrow></math></span> 采 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 个动作 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>a</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span>（混入权重 0.1 的均匀探索，Table 4 中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span>）。对每个候选删除，用候选 mask <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>m</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><msub><mi>m</mi><mi>k</mi></msub><mo>&#x02295;</mo><msubsup><mi>a</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span> 和<strong>同一份噪声</strong> <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span> 重新生成当前 chunk，得到</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>r</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mi>R</mi><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>m</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>episode 本身随机选其中一个候选继续：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msubsup><mi>m</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mi>&#x0007E;</mi><mi>&#x1D4B0;</mi><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><mi>M</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span>，所以访问到的状态仍然服从采样策略。这里有一个实际代价：每个候选都要重新跑一遍生成器并算奖励，所以训练时把 episode 截断在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>K</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 次删除之后（长视频策略 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>K</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x0007E;</mi><mi>&#x1D4B0;</mi><mo stretchy="false">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><mn>5</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span>），在截断状态上用价值函数 bootstrap。</p>
+<p><strong>优势与基线。</strong>因为删除之后 episode 还会继续，每个候选动作用 Q 值评价，后续回报由学到的价值函数（EMA 版本 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>V</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>）bootstrap：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>r</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><mover><mrow><mi>V</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>s</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002C;</mo><mspace width="2em" /><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><mo>&#x0003D;</mo><mover><mrow><mi>V</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>s</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>反事实组给出一个「策略下期望 Q 值」式的基线，其中 stop 分支按它的概率加权：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>b</mi><mrow><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><msubsup><mi>p</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><mspace width="0.167em" /><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><mo>&#x0002B;</mo><mo minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>&#x02212;</mo><msubsup><mi>p</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo><mspace width="0.167em" /><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x1D49F;</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>g</mi><mo>&#x02208;</mo><msub><mi>&#x1D49F;</mi><mrow><mi>k</mi></mrow></msub></mrow></munder><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo></mrow></math></div>
+<p>每个候选的优势是 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>A</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>Q</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x02212;</mo><msub><mi>b</mi><mrow><mi>k</mi></mrow></msub></mrow></math></span>，再在整个 batch <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi></mrow></math></span> 上归一化。</p>
+<p><strong>价值函数与策略损失。</strong>价值函数用 TD 学习，同时拟合组给出的一步目标 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>k</mi></msub></mrow></math></span> 和执行路径上的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span>-return <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>&#x0211B;</mi><mrow><mi>k</mi></mrow><mrow><mi>&#x0039B;</mi></mrow></msubsup></mrow></math></span>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0039B;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mn>0.9</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span> 等权平均），并加一项把终止状态价值锚在 0：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mi>V</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>&#x1D53C;</mi><mrow><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mi>&#x0007E;</mi><mi>&#x0212C;</mi></mrow></msub><mo minsize="1.623em" maxsize="1.623em">[</mo><mo minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>V</mi><mrow><mi>&#x003D5;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>b</mi><mrow><mi>k</mi></mrow></msub><msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>V</mi><mrow><mi>&#x003D5;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>&#x0211B;</mi><mrow><mi>k</mi></mrow><mrow><mi>&#x0039B;</mi></mrow></msubsup><msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msub><mi>V</mi><mrow><mi>&#x003D5;</mi></mrow></msub><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>s</mi><mrow><mi>k</mi></mrow><mrow><mi>\textsc</mi><mrow><mi>s</mi><mi>t</mi><mi>o</mi><mi>p</mi></mrow></mrow></msubsup><msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mrow><mn>2</mn></mrow></msup><mo minsize="1.623em" maxsize="1.623em">]</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>策略用带熵正则的 PPO 截断代理，负优势时再用 dual clip 下界：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x02112;</mi><mrow><mi>&#x003C0;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>&#x1D53C;</mi><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mo>&#x0002C;</mo><msubsup><mi>a</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mi>&#x0007E;</mi><mi>&#x0212C;</mi></mrow></msub><mo minsize="1.623em" maxsize="1.623em">[</mo><mo>min</mo><mo minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>&#x003C1;</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><msubsup><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><msubsup><mover><mrow><mi>&#x003C1;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><msubsup><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x0002B;</mo><mi>&#x003B2;</mi><mspace width="0.167em" /><mi>&#x0210B;</mi><mo minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>&#x003C0;</mi><mrow><mi>&#x003B8;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mo>&#x000B7;</mo><mo>&#x02223;</mo><msub><mi>s</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo><mo minsize="1.623em" maxsize="1.623em">]</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p><strong>网络与推理。</strong>策略和价值函数是两个同结构的独立网络，隐层 256、8 个注意力头，输入是每个 (去噪步, cache 帧) 条目一个 token，外加 stop token；策略 8.35M 参数，价值函数 8.42M 参数。推理时只用 actor，不用价值函数和奖励模型：每个 chunk 之前从 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></span> 开始贪心地选 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>max</mo><mrow><mi>a</mi></mrow></msub><msub><mi>&#x003C0;</mi><mrow><mi>&#x003B8;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><msub><mi>s</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，直到 stop。每个决策只需要一次轻量 actor 前向。为不同任务训练的策略可以通过把 logits 相加来组合：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>a</mi></msub><mo>&#x0003D;</mo><msubsup><mi>z</mi><mi>a</mi><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002B;</mo><msubsup><mi>z</mi><mi>a</mi><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span>。</p>
+<p><strong>训练流程（Algorithm 1）。</strong>每一轮更新先固定 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x02190;</mo><mi>&#x003B8;</mi></mrow></math></span>，清空 batch <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi></mrow></math></span>。然后在流式 rollout 的若干 chunk 上各跑一个屏蔽 episode：初始化 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math></span>，采一份噪声 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003F5;</mi></mrow></math></span>，采截断深度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>K</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span>。episode 内每一步从旧策略采 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 个候选动作，计算每个候选的奖励差和优势，把 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0002C;</mo><msubsup><mi>a</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><msubsup><mi>A</mi><mi>k</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 放进 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi></mrow></math></span>，再随机选一个候选继续；遇到 stop 或达到 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>K</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover></mrow></math></span> 就结束。episode 结束后反向计算 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span>-return 的平均，把最终 mask <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>m</mi><mi>t</mi></msup><mo>&#x0003D;</mo><msub><mi>m</mi><mi>T</mi></msub></mrow></math></span> 用于生成该 chunk，再按原规则更新 cache。最后在 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0212C;</mi></mrow></math></span> 上做若干 epoch 的 PPO 与价值函数更新，并用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><mn>0.995</mn></mrow></math></span> 更新 EMA critic。超参数方面：PPO clip / dual clip 为 0.4 / 1.4，目标 KL 0.15，熵系数 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mn>0.03</mn></mrow></math></span>，actor / critic 学习率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math></span> / <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span>。</p>
+<p><strong>反直觉的地方。</strong>最反直觉的设计是：mask 里的「1」是屏蔽而不是保留，而且屏蔽只作用于<strong>生成当前段</strong>的注意力；cache 的更新 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi></mrow></msup><mo>&#x0002C;</mo><msup><mi>x</mi><mrow><mi>t</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 仍然看完整的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x1D49E;</mi><mi>t</mi></msup></mrow></math></span>。换句话说，策略只改变「读」，不改变「写」——这也是论文结论里承认的局限：换一种写入规则的 cache 就要重新训练策略。</p>
+</div>
+
+<div class="analysis">
+<h4>关键公式（汇总）</h4>
+<p>逐步奖励 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>；最优性 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>max</mo><mrow><mi>&#x003C0;</mi></mrow></msub><mi>J</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mi>m</mi></mrow></msub><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mover><mrow><mi>R</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00028;</mo><mrow><mn mathvariant="bold">0</mn></mrow><mo stretchy="false">&#x00029;</mo></mrow></math></span>；反事实奖励 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>r</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0003D;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>m</mi><mrow><mi>k</mi></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>；组基线 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>k</mi></msub></mrow></math></span>；PPO 策略损失 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02112;</mi><mrow><mi>&#x003C0;</mi></mrow></msub></mrow></math></span>。奖励本身是四项加权和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>c</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mrow><mi>c</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>&#x003C3;</mi><mrow><mi>c</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>R</mi><mrow><mi>c</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，包括视觉质量（VQ）、运动质量（MQ）、文本对齐（TA）和自建的时间质量（TQ），权重 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>0.41</mn><mo>&#x0002C;</mo><mn>0.251</mn><mo>&#x0002C;</mo><mn>0.370</mn><mo>&#x0002C;</mo><mn>0.290</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>；<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>c</mi></msub></mrow></math></span> 是随机删除下该项的标准差，用于统一尺度。TQ 用 SEA-RAFT 光流对齐后的光度残差，和邻近帧对的局部中位数比较，惩罚 chunk 边界和 chunk 内部的突变。</p>
+
+<h4>Toy Example</h4>
+<p>设想 MemRoPE cache 有 sink 帧 S1 和记忆帧 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mrow><mi>&#x02113;</mi></mrow></msub></mrow></math></span>，当前提示词是「一只粉色小猪快跑」。episode 从完整 cache 开始。策略在某个状态采出三个候选：删掉 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow></math></span> 步的 S1、删掉 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></math></span> 步的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mrow><mi>&#x02113;</mi></mrow></msub></mrow></math></span>、以及 stop。三个候选分别在同一噪声下生成当前 chunk，奖励差假设分别是 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>0.3</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mn>0.1</mn></mrow></math></span>、<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></span>。如果价值函数认为删掉 S1 后还能继续删出更好的 mask，它的 Q 值会更高，于是 S1 的优势为正。episode 随机沿某个候选继续，下一步的状态里已经包含了这次删除，所以后面的删除是「在已删的基础上」被评估的。这就是相互依赖被纳入学分的方式。注意这只是说明机制的示意，文中没有给出这组具体奖励数值。</p>
+
+<h4>Baseline Comparison</h4>
+<p>长视频对照是不改权重、把短视频生成器拉长的方法：Self Forcing（带 rolling cache）、Infinity-RoPE、MemRoPE、Deep Forcing、Relax Forcing。<strong>最强的直接对照是 MemRoPE</strong>，因为本文策略只是在 MemRoPE cache 上做屏蔽，而且 MemRoPE 的 flicker（0.15）和 spike（0.91）是全表最低。消融对照是两个一次预测整张 mask 的变体：GRPO（去掉序列 MDP 和反事实组）和 counterfactual GRPO（只去掉序列 MDP）。</p>
+</div>
+
+<div class="analysis results" data-part="results">
+<h4>Experiment Setup</h4>
+<p>所有策略都在 Self Forcing（基于 Wan2.1-T2V-1.3B）上训练，使用 MemRoPE cache，生成器冻结。长视频策略用 VidProM 的 4,096 条提示词，多提示词策略用 SVI 的 2,070 条双提示序列；训练 1,000 步，长视频策略用 3 张 GPU、每卡 7 个状态，论文写明训练约两天。评测：长视频用 128 条 MovieGenBench 提示词生成 60 秒视频；多提示词用 MemFlow 的 100 条六提示序列，大约每 10 秒换一次提示词。所有方法共享每个提示词的初始噪声。指标是 VBench-Long 的六项：subject/background consistency、motion smoothness、dynamic degree、aesthetic/imaging quality；多提示词另报切换后五个片段的 ViCLIP 文本对齐；flicker 和 spike 由论文自建的时间奖励检测器统计。</p>
+
+<h4>Results：实验一，长视频生成（Research Question：学到的屏蔽能否在不牺牲一致性的情况下增加运动？）</h4>
+<p><strong>设置：</strong>Self Forcing 模型，60 秒，128 条提示词。<strong>观察（Table 1）：</strong>Self Forcing 原版 Subj./Bkg./Mot. 为 96.51 / 96.09 / 98.21，dynamic degree 38.62，imaging 66.23，flicker 1.93，spike 3.93。MemRoPE 为 96.76 / 96.06 / 98.11，dyn 56.54，imaging 68.54，flicker 0.15，spike 0.91。加上本文策略后为 96.86 / 96.10 / 98.25，dyn 59.27，imaging 69.28，flicker 0.56，spike 1.08。Infinity-RoPE、Deep Forcing、Relax Forcing 的 dyn 分别是 58.15、67.76、72.19，但它们的 flicker 是 5.16、3.61、5.05。<strong>解读：</strong>相对 MemRoPE，策略在一致性三项上小幅上升（+0.10 / +0.04 / +0.14），dyn +2.73，imaging +0.74，所以作者说它「是唯一在 MemRoPE 之上增加运动而不放弃一致性的方法」是有表格支撑的。但代价同样在表里：flicker 从 0.15 升到 0.56，spike 从 0.91 升到 1.08。另外 dyn 仍低于 Relax Forcing 的 72.19 和 Deep Forcing 的 67.76。换句话说，它是在 MemRoPE 这条「稳但偏静」的路线上往动的方向挪了一点，而不是全面超过所有 forcing 方法。</p>
+
+<h4>Results：实验二，跨生成器迁移（Research Question：在 Self Forcing 上学到的 cache 策略能否直接用于别的生成器？）</h4>
+<p><strong>设置：</strong>把长视频策略不重训地放到 CausVid、Causal Forcing、RAVEN 以及 CM-GRPO 微调后的 RAVEN 上。<strong>观察（Table 2）：</strong>CausVid 上「+ MemRoPE」到「+ Ours」：Subj. 96.79→97.04，Aes. 54.72→56.10，Img. 64.02→65.67，flicker 1.82→2.30。Causal Forcing 上：Subj. 95.08→95.44，dyn 91.02→89.43，Aes. 56.48→57.75，Img. 68.76→69.40，flicker 0.26→3.03，spike 1.89→2.45。RAVEN 上：Subj. 96.25→96.31，Aes. 56.99→57.54，flicker 0.35→1.80。RAVEN（CM-GRPO）上：Subj. 95.75→95.95，dyn 90.99→88.20，Aes. 55.59→56.61，flicker 0.23→2.14。<strong>解读：</strong>一致性、美学、成像质量的提升在四个生成器上都出现，说明策略学到的不是只适配 Self Forcing 的固定 mask。但 Causal Forcing 和 RAVEN（CM-GRPO）上 dyn 反而下降，而且四个生成器的 flicker 都比 MemRoPE 高，其中 Causal Forcing 从 0.26 到 3.03 最明显。迁移是「质量与一致性」意义上的迁移，不是所有指标都迁移。</p>
+
+<h4>Results：实验三，多提示词生成（Research Question：组合两个策略能否让视频在切换后跟上新提示词？）</h4>
+<p><strong>设置：</strong>每次切换后的两个 chunk 用长视频策略和多提示词策略的 logits 相加，其余位置只用长视频策略。<strong>观察（Table 3，切换后 ViCLIP）：</strong>Self Forcing 23.96，+ MemRoPE 23.68，+ Ours 24.19；Causal Forcing 24.69，+ MemRoPE 24.17，+ Ours 25.91；RAVEN 25.27，+ MemRoPE 25.38，+ Ours 26.20；RAVEN（CM-GRPO）25.26，+ MemRoPE 24.70，+ Ours 26.12。<strong>解读：</strong>在 Self Forcing、Causal Forcing、RAVEN（CM-GRPO）上，只换 MemRoPE cache 反而让切换后对齐下降，而加上策略后都超过原版。论文的解释是：切换后策略会屏蔽保留了旧提示词的记忆帧。附录 D.1 给出位置：切换后记忆帧和 sink 帧的删除分别增加约 12 倍和 6 倍，最近帧只增加约 2 倍，它们占删除的比例从第一次切换前的 23% 升到一半以上。代价仍然是 flicker：Causal Forcing 多提示词下 flicker 从 MemRoPE 的 0.21 升到 4.54。</p>
+<p><strong>时间维度上的观察（Fig. 5 左）。</strong>论文把 60 秒视频按 10 秒窗口平均，观察 dynamic degree 和 imaging quality 随时间的变化：本文策略在整分钟内保持两者基本不变，而 Self Forcing 逐渐「冻结」，MemRoPE 从第一个 10 秒到最后一个 10 秒两者都下降。这是「抑制误差累积」这一说法的主要图证，但图中具体数值未在正文中列出，这里不补数字。<strong>提示词内动静切换（附录 D.2）。</strong>附录在 97 条片段运动程度不同的 MemFlow 序列里，比较同一序列中最静态和最动态的提示词片段：动态片段在第一个去噪步收到的删除是静态片段的 1.5 倍，sink 和记忆帧的删除分别是 1.5 倍和 1.7 倍；图中标注静态片段平均 2.9 次删除、动态片段 3.3 次。把它和实验一合起来看，策略学到的是「按内容决定读多少远期历史」，而不是一个全局的删除比例。</p>
+</div>
+
+<div class="analysis">
+<h4>Table / Figure Reading</h4>
+<p><strong>Table 1</strong> 要横着读「+ Ours」和「MemRoPE」两行：前六项几乎都是 Ours 更好，最后两列 flicker/spike 是 MemRoPE 更好。这张表决定了本文的结论边界。<strong>Table 2</strong> 每个生成器三行一组（原版、+ MemRoPE、+ Ours），适合看迁移是否稳定；dyn 列在 Causal Forcing、RAVEN（CM-GRPO）上 Ours 低于 MemRoPE。<strong>Fig. 4</strong> 显示屏蔽位置随提示词运动强度变化：低运动提示词平均 3.4 次删除，高运动 6.3 次；高运动时早期去噪步会删 sink 和记忆帧，低运动时主要删最近帧。全文提示词上，dynamic degree 与 sink 删除次数的 Spearman 相关为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mn>0.66</mn></mrow></math></span>（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>12</mn></mrow></msup></mrow></math></span>）。<strong>Fig. 5</strong>（右）显示切换后组合策略的删除次数约为第一次切换前的 3.6 倍，组合结束后回到平时水平。</p>
+
+<h4>Ablation</h4>
+<p>消融关注序列 MDP 和反事实组各自的作用。没有序列 MDP 时，策略会塌缩到几乎固定的 mask：mask 熵从本文的 8.38 bits 降到 GRPO 的 4.62 和 counterfactual GRPO 的 3.98。由于两个变体都塌缩，说明反事实组本身挡不住塌缩，关键是把 mask 拆成逐步删除。固定 mask 会过拟合到训练它的生成器。Table 5 / Table 6 显示：在 Self Forcing 上三个策略差不多；在另外四个生成器上，长视频 24 个条目里本文最好 17 个，多提示词 32 个条目里最好 24 个，其中包括四个生成器的 subject consistency、background consistency、aesthetic quality，以及两个 ViCLIP 分数。但 dyn 列上变体有时更高，例如 Causal Forcing 长视频 GRPO 90.49、counterfactual GRPO 90.70、Ours 89.43。</p>
+
+<h4>Claim vs Evidence</h4>
+<p><strong>作者声称：</strong>策略提升分钟级视频的时间一致性和视觉质量，可不重训迁移到其他生成器，并能与任务专用策略组合用于多提示词生成。<strong>实验实际显示：</strong>在 Self Forcing 和四个迁移生成器上，subject/background consistency 和 imaging quality 基本都优于 MemRoPE；多提示词切换后的 ViCLIP 在五个生成器上都最好；消融支持「序列 MDP 防止 mask 塌缩」。<strong>尚未证明：</strong>flicker 和 spike 在几乎所有设置下都比 MemRoPE 差，所以「时间一致性」要限定在 VBench 的 subject/background consistency 上，而不是 flicker；推理开销没有报告；策略依赖 MemRoPE 的写入规则。</p>
+
+<h4>Efficiency Breakdown</h4>
+<table>
+<thead><tr><th>Metric</th><th>Baseline（MemRoPE cache）</th><th>Proposed（+ Policy Forcing）</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Frames</td><td>60 s 视频</td><td>60 s 视频</td><td>相同</td></tr>
+<tr><td>Visual Tokens / KV 条目</td><td><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span> cache 帧（3 sink + 2 memory + 4 recent）</td><td>同一 cache，按去噪步屏蔽部分条目</td><td>屏蔽数量随提示词变化（低运动 3.4 次 / 高运动 6.3 次删除，Fig. 4）</td></tr>
+<tr><td>FLOPs</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Latency</td><td>Not Reported</td><td>Not Reported（只说明每个决策一次轻量 actor 前向）</td><td>Not Reported</td></tr>
+<tr><td>Throughput / FPS</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>GPU Memory</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>训练成本</td><td>—</td><td>约两天；1,000 步；长视频策略 3 GPU × 7 states</td><td>—</td></tr>
+<tr><td>Accuracy / Quality（Table 1）</td><td>Img. 68.54，flicker 0.15</td><td>Img. 69.28，flicker 0.56</td><td>成像 +0.74，flicker 变差</td></tr>
+</tbody>
+</table>
+<p>本文不是加速方法：它不减少去噪步数，也不改变 cache 大小，而是改变 cache 的「读取方式」来提升质量。因此不能把它和 SparkStreamer、GOCS 这类省算力的工作直接比速度。</p>
+
+<h4>主结果表摘录：多提示词生成（原文 Table 3）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>Generator</th><th>Variant</th><th>ViCLIP（切换后）</th><th>Subj.</th><th>Bkg.</th><th>Mot.</th><th>Dyn.</th><th>Aes.</th><th>Img.</th><th>Flick.↓</th><th>Spike↓</th></tr></thead>
+<tbody>
+<tr><td>Self Forcing</td><td>原版</td><td>23.96</td><td>97.09</td><td>96.07</td><td>98.70</td><td>44.93</td><td>60.51</td><td>71.78</td><td>5.54</td><td>8.77</td></tr>
+<tr><td>Self Forcing</td><td>+ MemRoPE</td><td>23.68</td><td>97.41</td><td>96.31</td><td>98.94</td><td>43.40</td><td>60.02</td><td>73.60</td><td>0.04</td><td>0.55</td></tr>
+<tr><td>Self Forcing</td><td>+ Ours</td><td>24.19</td><td>97.46</td><td>96.32</td><td>98.95</td><td>44.00</td><td>60.52</td><td>73.82</td><td>0.34</td><td>0.64</td></tr>
+<tr><td>Causal Forcing</td><td>原版</td><td>24.69</td><td>95.08</td><td>94.79</td><td>97.71</td><td>66.27</td><td>59.03</td><td>70.60</td><td>5.02</td><td>7.78</td></tr>
+<tr><td>Causal Forcing</td><td>+ MemRoPE</td><td>24.17</td><td>95.17</td><td>94.91</td><td>97.61</td><td>81.43</td><td>58.84</td><td>72.57</td><td>0.21</td><td>1.19</td></tr>
+<tr><td>Causal Forcing</td><td>+ Ours</td><td>25.91</td><td>95.45</td><td>95.05</td><td>97.90</td><td>80.80</td><td>60.49</td><td>73.63</td><td>4.54</td><td>3.11</td></tr>
+<tr><td>RAVEN（CM-GRPO）</td><td>原版</td><td>25.26</td><td>94.51</td><td>94.55</td><td>98.47</td><td>61.93</td><td>57.37</td><td>64.95</td><td>10.53</td><td>13.61</td></tr>
+<tr><td>RAVEN（CM-GRPO）</td><td>+ MemRoPE</td><td>24.70</td><td>94.51</td><td>94.56</td><td>98.27</td><td>92.03</td><td>56.15</td><td>68.54</td><td>0.20</td><td>2.78</td></tr>
+<tr><td>RAVEN（CM-GRPO）</td><td>+ Ours</td><td>26.12</td><td>94.69</td><td>94.64</td><td>98.48</td><td>89.17</td><td>58.27</td><td>68.97</td><td>3.03</td><td>5.48</td></tr>
+</tbody>
+</table>
+</div>
+<p class="evidence">摘自原文 Table 3（100 条 MemFlow 六提示序列），只列三组生成器；CausVid 与 RAVEN 原版见原文。ViCLIP 为切换后五个片段的文本对齐。</p>
+
+<h4>RL Formulation</h4>
+<p><strong>State：</strong><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D49E;</mi><mrow><mi>t</mi></mrow></msup><mo>&#x0002C;</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><msub><mi>&#x003BC;</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，即当前 cache、生成器隐特征、提示词、chunk 时间位置和当前部分 mask。<strong>Action：</strong>删除一个 (去噪步, cache 帧) 条目或 stop。<strong>Policy：</strong>8.35M 参数的 actor，对合法动作输出分布。<strong>Reward：</strong>相邻 mask 的视频奖励差，奖励来自 VideoAlign 三个头加自建 TQ，属于 learned reward 加规则型时间项；可以被 reward hacking，例如靠牺牲 flicker 换成像质量，Table 1 的 flicker 上升提示了这种可能。<strong>Advantage：</strong>候选 Q 值减去按 stop 概率加权的组基线。<strong>Objective：</strong>PPO 截断代理加熵正则；价值函数用 TD 与 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span>-return。<strong>Credit Assignment：</strong>逐步分解加同噪声反事实组，使每次删除有自己的优势。</p>
+
+<h4>Training Efficiency</h4>
+<p>训练约两天，1,000 步；每个状态要为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 个候选分别重新生成 chunk 并打分，episode 截断深度 2–5（长视频）或 4–6（多提示词）。rollout 数、GPU 型号和总 GPU 小时论文未报告。</p>
+
+<h4>Contribution</h4>
+<p>（1）机制：把 cache mask 选择写成逐步删除 MDP，并证明它与一次性 mask 选择有相同的最优解；（2）算法：同噪声反事实组加价值 bootstrap 的逐删除学分；（3）实证：跨四个生成器的免重训迁移和策略组合。类型：新的 RL 形式化 + 视频 cache 控制机制。</p>
+
+<h4>Limitation</h4>
+<p>作者承认：策略只学习从已有有界 cache（如 MemRoPE）里删哪些条目，换写入规则就要重训；未来方向是把「写」和「读」放进同一个策略。额外局限：flicker/spike 回退；没有推理延迟、FLOPs 和显存数据；只在 1.3B 级别生成器上验证；奖励依赖 VideoAlign 和自建 TQ，flicker 检测器同时也是评测指标，存在评测与奖励同源的风险。</p>
+
+<h4>Research Value</h4>
+<p>它把「视频 cache 管理」从一个规则设计问题变成一个可以用 RL 训练、可以跨生成器迁移的策略学习问题，而且学分分配的做法（逐步分解 + 反事实组）可以直接迁移到其他「组合式离散决策」场景，例如 token 剪枝策略、投机解码的草稿长度选择、agent 记忆的写入/遗忘决策。</p>
+
+<h4>Migration / Research Transfer</h4>
+<p><strong>Original Problem：</strong>AR 视频生成中 cache 读取规则固定。<strong>Transferable Mechanism：</strong>逐步删除 MDP + 同条件反事实组优势。<strong>New Research Question：</strong>能否用同样的逐步 MDP 去学习「流式视频理解」中的记忆写入与淘汰，而不是只学读取屏蔽？<strong>Method Modification：</strong>动作集合扩展为 {写入槽位, 合并, 淘汰, stop}，奖励换成下游问答正确率或证据保留率。<strong>Minimum Experiment：</strong>在 StreamBalance 这类固定容量记忆上，冻结记忆模块，训练一个轻量策略决定每帧写入后是否合并/淘汰。<strong>Model：</strong>Qwen2.5-VL-7B。<strong>Dataset：</strong>EgoLife-QA、OVOBench。<strong>Baseline：</strong>StreamBalance 原记忆、固定层级保留。<strong>Metric：</strong>准确率、响应延迟、显存。<strong>Expected Contribution：</strong>把 RL 学分分配用于视频理解记忆，而非只用于生成。<strong>Risk：</strong>问答奖励稀疏，反事实候选需要多次前向，成本可能高于生成场景。<strong>可证伪假设：</strong>若逐步 MDP 的策略熵与一次预测整张决策的策略熵没有差别，说明序列化对这类决策没有学分优势。<strong>撞题风险：</strong>与 StreamBalance、MotionCast 等记忆设计有交集，需要强调「决策策略」而非「记忆结构」。</p>
+
+<h4>五句话总结</h4>
+<p>Policy Forcing 训练一个 8.35M 参数的小策略，在冻结的 AR 视频生成器上按去噪步屏蔽 KV cache 条目。它把 mask 选择写成逐步删除的 MDP，用同噪声反事实组给每次删除单独算优势。长视频上相对 MemRoPE 提升一致性、运动和成像质量，但 flicker 和 spike 变差。策略可以从 Self Forcing 免重训迁移到四个生成器，并能和多提示词策略组合。它不省算力，价值在于把 cache 读取变成可学习、可迁移的决策。</p>
+</div>
+</article>
+
+<article class="paper" data-fulltext="yes" data-id="2612.02863" data-tier="S" id="streambalance">
+<h3>Remembering What Matters: Balanced Memory for Ultra-Long Streaming Videos</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.02863">2612.02863</a> ·
+<a href="https://arxiv.org/pdf/2612.02863">PDF</a> ·
+<a href="https://arxiv.org/html/2612.02863">HTML</a> ·
+Authors: Shehreen Azad, Mo Zhou, Shan Lu, Wei Wang, Noranart Vesdapunt, Sowndarya Sundar, Jim Thomas, Kah Kuen Fu · Affiliation: Amazon ·
+类别：Video Acceleration / Long-video Efficiency / Streaming Memory · 全文：是（arXiv HTML 与 PDF）</p>
+
+<div class="analysis">
+<h4>人话版：这篇论文到底干了什么？</h4>
+<p>流式视频理解的 MLLM 要把一条没有尽头的视频压进固定大小的记忆里，才能不超出 LLM 的上下文预算。已有做法有两种偏：启发式写入按到达顺序把旧内容不断往后推、不断合并，于是产生 recency bias；基于注意力的写入则盯着少数几个显著事件，把别的内容挤掉。两者的共同结果是：视频越长，远处的证据越容易丢。StreamBalance 把「流式记忆压缩」重新表述成「时间覆盖是否均衡」的问题，并给出一个完全可学习的固定容量记忆：写入时用状态感知、熵正则的最优传输，把每帧 token 分配到最合适的记忆槽，同时约束每个槽的负载，避免有的槽过载、有的槽饿死；保留时让每个槽学自己的衰减率，快槽合并重复内容，慢槽保留罕见事件。查询到来时，一个 27M 参数的轻量检索器从记忆里取与问题相关的 cell 交给冻结的 LLM。结果：Qwen2-VL 上 OVOBench overall 从 50.4 升到 74.6，StreamingBench 从 69.0 升到 81.2；在平均 44.3 小时的 EgoLife-QA 上，Qwen2.5-VL 从 35.4 升到 43.7。在 16K 帧处，查询到达后的端到端延迟 64.3 ms，而 HERMES 是 209.5 ms。</p>
+
+<h4>Background &amp; Research Gap</h4>
+<p>流式视频的特点是帧按时间顺序到来，模型不能回看，也不能预先知道问题。记忆必须一边接收新帧，一边决定保留什么。论文把已有记忆的失败归结为「覆盖不均衡」：固定位置写入（队列前端、树的叶子）把压缩绑定在到达时间上，导致越旧越粗；注意力写入按显著性分配，导致少数事件占满记忆。一个具体的反例是 OVOBench 的 Backward 分支，证据位于较远的过去：Qwen2.5-VL 原版本分支平均只有 44.7，说明远处证据在普通记忆里很难被保住。</p>
+<p>还有一个容易混淆的点：更强的检索器并不能补救弱记忆。论文在分析中指出，把检索器从 0 扩到 382M 参数，在均衡记忆上几乎没有变化，而在启发式记忆上能带来 OVOBench +7.0、EgoLife-QA +6.7，但仍明显低于均衡记忆。检索器找不回从未被存下的东西。</p>
+
+<h4>Core Insight</h4>
+<p>覆盖均衡需要同时满足两件事：槽的利用率均匀，以及存储内容的冗余低。最优传输一次性对所有 token 和所有槽求一个联合分配，既能让负载靠近目标容量，又能避免不同槽重复存同一内容；而保留阶段再用每个槽自己的衰减率决定「合并还是新开 cell」，让持久性由任务相关性决定，而不是由年龄决定。</p>
+</div>
+
+<div class="analysis method" data-part="method">
+<h4>Method Deep Dive</h4>
+<p><strong>输入与记忆结构。</strong>每个到来的帧由冻结的视觉编码器编码为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>N</mi><mo>&#x000D7;</mo><mi>D</mi></mrow></msup></mrow></math></span>，即 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span> 维 token。记忆库 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>L</mi><mo>&#x000D7;</mo><mi>D</mi></mrow></msup></mrow></math></span> 有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub></mrow></math></span> 个槽，每个槽有 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span> 个 cell。实现里 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mn>128</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mn>8</mn></mrow></math></span>，检索器返回 top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>64</mn></mrow></math></span> 个 cell。视觉编码器和 LLM 冻结，只训练写入、保留和检索相关参数。</p>
+<p><strong>基础代价。</strong>token 与槽的亲和度用余弦相似度衡量，亲和度越高代价越低：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mrow><mi>t</mi></mrow></msub><mo>&#x0002C;</mo><mi>S</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo minsize="1.2em" maxsize="1.2em">]</mo><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>N</mi><mo>&#x000D7;</mo><msub><mi>N</mi><mrow><mi>k</mi></mrow></msub></mrow></msup><mo>&#x0002C;</mo></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>D</mi></mrow></msup></mrow></math></span> 是可学习的槽锚点，只通过任务损失更新，不依赖记忆里当前存的内容。</p>
+<p><strong>状态感知的代价修正。</strong>只看亲和度会一直往已经饱和的槽里写，也永远不会回头用长期没被写的槽。因此加入压力 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span> 和陈旧度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>j</mi></msub></mrow></math></span>：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>C</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mrow><mi>p</mi></mrow></msub><msub><mi>p</mi><mrow><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mrow><mi>s</mi></mrow></msub><msub><mi>s</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>p</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>m</mi><mrow><mi>j</mi></mrow></msub></mrow><mrow><mo>max</mo><mo minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">[</mo><msub><mi>m</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><msub><mi>N</mi><mrow><mi>k</mi></mrow></msub></mrow></msub><mo stretchy="false">]</mo><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>s</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>t</mi><mo>&#x02212;</mo><msub><mi>&#x003BE;</mi><mrow><mi>j</mi></mrow></msub></mrow><mrow><mi>t</mi></mrow></mfrac><mo>&#x0002C;</mo></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>j</mi></msub></mrow></math></span> 是槽 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 历史上累计收到的分配质量，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BE;</mi><mi>j</mi></msub></mrow></math></span> 是它上一次被写入的帧序号，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>p</mi></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mi>s</mi></msub></mrow></math></span> 是非负可学习系数。压力提高写满槽的代价，陈旧度降低闲置槽的代价。这两个量只调节「路由到哪个槽」，不决定槽里的内容是否保留。</p>
+<p><strong>传输计划。</strong>每个槽应吸收多少，由一个轻量 MLP 根据当前记忆预测，得到目标分布 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>。每一帧都根据当前记忆重新计算 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>C</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math></span> 和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>，因此每帧是一个新的传输问题，用 Sinkhorn 算法求解：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>C</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>N</mi><mo>&#x000D7;</mo><msub><mi>N</mi><mrow><mi>k</mi></mrow></msub></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mtext>fraction&#x000A0;of&#x000A0;token&#x000A0;</mtext><mi>i</mi><mtext>'s&#x000A0;mass&#x000A0;routed&#x000A0;to&#x000A0;slot&#x000A0;</mtext><mi>j</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>Sinkhorn 中 token 侧的更新是精确的，槽侧的更新被软化，所以槽负载是被「拉向」<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span> 而不是被固定为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>。由 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span> 得到每个槽收到的内容 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>j</mi></msub></mrow></math></span> 和写入强度 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>j</mi></msub></mrow></math></span>：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x00394;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>w</mi><mrow><mi>j</mi></mrow></msub></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>f</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>这样，一帧的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> 个 token 被压缩成至多 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub></mrow></math></span> 个槽级更新。</p>
+<p><strong>写入阈值与自适应保留。</strong>只有当 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>&#x0003E;</mo><mi>c</mi><mo>&#x0002F;</mo><msub><mi>N</mi><mi>k</mi></msub></mrow></math></span> 时才真正写入槽 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>，避免把传输计划自己都认为很弱的分配写进去。写入后更新 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>&#x02190;</mo><msub><mi>m</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mi>j</mi></msub></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BE;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>t</mi></mrow></math></span>。每个槽要决定是把 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>j</mi></msub></mrow></math></span> 合并进最接近的已有 cell，还是作为新事件另开 cell：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>c</mi><mrow><msup><mi>k</mi><mrow><mo>&#x0002A;</mo></mrow></msup></mrow></msub><mo>&#x02190;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>c</mi><mrow><msup><mi>k</mi><mrow><mo>&#x0002A;</mo></mrow></msup></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mrow><mi>j</mi></mrow></msub><msub><mi>&#x00394;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>sim</mtext><mo>&#x02265;</mo><msub><mi>&#x003C4;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mtext>allocate&#x000A0;new&#x000A0;cell</mtext><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mtext>otherwise</mtext><mo>&#x0002C;</mo></mtd></mtr></mtable></mrow><mspace width="1em" /><msub><mi>&#x003BB;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mrow><mi>j</mi></mrow></msub><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><mtext>sim</mtext></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>&#x003C4;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003C4;</mi><mrow><mn>0</mn></mrow></msub><mo>&#x0002B;</mo><mi>&#x003B7;</mi><msub><mi>&#x003B1;</mi><mrow><mi>j</mi></mrow></msub><mo>&#x0002C;</mo></mrow></math></div>
+<p>其中 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>sim</mtext><mo>&#x0003D;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x00394;</mi><mrow><mi>j</mi></mrow></msub><mi>W</mi><mo>&#x0002C;</mo><msub><mi>c</mi><mrow><msup><mi>k</mi><mrow><mo>&#x0002A;</mo></mrow></msup></mrow></msub><mi>W</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span> 是只用于比较的共享可学习投影，存储的 cell 仍在原始特征空间。冗余内容（<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>sim</mtext><mo>&#x02192;</mo><mn>1</mn></mrow></math></span>）使 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>j</mi></msub><mo>&#x02192;</mo><mn>0</mn></mrow></math></span>，cell 几乎不变。槽满且新内容新颖时，不是按年龄淘汰，而是把两个最相似的已有 cell 合并，腾出的 cell 给 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>j</mi></msub></mrow></math></span>。每个 cell 还存首次和末次写入的时间区间 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>t</mi><mrow><mtext>first</mtext></mrow></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mrow><mtext>last</mtext></mrow></msub><mo stretchy="false">]</mo></mrow></math></span>，作为下游推理的时间信号。</p>
+<p><strong>让合并决策可学习。</strong>合并与新开的判断是硬阈值 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mrow><mn>1</mn></mrow><mo stretchy="false">[</mo><mtext>sim</mtext><mo>&#x02265;</mo><msub><mi>&#x003C4;</mi><mrow><mi>j</mi></mrow></msub><mo stretchy="false">]</mo></mrow></math></span>，几乎处处梯度为零。作者用 straight-through estimator：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>d</mi><mo>&#x0002B;</mo><mtext>sim</mtext><mo>&#x02212;</mo><mtext>sg</mtext><mo stretchy="false">[</mo><mtext>sim</mtext><mo stretchy="false">]</mo><mo>&#x0002C;</mo></mrow></math></div>
+<p>前向时 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>d</mi></mrow></math></span>，反向时 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02202;</mo><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0002F;</mo><mo>&#x02202;</mo><mtext>sim</mtext><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。cell 的新值在两种结果之间用 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math></span> 选择，但由 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 决定写入哪个 cell：</p>
+<div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>c</mi><mrow><mtext>new</mtext></mrow></msup><mo>&#x0003D;</mo><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x000B7;</mo><msup><mi>c</mi><mrow><mtext>merge</mtext></mrow></msup><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msup><mi>c</mi><mrow><mtext>alloc</mtext></mrow></msup><mo>&#x0002E;</mo></mrow></math></div>
+<p>推理时没有 STE，合并决策就是硬判断。</p>
+<p><strong>查询感知检索。</strong>查询在时刻 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span> 到来时被编码为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>t</mi></msub></mrow></math></span>，交给一个单层 transformer decoder 检索器，它在全部 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>L</mi></mrow></math></span> 个 cell 上做注意力，取 top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 个 cell，连同它们的时间区间（以文本形式编码）一起投影后交给 LLM 解码答案。整个管线用标准的交叉熵视觉语言损失端到端训练。</p>
+<p><strong>算法层面的流程。</strong>训练算法（Algorithm 2）按帧遍历视频：编码当前帧，执行记忆更新（均衡分配 + 保留），在查询时刻用检索器取 top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span> 个 cell，把 cell 的时间区间转成文本，与查询一起交给 LLM，用交叉熵损失更新写入、保留和检索参数；梯度穿过均衡分配和 STE。推理算法（Algorithm 3）从空记忆开始，帧按 1 FPS 因果到来，不回看；记忆更新使用硬合并判断；查询到来时检索器在全部 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>L</mi></mrow></math></span> 个 cell 上做注意力并保留 top-<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span>；对前向（proactive）任务，还有一个可选的证据监控头，根据检索器注意力的变化计算证据分数，分数低于阈值就推迟回答，直到证据出现。这个证据头只影响回答时机，不影响记忆和检索器本身。</p>
+<p><strong>为什么压力和陈旧度要分开。</strong>压力项惩罚「已经被大量写入」的槽，解决的是过载；陈旧度项奖励「很久没被写入」的槽，解决的是闲置。消融里去掉压力对长程回忆伤害更大，因为饱和的槽会继续被覆盖；去掉陈旧度的影响更温和但更广。这说明两者不是同一个信号的两种写法。</p>
+<p><strong>反直觉的地方。</strong>直觉上「记忆越新越重要」，但本文让持久性由每个槽学到的衰减率决定：慢槽可以长期保留早期的罕见事件，快槽则不断刷新重复内容。另一个反直觉点是：记忆容量是预先固定的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>L</mi></mrow></math></span>，作者在局限里也承认，对任意长或无界的流，让容量随流的复杂度增长或重新分配仍是开放问题。</p>
+</div>
+
+<div class="analysis">
+<h4>关键公式（汇总）</h4>
+<p>亲和度代价 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span>；状态感知代价 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mrow><mi>C</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math></span>；Sinkhorn 传输计划 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span>；槽更新 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x00394;</mi><mi>j</mi></msub></mrow></math></span>；每槽衰减率控制的合并/新开规则；STE 代理 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math></span>。</p>
+
+<h4>Toy Example</h4>
+<p>假设一条 10 小时的第一视角视频，前 10 分钟主人把钥匙放进抽屉，之后 9 小时都是做饭、吃饭之类重复的日常。启发式记忆会把钥匙这一段不断往后推、不断合并；注意力记忆可能被做饭场景吸引。StreamBalance 中，如果某个慢槽在早期接收了「钥匙」内容，它的低衰减率让这个 cell 不容易被合并掉；日常重复内容则被快槽反复合并成少量 cell。问题「钥匙在哪」到来时，检索器可以在固定大小的记忆里直接找到那个 cell。这个例子是对机制的示意，论文没有给出这组具体数值。</p>
+
+<h4>Baseline Comparison</h4>
+<p>一般流式理解的对照包括 StreamForest、StreamBridge、ViSpeak、InfiniPot-V、StreamReady、TimeChat-Online、HERMES、Streamo、QueryStream 等。超长流式的对照是作者在严格因果流式协议下复现的流式方法，agentic 离线方法（EgoRAG、M3-Agent、WorldMM 等）只作为性能上限，不做直接比较。<strong>最强对照：</strong>Qwen2-VL 的 OVOBench 上是 StreamReady（68.2），Qwen2.5-VL 的 OVOBench 上是 Streamo（55.6），EgoLife-QA（Qwen2.5-VL）上是 HERMES（30.9）。</p>
+</div>
+
+<div class="analysis results" data-part="results">
+<h4>Experiment Setup</h4>
+<p>基于三种冻结骨干：Qwen2-VL-7B、Qwen2.5-VL-7B、Qwen3-VL（表中标 8B）。视频按 1 FPS 采样。一般流式基准是 OVO-Bench 和 StreamingBench（每个视频 1–30 分钟），超长流式是 EgoLife-QA 和 Ego-R1 Bench（平均约 44.3 小时），离线泛化用 VideoMME、MLVU、LongVideoBench。研究问题有三个：均衡记忆是否提升一般流式理解；是否在超长流上保持稳定；效率（延迟、显存）是否随流长保持平稳。</p>
+
+<h4>Results：实验一，一般流式理解（Research Question：均衡覆盖能否超过已有流式记忆？）</h4>
+<p><strong>观察（Table 1a）：</strong>Qwen2-VL：StreamingBench 69.0，OVOBench 的 Real / Back / Fwd / All 为 56.0 / 46.5 / 48.7 / 50.4；+ StreamReady 为 78.3 和 73.6 / 72.2 / 58.8 / 68.2；+ StreamBalance 为 81.2 和 83.4 / 79.5 / 60.8 / 74.6。Qwen2.5-VL：OVOBench All 47.7，+ Streamo 55.6，+ StreamBalance 68.0。Qwen3-VL-8B：StreamingBench 77.3→82.7，OVOBench All 58.0→74.5。<strong>关于摘要的 +12.4：</strong>摘要写「+12.4 overall gain on OVOBench」，Table 12 显示这是 Qwen2.5-VL 上 68.0 对 Streamo 55.6 的差距；在 Qwen2-VL 上对 StreamReady 的差距是 +6.4（74.6 对 68.2）。所以 +12.4 是特定骨干、特定最强对照下的数字，不能当成所有骨干的统一提升。<strong>解读：</strong>最大的单项提升出现在 Qwen2.5-VL 的 Backward 分支（+22.5），正是证据最远的分支，和「覆盖均衡最有利于远期证据」的假设一致。</p>
+
+<h4>Results：实验二，超长流式理解（Research Question：在几十小时的流上，均衡记忆是否仍能保住证据？）</h4>
+<p><strong>观察（Table 1b）：</strong>EgoLife-QA 上，Qwen2-VL 31.1，+ StreamReady 31.5，+ StreamBalance 38.5；Qwen2.5-VL 35.4，+ HERMES 30.9，+ StreamBalance 43.7；Qwen3-VL-8B 38.6→42.3。Ego-R1 Bench 上，Qwen2-VL：StreamReady 29.8，Ours 32.6；Qwen2.5-VL：HERMES 28.3，Ours 38.3。<strong>显著性（Table 12）：</strong>EgoLife-QA（Qwen2-VL）+7.0，95% CI [+1.6, +11.2]；EgoLife-QA（Qwen2.5-VL）+12.8 [+7.3, +17.8]；Ego-R1 Bench（Qwen2-VL）+2.8，CI [−3.5, +9.5]，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.39</mn></mrow></math></span>，不显著；Ego-R1 Bench（Qwen2.5-VL）+10.0 [+3.2, +16.5]。<strong>解读：</strong>超长基准上的提升在三个骨干里有两个明显，但 Ego-R1 Bench 在 Qwen2-VL 上的提升不显著，说明超长流上的收益依赖骨干。</p>
+
+<h4>Results：实验三，证据是否真的被记住（Research Question：稳定的准确率来自记忆里的证据，还是来自语言先验？）</h4>
+<p><strong>设置（Table 6，Qwen3-VL-8B，EgoLife-QA）：</strong>把每个问题标注证据时间戳 ±120 秒内的帧替换成黑帧。<strong>观察：</strong>盲模型（无视频）overall 29.4；Qwen3-VL-8B 38.6，去掉证据后 37.2（−1.4）；+ StreamBalance 42.3，去掉证据后 31.7（−10.6），接近盲模型。<strong>解读：</strong>骨干本身对证据移除几乎不敏感，说明它的准确率并不依赖视觉证据；StreamBalance 明显下降，说明它的记忆确实保存并使用了证据。这是本文最有说服力的因果式证据之一。</p>
+<p><strong>Results：实验四，离线长视频泛化（Research Question：为流式训练的均衡记忆，在一次性看到完整视频的离线设置下是否仍有效？）</strong><strong>观察（Table 2）：</strong>Qwen2-VL 上 VideoMME All / Long 为 63.3 / 54.4，+ StreamReady 65.8 / 54.5，+ StreamBalance 68.3 / 62.1；Qwen2.5-VL 上 65.1 / 51.6，+ StreamBalance 68.1 / 61.4；Qwen3-VL-8B 上 VideoMME All 71.8→71.4，Long 56.3→64.2。<strong>解读：</strong>离线设置下整体提升较小，但 Long 分支提升明显，Qwen3-VL 的 Long 分支 +7.9。需要注意 Qwen3-VL 的 VideoMME All 反而从 71.8 降到 71.4，所以「离线也全面提升」并不成立，更准确的说法是「在需要跨越长时段整合证据的分支上收益最大」。</p>
+<p><strong>Results：实验五，OT 求解器的稳健性（Table 7）。</strong>换成 Greenkhorn 求解器，OVOBench 74.3、EgoLife-QA 43.2，压缩延迟 3.4 ms/帧；IPOT 为 74.7、43.9，4.1 ms/帧。说明结果不依赖某一个具体的 Sinkhorn 变体，压缩写入的开销也只有每帧几毫秒，远小于 ViT 编码的 46.5 ms/帧。</p>
+<p><strong>Results：实验六，时间覆盖与衰减率（Research Question：均衡写入是否真的让记忆在时间上分布更均匀？每槽衰减率是否优于固定衰减率？）</strong><strong>观察（Table 5，EgoLife-QA）：</strong>按 certificate 长度（回答所需的最小视频跨度）分组，启发式记忆的覆盖分数 / 准确率在 &lt;2h 为 0.88 / 43.2，在 &gt;24h 为 0.45 / 15.2，overall 0.69 / 29.8；注意力写入 overall 0.70 / 38.8；StreamBalance overall 0.95 / 43.7，且在 &gt;24h 仍有 0.93 / 39.3。<strong>观察（Table 8）：</strong>固定衰减率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math></span> / <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.5</mn></mrow></math></span> / <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn></mrow></math></span> 的 overall 分别是 40.3 / 40.1 / 37.8，学习到的全局 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span> 为 40.8，每槽学习的 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math></span> 为 43.7；在 &gt;24h 组，固定 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math></span> 只有 25.2，每槽 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mi>j</mi></msub></mrow></math></span> 为 39.3。<strong>解读：</strong>启发式记忆越往远处越偏向近期，覆盖和准确率一起塌；固定衰减率无论取大取小都有偏：小衰减率保住远处证据，却让陈旧重复内容占掉近期内容需要的容量。每槽自适应衰减率让不同槽承担不同时间尺度，所以在最长组的优势最大。<strong>时间元数据（Table 9）：</strong>不给 cell 时间戳时 EgoLife-QA 35.4，只给 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mrow><mtext>first</mtext></mrow></msub></mrow></math></span> 39.4，只给 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mrow><mtext>last</mtext></mrow></msub></mrow></math></span> 39.9，给完整区间 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>t</mi><mrow><mtext>first</mtext></mrow></msub><mo>&#x0002C;</mo><msub><mi>t</mi><mrow><mtext>last</mtext></mrow></msub><mo stretchy="false">]</mo></mrow></math></span> 43.7。时间区间本身也是有效信息：同一个记忆内容，附上它覆盖的起止时间，LLM 才能判断证据的先后与跨度。这一项在 OVOBench overall 上同样有效，从不加时间戳的 70.6 升到 74.6。</p>
+</div>
+
+<div class="analysis">
+<h4>Table / Figure Reading</h4>
+<p><strong>Table 4（16K 帧，查询到达后的端到端延迟，同一 Qwen2.5-VL-7B 骨干）：</strong>ViT 编码每帧 46.5 ms 对所有方法相同；存储开销 TimeChat-Online 1.2 ms、StreamReady 5.4 ms、HERMES 35 ms、Ours 1.8 ms；响应延迟（TTFT）6774 / 1336 / 128 / 16 ms；端到端 6821.7 / 1387.9 / 209.5 / 64.3 ms；相对 Ours 的倍数 106.1× / 21.6× / 3.3×。<strong>Fig. 3</strong> 比较四种可学习写入：注意力写入（Token Turing Machine、Q-Former）随流变长利用率下降、冗余上升；Expert Choice 利用率均衡但冗余上升；只有最优传输同时保持高利用率和低冗余。<strong>Table 11（EgoLife-QA 错误分解，Qwen2.5-VL-7B）：</strong>证据不在记忆 51 个（18%），证据被过度合并 22 个（8%），证据未被检索 59 个（21%），证据已检索但推理错误 149 个（53%）。</p>
+
+<h4>Ablation</h4>
+<p>Table 3(a)：完整模型 OVOBench overall 74.6、EgoLife-QA 43.7；去掉均衡写入 67.0 / 30.5；去掉自适应保留 66.2 / 32.4；两者都去掉 54.9 / 25.0。两个机制互补，同时去掉的伤害远大于单独去掉。Table 3(b)：去掉状态感知代价 68.3 / 32.1；只去压力 70.4 / 34.4；只去陈旧度 71.7 / 35.3；去掉学习的槽容量 71.1 / 37.7。Table 3(c)：去掉自适应衰减率 69.5 / 34.7；去掉学习的合并 71.6 / 37.1。Table 3(d)：换成 Expert Choice 73.0 / 40.1，TTM 61.0 / 34.6，QFormer 65.3 / 37.1。Table 3(e)：换成固定层级保留 65.4 / 30.1。可以看到，按年龄粗化的固定层级在 EgoLife-QA 上掉得最多。</p>
+
+<h4>消融表摘录（原文 Table 3）</h4>
+<div class="scroll">
+<table>
+<thead><tr><th>Variant</th><th>OVOBench Real</th><th>OVOBench Back</th><th>OVOBench Fwd</th><th>OVOBench Overall</th><th>EgoLife-QA</th></tr></thead>
+<tbody>
+<tr><td>Full model</td><td>83.4</td><td>79.5</td><td>60.8</td><td>74.6</td><td>43.7</td></tr>
+<tr><td>− Balanced write</td><td>79.2</td><td>68.5</td><td>53.4</td><td>67.0</td><td>30.5</td></tr>
+<tr><td>− Adaptive retention</td><td>75.7</td><td>70.3</td><td>52.5</td><td>66.2</td><td>32.4</td></tr>
+<tr><td>− Both</td><td>68.2</td><td>51.5</td><td>45.1</td><td>54.9</td><td>25.0</td></tr>
+<tr><td>Expert choice write</td><td>81.2</td><td>78.8</td><td>59.1</td><td>73.0</td><td>40.1</td></tr>
+<tr><td>TTM write</td><td>72.2</td><td>59.4</td><td>51.4</td><td>61.0</td><td>34.6</td></tr>
+<tr><td>QFormer write</td><td>76.2</td><td>65.4</td><td>54.4</td><td>65.3</td><td>37.1</td></tr>
+<tr><td>Fixed hierarchy retention</td><td>82.4</td><td>62.7</td><td>51.1</td><td>65.4</td><td>30.1</td></tr>
+</tbody>
+</table>
+</div>
+<p class="evidence">摘自原文 Table 3(a)(d)(e)。</p>
+
+<h4>Claim vs Evidence</h4>
+<p><strong>作者声称：</strong>在两个流式基准上取得新的 SOTA，在两个超长基准上保持近乎稳定的准确率，同时显存更低、响应延迟更低。<strong>实验实际显示：</strong>一般流式和 EgoLife-QA 上提升明显且多数显著；证据移除实验支持「记忆保存了证据」；延迟表显示端到端明显更快。<strong>尚未证明：</strong>Ego-R1 Bench（Qwen2-VL）提升不显著；记忆容量固定，论文没有给出容量随流复杂度自适应的方案；53% 的错误是证据已检索但 LLM 推理错误，说明记忆之外的瓶颈仍然很大。</p>
+
+<h4>Efficiency Breakdown</h4>
+<table>
+<thead><tr><th>Metric</th><th>Baseline</th><th>Proposed（StreamBalance）</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>Frames</td><td>16K observed frames（Table 4）</td><td>16K observed frames</td><td>相同</td></tr>
+<tr><td>Visual Tokens</td><td>Not Reported（各方法记忆结构不同）</td><td>固定记忆 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>128</mn><mo>&#x000D7;</mo><mn>8</mn></mrow></math></span> cells，检索 top-64</td><td>常数规模上下文</td></tr>
+<tr><td>FLOPs</td><td>Not Reported</td><td>Not Reported</td><td>Not Reported</td></tr>
+<tr><td>Latency（端到端，查询到达后）</td><td>HERMES 209.5 ms；StreamReady 1387.9 ms；TimeChat-Online 6821.7 ms</td><td>64.3 ms</td><td>3.3× / 21.6× / 106.1× 更快</td></tr>
+<tr><td>Response latency（TTFT）</td><td>HERMES 128 ms</td><td>16 ms</td><td>约 8× 更低</td></tr>
+<tr><td>GPU Memory</td><td>HERMES（最强已有方法）</td><td>更低</td><td>16K 帧处约 1.2× 更少（Figure 5，单张 A100 40GB）</td></tr>
+<tr><td>Accuracy（OVOBench All，Qwen2-VL）</td><td>StreamReady 68.2</td><td>74.6</td><td>+6.4</td></tr>
+</tbody>
+</table>
+<p>延迟是真实 wall-clock（Table 4 与 Figure 5），不是理论 FLOPs。需要注意：ViT 编码 46.5 ms/帧是在流到来时逐帧支付的，Table 4 把它计入「查询到达后」的端到端，因此 3.3× 是含 ViT 的数字；只看 TTFT 则是约 8×。</p>
+
+<h4>Contribution</h4>
+<p>（1）问题重述：把流式记忆压缩表述为均衡时间覆盖；（2）机制：状态感知、熵正则最优传输写入 + 每槽自适应衰减率保留 + STE 可学习合并；（3）实证：一般流式、超长流式、离线泛化和效率分析。类型：新的记忆机制 + 实证发现。</p>
+
+<h4>Limitation</h4>
+<p>作者承认：固定容量 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>k</mi></msub><mo>&#x000D7;</mo><mi>L</mi></mrow></math></span>；状态感知代价只用压力和陈旧度两个信号；每槽衰减率训练后固定，不能在部署中持续适应；可以扩展到音频、长上下文文本等其他无界流模态。额外局限：Ego-R1 Bench 在 Qwen2-VL 上不显著；超长基准上的流式对照是作者复现的，复现质量会影响差距大小；没有报告 FLOPs。</p>
+
+<h4>Research Value</h4>
+<p>它把「记忆写什么、保留多久」变成可学习的分配与保留问题，并给出检索器并非瓶颈的证据。对视频 agent、流式 agent 和长上下文记忆都有迁移价值：与其加大检索器，不如先保证记忆覆盖均衡。</p>
+
+<h4>Migration / Research Transfer</h4>
+<p><strong>Original Problem：</strong>流式视频记忆覆盖不均。<strong>Transferable Mechanism：</strong>带容量约束的最优传输分配 + 每槽自适应衰减。<strong>New Research Question：</strong>能否把均衡覆盖用于 agent 的长期经验记忆，避免近期经验挤掉早期关键经验？<strong>Method Modification：</strong>把帧 token 换成 agent 轨迹片段的表示，把槽换成经验槽，查询换成当前任务状态。<strong>Minimum Experiment：</strong>在一个长程 agent 基准上，对比 FIFO 记忆、相似度合并记忆和 OT 均衡记忆。<strong>Model：</strong>7B 级开源 LLM agent。<strong>Dataset：</strong>长程任务如 ALFWorld 或 WebShop 的多轮版本。<strong>Baseline：</strong>FIFO、相似度合并、检索式记忆。<strong>Metric：</strong>成功率、记忆大小、检索延迟。<strong>Expected Contribution：</strong>验证「均衡覆盖」是否是跨模态记忆的一般原则。<strong>Risk：</strong>文本轨迹的冗余结构与视频不同，OT 的收益可能变小。<strong>可证伪假设：</strong>若 OT 均衡记忆在 agent 任务上不优于相似度合并，则说明该原则依赖视频的时间冗余。<strong>撞题风险：</strong>与 agent memory 领域已有的分层/图记忆方法有交集。</p>
+
+<h4>五句话总结</h4>
+<p>StreamBalance 把流式视频记忆压缩重新表述为均衡时间覆盖问题。它用状态感知的熵正则最优传输做写入，用每槽自适应衰减率决定合并或保留。Qwen2-VL 上 OVOBench overall 从 50.4 升到 74.6，StreamingBench 从 69.0 升到 81.2。16K 帧处查询后的端到端延迟 64.3 ms，比 HERMES 快 3.3 倍。证据移除实验表明它的记忆确实保存了远处证据，但记忆容量固定仍是开放问题。</p>
+</div>
+</article>
+
+</section>
+
+<section id="sec-a">
+<h2>Tier A</h2>
+<details class="paper-fold">
+<summary>Tier A · LatentCommBench：Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems（2612.03355）</summary>
+<article class="paper" data-fulltext="yes" data-id="2612.03355" data-tier="A" id="latentcomm">
+<h3>LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.03355">2612.03355</a> ·
+<a href="https://arxiv.org/pdf/2612.03355">PDF</a> ·
+<a href="https://arxiv.org/html/2612.03355">HTML</a> ·
+Authors: Yicheng Tao, Yitian Wang, Haotian Liu, Hongteng Xu · Affiliation: Gaoling School of Artificial Intelligence, Renmin University of China（首页标注）·
+类别：Agent / Multi-Agent · 全文：是</p>
+
+<div class="analysis">
+<h4>人话版与研究缺口</h4>
+<p>多智能体 LLM 之间可以用隐状态或 KV cache 直接传递信息，而不必先解码成文本。已有论文常报告这种 latent communication 能提高准确率、加快速度，但这些结论很难横向比较：参考基线不统一，成本核算口径不同，也很少验证接收方是否真的用到了消息内容。LatentCommBench 做的是一次「受控审计」：比较七种有代表性的免训练和可学习 latent 通信方法，放进两个设定——共享输入协作（所有智能体都能看到题目）和私有证据传递（两个发送方各拿一部分文档，看不到问题）——同时报告任务分数、端到端延迟和通信量。结论很硬：在两种设定下，没有任何 latent 方法在平均分上超过单模型或文本通信基线；在相同智能体之间，表现最好的可学习接口比文本通信低 11.81 分，而传输的数据量约为文本的 12,700 倍。</p>
+
+<h4>Method：基准设计与诊断</h4>
+<p>共享输入协作里，单模型 Single 直接从公开输入 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span> 生成答案；四智能体 TextMAS 依次执行 planner、critic、refiner、responder，前三个产生自然语言消息：<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><mo>&#x0003C;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mn>4</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><mn>1</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><mn>2</mn></mrow></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mrow><mn>3</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。免训练 latent 方法 LatentMAS 和 KITE 保持四智能体拓扑，但把中间文本解码换成连续隐状态递归：LatentMAS 传递完整层的 KV cache，KITE 只在一个校准的通信层传递。可学习接口 C2C、DenseComm、Draft-KV 采用两智能体发送–接收拓扑，通过投影和门控把发送方 cache 注入接收方。私有证据传递里，证据集被分成两个不相交子集给两个发送方，接收方负责回答。</p>
+<p>诊断部分沿 latent 消息的生命周期做四步分析：（1）接收方是否使用了样本特定的消息内容——用因果干预，把消息替换成另一次采样、全零、同范数高斯噪声、或同批次另一题的消息；（2）继承的 KV cache 如何改变接收方注意力；（3）连续递归在数值扰动下是否稳定——比较 batch size 1 和 8 下末层隐状态的相对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span> 差；（4）压缩通道能否在通信量预算下过滤掉干扰文档。</p>
+
+<h4>Experiments &amp; Results</h4>
+<p><strong>共享输入（Table 2，Qwen3 骨干）：</strong>Single (1.7B) 六项平均 70.20，Single (4B) 82.11。四智能体流程中 TextMAS 67.85，LatentMAS 33.33（比 Single 低 36.87），KITE 59.96。两智能体（4B→1.7B）流程中 TextMAS 81.27，C2C 66.81，DenseComm 69.45，Draft-KV 64.00；通信量 TextMAS 1.37 KiB，三个可学习接口 7,896.38–17,441.49 KiB。延迟方面 C2C 和 DenseComm 低于文本草稿（0.49 和 0.59 对 1.28 GPU-秒），但准确率更低。</p>
+<p><strong>私有证据（Table 3，Qwen3-4B）：</strong>平均 F1：Single 42.10，TextMAS 40.40，CacheBack 31.71，KVComm 25.80，LatentMAS 20.65，KITE 8.03。CacheBack 是 latent 通道里最好的，但仍比 Single 低 10.38，比 TextMAS 低 8.69。通信量上，LatentMAS 和 KVComm 每个样本约 394 MiB 和 198 MiB，是 TextMAS 6.47 KiB 的约 62,300 倍和 31,300 倍。</p>
+<p><strong>机制：</strong>在 512 题的混合集上，除 Draft-KV 外，没有任何方法对「换题消息」的反应超过重采样噪声，说明大多数接收方基本忽略了样本特定的消息内容；全零消息反而让 LatentMAS 变好，高斯噪声让 LatentMAS 和 DenseComm 崩溃，说明它们对消息的「存在」和「范数」敏感，而不是对语义敏感。数值稳定性方面，不做递归的固定 315-token 提示词在 batch 1 与 8 之间的相对 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span> 差只有 0.014，而连续递归后 LatentMAS 达到 0.566（约 40 倍），KITE 达到 0.995（约 70 倍）。证据过滤方面，HotpotQA 全集上 CacheBack 从 2× 压缩的 54.4% F1 降到 8× 的 25.1%，KVComm 峰值 48.5%，都低于 TextMAS 58.9% 和 Single 62.3%；把 CacheBack 的 token 打分限制在证据选择性强的中间层 17–23，在 4× 和 8× 下分别提升 3.9 和 4.3 F1。</p>
+</div>
+
+<div class="analysis">
+<h4>贡献、边界与迁移</h4>
+<p><strong>设计原则（第 6.1 节）。</strong>作者据此提出几条原则：latent 通道的评测必须以单模型和同智能体文本通信为锚点；必须同时报告准确率、端到端延迟和通信量；必须用因果干预验证接收方是否使用了消息内容；在多智能体协作本身并不带来收益的任务上，不应把 latent 通道的速度优势当成协作优势。这些原则对我们判断后续「latent 多智能体」论文很有用：如果一篇论文只和弱基线比、只报延迟不报通信量，就需要谨慎。</p>
+<p><strong>贡献：</strong>统一基线和成本口径下的 latent 通信评测；四种机制解释；提出「以文本为锚、因果验证」的评测原则。<strong>边界：</strong>主实验是 Qwen3 1.7B/4B，更大规模和跨家族的私有证据传递未测；三个随机种子只覆盖评测方差，没有覆盖可学习模块的训练方差；可学习接口的任务训练只用 ARC 池，数学和代码属于分布外，不过作者指出在分布内的 ARC-C 上同样存在短板；通信量按原始 BF16 张量计算，服务优化或 cache 量化能降低绝对值，但作者认为无法弥合两到五个数量级的差距。<strong>迁移：</strong>对做多智能体通信、latent reasoning、agent 记忆共享的研究者，这篇提供了一套「先问接收方是否真的读了内容」的审计流程。一个最小实验：在任意 latent 通信方案上加入换题消息干预和同范数噪声干预，报告答案翻转率，若翻转率不超过重采样噪声，就不能声称通信传递了任务信息。<strong>Worth Deep Reading: YES</strong>（作为多智能体 latent 通信方向的反例基准）。</p>
+</div>
+</article>
+</details>
+<details class="paper-fold">
+<summary>Tier A · RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems（2612.03956）</summary>
+<article class="paper" data-fulltext="yes" data-id="2612.03956" data-tier="A" id="rlvrold">
+<h3>RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.03956">2612.03956</a> ·
+<a href="https://arxiv.org/pdf/2612.03956">PDF</a> ·
+<a href="https://arxiv.org/html/2612.03956">HTML</a> ·
+Author: Mao Li · Affiliation: Independent Researcher, Manchester, United Kingdom ·
+类别：RL / Reasoning · 全文：是</p>
+
+<div class="analysis">
+<h4>人话版与研究缺口</h4>
+<p>RLVR（可验证奖励强化学习）能提升数学推理，但它是不是把所有错误都同样地减少了？这篇论文盯住一种特定错误：一道知名原题被改动后正确答案变了，模型却仍然给出原题的答案，作者称之为 old answer。作者比较了六个公开的「基座模型 → 由它直接做 RLVR 得到的模型」配对，在 MATH-Perturb（279 道高难度 MATH 原题，每道有两个修改版）上统计。定义某个答案的 RLVR ratio = RLVR 模型给出该答案的次数 ÷ 基座模型给出该答案的次数。结果分两半：在 MATH-Perturb 上，old answer 的 RLVR ratio 为 1.21（95% CI 1.07–1.35），而最常见的其他错误答案是 0.84；但在作者新写的 260 道题上，old answer 的 RLVR ratio 是 0.68。论文的结论很克制：在修改题上测试 RLVR 时，应该把 old answer 和其他错误答案分开比较，并且加入新写的题。</p>
+
+<h4>Method：度量与对照</h4>
+<p>六个公开配对来自三种配方：SimpleRL-Zoo（Qwen2.5-Math-7B、Qwen2.5-7B、Llama-3.1-8B、DeepSeek-Math-7B）、Oat-Zero（Qwen2.5-Math-7B）、ORZ（Qwen2.5-7B）。每个模型对每道原题和每个修改版各回答 16 次，温度 0.6。为了判断 RLVR 是否只让 old answer 变多，作者设了三个对照：（i）最常见的其他错误答案，用基座模型 16 次回答中的 8 次选出，在另外 8 次里计数，避免选择偏差；（ii）基座模型给出次数与 old answer 完全相同的错误答案；（iii）sibling answer，即同一原题另一个修改版的答案，任何模型都不可能在预训练中见过。旧答案相对某个对照的 excess = 旧答案的 RLVR ratio ÷ 对照的 RLVR ratio。</p>
+
+<h4>Experiments &amp; Results</h4>
+<p><strong>公开配对（Table 1）：</strong>与最常见其他错误答案比较，old answer 的 RLVR ratio 1.31 [1.04, 1.60]，对照 0.84 [0.77, 0.91]，excess 1.56 [1.22, 1.97]；与同等常见错误答案比较，excess 1.39 [1.14, 1.65]；与 sibling answer 比较，old answer 1.21 [1.07, 1.35]，sibling 0.98 [0.80, 1.15]，excess 1.23 [1.00, 1.55]。Bonferroni 校正到 98.3% 后，前两个 excess 仍不含 1，第三个（0.96–1.62）包含 1。<strong>重要保留：</strong>如果把六个公开配对看作所有配对的一个样本，old answer RLVR ratio 的区间扩大为 0.96–1.61，包含 1。所以论文说的是「在这六个公开配对中」RLVR 让 old answer 更常见，而不是「RLVR 普遍如此」。</p>
+<p><strong>自训实验（第 4 节，Qwen2.5-1.5B，SimpleRL-Zoo 配方）：</strong>R0（原配方）从第 40 步起的 checkpoint 平均，old answer 的 RLVR ratio 1.66，最常见其他错误答案 0.61，sibling 1.08；R1（去掉与 MATH-Perturb 原题或修改版文本相似度 ≥90% 的 257 道训练题）为 1.64 / 0.62 / 1.07，几乎不变，说明不需要训练到与原题高度相似的题；R2（随机给奖励）为 1.00 / 0.92 / 1.08，但这个模型几乎没学到东西（修改版准确率 8.7%→9.7%），所以不能区分「需要正确奖励」还是「只要模型被改变」；R3（KL 惩罚加强 100 倍）为 1.57，且准确率仍接近 R0。</p>
+<p><strong>新写的 260 道题（Table 3，七个配对平均）：</strong>old answer 的 RLVR ratio 在新题上 0.68 [0.39, 0.88]，在 MATH-Perturb 简单版上 1.17 [0.94, 1.38]，前者是后者的 0.58 倍 [0.32, 0.82]。但新题与 MATH 在来源、风格、难度上都不同，作者明确说无法确定差异是否由「基座模型在预训练中见过 MATH-Perturb 原题」造成。</p>
+<p><strong>机制排查（第 6 节）：</strong>在给出 old answer 的回答中，94–96% 使用了只出现在修改版里的词，与正确回答的 95–97% 接近，说明模型读了修改版；提前截断推理也没有显示 RLVR 从一开始就偏向 old answer。因此 RLVR 改变的是推理最终停在 old answer 的频率，而不是让模型跳过修改版。</p>
+<p><strong>熟悉度的直接检验（Table 10）。</strong>为了直接检验「基座模型见过原题」这一解释，作者把 Qwen2.5-1.5B 在 260 道新题中随机一半（A 半）的原题上继续预训练，另一半（B 半）不给它看，然后再用 R0 配方做 RLVR。这个设计的好处是：A、B 两半来自同一批新题，来源和风格一致，只差是否被注入。但作者在局限中承认这个检验偏弱，因为继续预训练与真实预训练中的曝光方式不同。另外，Table 8 用 Min-K% 分数衡量基座模型对原题的熟悉度，作者发现熟悉度并不能解释 Llama-3.1-8B 和 DeepSeek-Math-7B 的结果，但这一分组是在看到结果之后做的，只能作为描述性观察。</p>
+<p><strong>答案抽取规则的影响（第 3 节）。</strong>DeepSeek-Math-7B 和 ORZ 的基座模型很少把最终答案写进 \boxed{}，而它们的 RLVR 模型通常会写，所以读取最终答案的规则可能对两类模型产生不同影响。换成「取回答中最后一个数字」的规则后，old answer 相对最常见其他错误答案的 excess 为 1.17（95% CI 0.94–1.43），区间包含 1。也就是说，在这个规则下不能断定 old answer 比最常见其他错误答案更常被 RLVR 放大。与 sibling answer 比较的 excess 则保持在 1.27–1.40，因为 sibling answer 是事先固定的。</p>
+</div>
+
+<div class="analysis">
+<h4>贡献、边界与迁移</h4>
+<p><strong>贡献：</strong>提出 RLVR ratio 和三个对照，把「RLVR 是否强化记忆中的旧答案」变成可量化、可对照的问题；新写 260 道题并公开。<strong>边界：</strong>六个公开配对中四个来自同一配方，多个共享基座；自训只在 1.5B 上、每种条件一到两次；作者还提出另一种解释：RLVR 可能更快地消除计算类错误，而保留「把修改版当原题解」的习惯，这样 excess 也会大于 1。<strong>迁移：</strong>对 RLVR 研究，这提醒我们评估「推理泛化」时要按错误类型拆分，而不是只看总准确率。最小实验：在自己的 RLVR 训练中，构造「原题–修改题」配对，分别统计 old answer、其他错误答案和新题上的比例，并比较不同 KL 系数。<strong>Worth Deep Reading: MAYBE</strong>（分析细致，但结论范围有限）。</p>
+</div>
+</article>
+</details>
+
+</section>
+
+<section id="sec-b">
+<h2>Tier B</h2>
+<details class="paper-fold">
+<summary>Tier B · CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning（2612.02746）</summary>
+<article class="paper" data-fulltext="yes" data-id="2612.02746" data-tier="B" id="chord">
+<h3>CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.02746">2612.02746</a> ·
+<a href="https://arxiv.org/pdf/2612.02746">PDF</a> ·
+<a href="https://arxiv.org/html/2612.02746">HTML</a> ·
+Authors: Kuanyen Liu, Ren-jyun Huang, Chong-Yan Chen, Ning-Han Liu · 单位：未核实 ·
+Comments: Accepted at AAAI 2027 · 类别：RL（机器人扩散策略）· 全文：是</p>
+
+<div class="analysis">
+<h4>人话版</h4>
+<p>DPPO 把扩散策略生成动作的去噪链看成一个内部 MDP，用 PPO 更新链上每一步。但它是 on-policy 的：每条去噪链只用一次就被丢掉。环境交互稀缺时这很浪费，robomimic TRANSPORT 在 10 个并行环境下 DPPO 会崩到 0.05 左右的成功率（正文 Table 2 为 0.047）。CHORD 把最近 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 次迭代的去噪链转移存进 FIFO 缓冲区，用出生时存下的逐步 log 概率作为行为策略，用当前 critic 重新计算基线，并在 KL 超过阈值时停止更新。它不增加环境交互，也不需要额外的去噪 rollout 估值。</p>
+
+<h4>Core Method</h4>
+<p>重放优势为 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>&#x0003D;</mo><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>R</mi><mo>&#x02212;</mo><msub><mi>V</mi><mrow><mi>&#x003D5;</mi><mo>&#x0002C;</mo><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo><msup><mi>&#x003BB;</mi><mrow><mi>t</mi><mo>&#x02212;</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow></msup></mrow></math></span>，主实验 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>；实现中的比率为维度归一化的几何平均比率 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>r</mi></mrow><mo>&#x0007E;</mo></mover><mo>&#x0003D;</mo><mi>exp</mi><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mover><mrow><mi>log</mi><msub><mi>&#x003C0;</mi><mrow><mi>&#x003B8;</mi></mrow></msub></mrow><mo accent="true">&#x02015;</mo></mover><mo>&#x02212;</mo><mover><mrow><mi>log</mi><msub><mi>&#x003C0;</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow><mo accent="true">&#x02015;</mo></mover><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></span>，再接 DPPO 的硬截断和 PPO clipping。自适应更新预算：每次 PPO 遍历后测 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mn>3</mn></msub></mrow></math></span> KL 统计量，超过 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>0.003</mn></mrow></math></span> 就停。理论上，对理想的精确重要性采样估计，陈旧偏差随年龄线性增长，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>&#x1D53C;</mi><mo stretchy="false">[</mo><msub><mover><mrow><mi>g</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>a</mi></mrow></msub><mo stretchy="false">]</mo><mo>&#x02212;</mo><msub><mi>g</mi><mrow><mi>t</mi></mrow></msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x02264;</mo><mi>&#x003BA;</mi><mi>a</mi><msqrt><mrow><mi>&#x003B4;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msqrt></mrow></math></span>；MSE 上界包含约 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>H</mi></mrow></math></span> 的方差项和 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></span> 的陈旧平方项，大 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 近似下 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>H</mi><mo>&#x022C6;</mo></msup><mo>&#x0221D;</mo><mo stretchy="false">&#x00028;</mo><mi>N</mi><mi>&#x003B4;</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></msup></mrow></math></span>。作者明确标注这些定理针对理想估计器，不保证实现代码。</p>
+
+<h4>Experiment / Main Finding</h4>
+<p>Table 2：TRANSPORT <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 上 CHORD 0.523±0.089，DPPO 0.047±0.051，DIPO 和 IDQL 为 0；SQUARE <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span> 0.657 对 0.513，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 0.561 对 0.383；Kitchen complete <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 4.00 对 2.02。预注册的新种子复现（种子 47–54，每格 8 对）：TRANSPORT <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>10</mn></mrow></math></span> 8/8 对为正，配对均值 +0.418；SQUARE <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math></span> 8/8，+0.148；SQUARE <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span> 7/8，+0.177。其余比较没有统计上可分辨的差异，包括稠密奖励的 locomotion，在那里 CHORD 的点估计甚至低于 DPPO（hopper 2738 对 2923）。消融：去掉 critic 重基线，transport 从 0.544 降到 0.439；缓冲区深度在低漂移 transport 上 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span> 为 0.308 / 0.544 / 0.569，在高漂移 D3IL m1 上 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>8</mn></mrow></math></span> 崩到约 5。</p>
+
+<h4>贡献与边界</h4>
+<p><strong>贡献：</strong>（1）把 DPPO 的 on-policy 链更新改成保留最近 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math></span> 轮链的 off-policy 重放，不增加环境交互；（2）用当前 critic 重基线修正价值函数漂移；（3）用 KL 阈值限制更新次数；（4）给出理想估计器下的偏差–方差分解和最优深度的标度关系；（5）用预注册新种子复现三个稀缺格子。<strong>边界：</strong>十五个探索性配对差都为正，但 Holm 校正后 0.094，不是族错误率显著；三个种子的扩展实验只是描述性的；机制诊断是单种子探针；方差降低只是「主导机制假设」，作者承认区分方差降低与数据多样性、正则化、优化效应的对照仍未完成。 locomotion 上的负点估计说明它不是普遍改进。</p>
+
+<h4>Why It Matters / Connection / Potential Use</h4>
+<p>它和 LLM RL 中的 off-policy 复用、replay、trust region 是同一类问题：重复使用旧数据能降方差，但策略漂移会引入偏差。对 RL for LLM 的启发是：如果 rollout 很贵，可以考虑复用最近几轮的 rollout，并用 KL 预算限制更新次数；但 CHORD 的证据局限于机器人扩散策略，不能直接外推到 LLM。成本方面，TRANSPORT 上 CHORD 是 DPPO 的 1.24× wall-clock；与 rollout 式 off-policy 方法 OGPO 比，每个环境转移 8.6 ms 对 185 ms，但作者没有做成功率的同条件对比。</p>
+</div>
+</article>
+</details>
+<details class="paper-fold">
+<summary>Tier B · Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts（2612.03504）</summary>
+<article class="paper" data-fulltext="yes" data-id="2612.03504" data-tier="B" id="cos">
+<h3>Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts</h3>
+<p class="meta">arXiv:<a href="https://arxiv.org/abs/2612.03504">2612.03504</a> ·
+<a href="https://arxiv.org/pdf/2612.03504">PDF</a> ·
+<a href="https://arxiv.org/html/2612.03504">HTML</a> ·
+Authors: Xuanwei Hu, Ziyin Qiu, Hanjun Wang, Rui Wang, Yiran Zhao, Jing Kong, Yanchen Deng, Bo An · Affiliations: Huazhong University of Science and Technology, Nanyang Technological University ·
+代码（论文给出）：<a href="https://github.com/yiranz624/COS">GitHub</a> ·
+类别：Agent / Multi-Agent · 全文：是</p>
+
+<div class="analysis">
+<h4>人话版</h4>
+<p>多智能体协作要么用预先定义的固定工作流，规则明确但不会随执行反馈改变；要么在运行时动态委派，灵活但整体控制流难以事先检查。COS（Code as Orchestration System）把每个任务的协作方式写成一段可执行脚本：脚本规定调用哪些智能体、控制流和信息交换，由运行时直接执行。当累积证据不足以支持候选答案时，COS 从执行轨迹中诊断失败，重新生成脚本；一个事实库在多轮之间保存经过审查的发现。每次重生成都体现在代码里，并且可以追溯到被诊断出的失败。</p>
+
+<h4>Core Method</h4>
+<p>第 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span> 轮，Planner 生成自然语言计划 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C0;</mi><mrow><mi>k</mi></mrow></msup><mo>&#x0003D;</mo><mtext>Planner</mtext><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x0002C;</mo><mi>&#x1D49E;</mi><mo>&#x0002C;</mo><msup><mi>&#x02131;</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0002C;</mo><msup><mi>d</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>，PlanReviewer 检查任务覆盖、角色适配和依赖可行性；Orchestrator 把计划翻译成脚本 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mrow><mi>k</mi></mrow></msup></mrow></math></span>，脚本经过 AST 静态分析、模拟预运行和 CodeReviewer 审查后，由 ScriptRuntime 执行。执行过程维护 FactStore（事实）、TraceStore（轨迹）和 FactFlow（哪个智能体访问或复用了哪个事实）。工作者通过 facts_submit 提交事实，EvidenceAgent 审查后提交维护操作 <span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo>&#x0003D;</mo><mo>EvidenceAgent</mo><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>&#x02131;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x02131;</mi><mrow><mo>&#x0002B;</mo></mrow></msup><mo>&#x0003D;</mo><mo>Commit</mo><mo stretchy="false">&#x00028;</mo><mi>&#x02131;</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>。EvoReflector 根据本轮结束时冻结的事实评估候选答案是否得到充分支持；若不通过且还有轮次，就构造诊断包、检索失败片段、生成 Failure Report 指导下轮重写脚本。</p>
+
+<h4>Experiment / Main Finding</h4>
+<p>Table 2，所有系统使用 DeepSeek-V4.1-Flash 作为骨干。BrowseComp：COS 89.65，Frontier Agent 87.28，DSH 80.33，ReAct 73.93。FrontierScience-Research（FSR）：COS 53.33，DSH 31.67，ReAct 23.33，Frontier Agent 20.00。FrontierScience-Olympiad（FSO）：四者中 COS、DSH、Frontier Agent 都是 87.00。xbench-DeepSearch-2510：COS 78.00，低于 DSH 79.00，高于 Frontier Agent 74.00 和 ReAct 72.00。轮次消融（50 题 BrowseComp 子集，Table 3）：轮次上限 1 / 3 / 5 的准确率为 64.00% / 72.00% / 74.00%，每题平均 token 2.60M / 4.51M / 5.88M，每题方法耗时 30.30 / 53.16 / 71.65 分钟，边际收益递减。</p>完成度评估消融（Table 4）：默认的「仅证据」评估 72.00%，把当前编排脚本提供给评估反而降到 68.00%，用基于标准答案的正确性判定来决定是否停止则是 74.00%。配对比较中，从 1 轮上限到 3 轮上限，8 题由错变对、4 题由对变错。
+
+<h4>贡献、边界与迁移</h4>
+<p><strong>贡献：</strong>把多智能体编排显式化为可执行、可审查、可按失败重写的脚本，并用事实库跨轮保存证据。<strong>边界：</strong>xbench 上不如 DSH；编排能力受基座模型的规划和编码能力限制；自我演化只改编排脚本，不改角色、工具和运行时接口；论文承认尚未跨任务复用有效的编排程序。FSR 上的大幅领先需要结合评测协议和题目数量谨慎看待。<strong>迁移：</strong>对多智能体研究和 deep research agent，可借鉴「编排即代码 + 失败诊断重写」的闭环。最小实验：在同一骨干上比较固定工作流、运行时委派和 COS 脚本，并记录每题 token 与耗时。<strong>与 RL 的关系：</strong>COS 是 training-free 的测试时自我演化，不更新参数；可以和 RL 训练的 agent 结合，把脚本重写作为策略的动作空间。</p>
+</div>
+</article>
+</details>
+
+</section>
+
+<section id="sec-ideas">
+<h2>Idea Mining</h2>
+<div class="notice">
+<p>以下设想是本报的研究假设，不是论文已有结论，也尚未被实验验证。若与已有工作撞题，请先看 Collision 一节再决定是否继续。</p>
+</div>
+
+<h3>今日最佳研究设想</h3>
+<p><strong>用 Policy Forcing 的「逐步删除 MDP + 同条件反事实组」去学习 StreamBalance 式流式记忆的写入与保留决策，并以 flicker 作为硬约束。</strong></p>
+<p><strong>Inspiration：</strong>Policy Forcing 证明，对「组合式离散决策」做逐步分解并在同一条件下做反事实比较，可以避免一次预测整体决策时的 mask 塌缩（熵 8.38 对 4.62 / 3.98 bits）。StreamBalance 证明，记忆的写入分配和保留时长可以由任务损失端到端学习，而且检索器不是瓶颈。<strong>Research Gap：</strong>Policy Forcing 只学「读」已有 cache，StreamBalance 的记忆参数在训练后固定，二者都没有把「写入 / 合并 / 淘汰」当作可按查询或内容动态调整的序列决策。<strong>Hypothesis：</strong>把记忆更新写成逐步决策 MDP，并用同条件反事实组估计每个更新动作的优势，可以在超长流上比固定参数记忆更好地保留远处证据，同时不会像 Policy Forcing 那样牺牲 flicker 类时间稳定性。<strong>Proposed Method：</strong>冻结视觉编码器和 LLM，保留 StreamBalance 的槽结构；策略的动作集合为 {写入到槽 j, 合并两个 cell, 淘汰某 cell, stop}，episode 在每帧到来时展开；反事实组在同一帧、同一记忆状态下分别执行候选动作，然后用后续若干查询的答案正确率作为奖励；奖励中加入 flicker 类时间稳定性或证据保留率的约束项。<strong>Minimum Viable Experiment：</strong>在 EgoLife-QA 和 OVOBench 上比较四种记忆：StreamBalance 原版、Policy Forcing 式只读屏蔽、逐步 MDP 写入/保留、GRPO 一次预测整体决策。<strong>Model：</strong>Qwen2.5-VL-7B。<strong>Dataset：</strong>EgoLife-QA、OVOBench、StreamingBench。<strong>Baseline：</strong>StreamBalance、StreamReady、固定层级保留。<strong>Metric：</strong>准确率、证据移除后的下降幅度（Table 6 式检验）、查询后端到端延迟、显存。<strong>Expected Contribution：</strong>把 RL 学分分配从「生成侧 cache 读取」推广到「理解侧记忆更新」。<strong>Novelty：</strong>★★★★☆ · <strong>Feasibility：</strong>★★★☆☆ · <strong>Compute Cost：</strong>★★★★☆（反事实候选需要多次记忆更新与问答前向）。<strong>Risk：</strong>问答奖励稀疏，反事实比较的方差大；动作空间比 cache 屏蔽更大。<strong>Collision Risk：</strong>中等，见 Collision 一节。<strong>Best Venue：</strong>CVPR / NeurIPS。</p>
+
+<h3>其他可执行设想</h3>
+<p><strong>设想二：用 LatentCommBench 的因果消息干预审计视频记忆与 agent 记忆的「内容使用」。</strong>Inspiration：LatentCommBench 发现大多数 latent 接收方对换题消息的反应不超过重采样噪声。Gap：视频流式记忆和 agent 经验记忆也常声称「记住了关键信息」，但很少验证下游是否依赖这些内容。Hypothesis：部分记忆方法的收益来自正则化或格式效应，而不是记忆内容。Minimum Experiment：在 StreamBalance 与若干基线上，把记忆替换成另一视频的记忆、置零、同范数噪声，比较答案翻转率。Model：Qwen2.5-VL-7B / Qwen3-VL-8B。Metric：翻转率、相对重采样噪声的超额。Risk：跨视频替换可能引入分布偏移。Collision Risk：低到中。</p>
+<p><strong>设想三：把 RLVR old answer 的「错误类型拆分」用于 agent RL 的失败分析。</strong>Inspiration：RLVR old answers 表明总准确率提升可能掩盖特定错误类型的增加。Gap：agent RL 通常只报告任务成功率。Hypothesis：agent RL 可能减少随机执行错误，却增加「沿用旧任务解法」的错误。Minimum Experiment：在 WebShop 或 ALFWorld 上构造「原任务–修改任务」配对，分别统计旧解法错误与其他错误。Risk：构造配对成本高。Collision Risk：低。</p>
+</section>
+
+<section id="sec-collision">
+<h2>Collision Detection</h2>
+<p><strong>Collision Warning: YES。</strong></p>
+<p><strong>1. Policy Forcing 与近期 forcing / cache 家族。</strong>Collision Paper：Self Forcing、Causal Self Forcing（12-01 下午 Tier S）、GOCS（12-03 上午 Tier S）、NAR（12-03 下午 Tier B）、SparkStreamer（12-03 下午 Tier A）。已解决什么：这些工作主要解决 AR 视频生成的训练目标、梯度等价或系统加速。与新设想重合处：都围绕 AR 视频的 KV cache 与长视频漂移。剩余 Gap：Policy Forcing 研究的是「读取屏蔽」的 RL 学分分配，而不是训练或加速；它本身不省算力。如何差异化：最佳设想把决策对象从「读取屏蔽」扩展到「记忆写入/保留」，并加入 flicker 约束。是否仍值得继续：值得，但必须报告 flicker 类指标。</p>
+<p><strong>2. StreamBalance 与流式记忆工作。</strong>Collision Paper：StreamReady、HERMES、TimeChat-Online、StateStream（12-02 Tier A）。重合处：固定容量流式记忆。差异化：StreamBalance 的核心是均衡覆盖与每槽衰减率。最佳设想若只是「再设计一个记忆结构」，撞题风险高；强调「RL 决策」可以差异化。</p>
+<p><strong>3. CHORD 与 LLM RL 的 off-policy 复用。</strong>CHORD 是机器人扩散策略，和 LLM RL 中的 replay / off-policy 修正属于同一类偏差–方差问题，但场景不同，不构成直接撞题。</p>
+<p><strong>4. LatentCommBench 与多智能体通信。</strong>它是审计型工作，和新设想二有交集；新设想二的差异在于把干预迁移到视频记忆。</p>
+</section>
+
+<section id="sec-reading">
+<h2>阅读优先级</h2>
+<ul>
+<li><strong>READ NOW：</strong>Policy Forcing — 看第 4.1 节公式 (5)(6)、第 4.3 节反事实组与公式 (14)–(16)、Table 1 的 flicker 列。StreamBalance — 看第 3.1–3.2 节、Table 3 消融、Table 4、Table 6。</li>
+<li><strong>READ THIS WEEK：</strong>LatentCommBench — Table 2、Table 3、第 5.1 节干预。RLVR old answers — Table 1、Table 3、第 8 节局限。</li>
+<li><strong>SAVE：</strong>CHORD、COS、SC2SE、两个 AutoCache、FreeLong。</li>
+<li><strong>SKIP（今日）：</strong>三篇 Unlearning 论文，除非正在做 Unlearning 方向。</li>
+</ul>
+</section>
+
+<section id="sec-watch">
+<h2>Candidate Watchlist</h2>
+<ul class="pool">
+<li><a href="https://arxiv.org/abs/2612.03069">2612.03069</a> SC2SE：Self-Correction to Self-Evolution。四个智能体把纠错经验蒸馏成技能；SC2SEinit 平均 47.1 低于 Self-Refine 50.3，SC2SEcorr 64.6。需要区分「技能」与「继续纠错」的贡献。</li>
+<li><a href="https://arxiv.org/abs/2612.03576">2612.03576</a> Far, Not Just Long / FreeLong：长上下文投机解码的接受率下降主要来自距离；训练无关地把所需文本放进草稿模型有效范围。</li>
+<li><a href="https://arxiv.org/abs/2612.02985">2612.02985</a> LinearSpec：从目标模型的记忆中起草，128K 文档图像上比 DFlash 快 17%、比 DSpark 快 9%。</li>
+<li><a href="https://arxiv.org/abs/2612.03651">2612.03651</a> AutoCache（LLM 前缀缓存）：agent 搜索压缩程序，RULER 32K 上 Qwen3.5-9B KV cache 压缩 291.1×，最强基线 16.0×。</li>
+<li><a href="https://arxiv.org/abs/2612.03856">2612.03856</a> AutoCache（图像/视频生成缓存）：LLM 搜索缓存策略，1.99–3.14× 加速。</li>
+<li><a href="https://arxiv.org/abs/2612.03269">2612.03269</a> TimeTD：时间新颖度分配帧级预算 + 帧内 Mahalanobis 选 token；25% token 预算下 LLaVA-OneVision 保持 101.0%。</li>
+<li><a href="https://arxiv.org/abs/2612.04113">2612.04113</a> Reward Optimization Favors Undetected Violations：奖励优化偏好未被监测到的安全违规的形式化论证。</li>
+<li><a href="https://arxiv.org/abs/2612.03780">2612.03780</a> DISSENT：证据驱动的自适应多智能体辩论，抑制虚假共识。</li>
+<li><a href="https://arxiv.org/abs/2612.04274">2612.04274</a> What Survives Preregistered Testing in Multi-Agent Handoffs?：七层预注册检验，多智能体交接的界面效应大多不稳定。</li>
+<li><a href="https://arxiv.org/abs/2612.03051">2612.03051</a> CONMAN：对比式操纵世界模型训练数据，引导下游 agent 选择目标动作。</li>
+<li><a href="https://arxiv.org/abs/2612.03266">2612.03266</a> DoctorGym：临床 agent 的可执行基准与 RL 环境，指出完整病历捷径。</li>
+<li><a href="https://arxiv.org/abs/2612.02997">2612.02997</a> E2SG：经验驱动的流式引导数学推理，平均准确率 42.2%→59.3%。</li>
+<li><a href="https://arxiv.org/abs/2612.04323">2612.04323</a> Trait Selection Decomposition：RL 训练中特征比例变化的形式化框架（与 12-02 的视频 TSD 不是同一篇）。</li>
+<li><a href="https://arxiv.org/abs/2612.03711">2612.03711</a> / <a href="https://arxiv.org/abs/2612.02745">2612.02745</a> / <a href="https://arxiv.org/abs/2612.03002">2612.03002</a> Unlearning 三篇：参考校准、扩散模型视觉特征、过度承诺。放入 Watchlist，不占 S/A。</li>
+</ul>
+</section>
+
+<section id="sec-stats">
+<h2>今日统计</h2>
+<table>
+<tbody>
+<tr><th>报告类型</th><td><strong>BACKFILL</strong>（周五 2026-12-04 早间；周五新公告未上线）</td></tr>
+<tr><th>现场核对</th><td>10:32、10:34 与 10:44（Asia/Shanghai）无缓存查询 arxiv.org <code>/list/{cs.LG,cs.AI,cs.CL,cs.CV,cs.MA}/new</code>，均为 “Showing new listings for Thursday, 3 December 2026”</td></tr>
+<tr><th>语料</th><td>Thursday, 3 December 2026 新公告中昨日下午正式版未正式展开的遗留论文（42 篇）+ 7 篇同批次、未出现在以往报告中的论文 = 49 篇候选</td></tr>
+<tr><th>Candidate Pool</th><td>49</td></tr>
+<tr><th>Formal Papers</th><td>6</td></tr>
+<tr><th>RL</th><td>3（Policy Forcing、RLVR old answers、CHORD）</td></tr>
+<tr><th>Agent / Multi-Agent</th><td>2（LatentCommBench、COS）</td></tr>
+<tr><th>Video Acceleration</th><td>2（Policy Forcing、StreamBalance）</td></tr>
+<tr><th>Unlearning</th><td>0（3 篇在 Watchlist）</td></tr>
+<tr><th>Tier S / A / B</th><td>2 / 2 / 2</td></tr>
+</tbody>
+</table>
+<p>说明：Policy Forcing 同时计入 RL 与 Video Acceleration，因此三项主线计数之和大于正式论文数。</p>
+</section>
+
+<section id="sec-sources">
+<h2>Sources / Links</h2>
+<ul>
+<li>arXiv new listings：<a href="https://arxiv.org/list/cs.LG/new">cs.LG</a> · <a href="https://arxiv.org/list/cs.AI/new">cs.AI</a> · <a href="https://arxiv.org/list/cs.CL/new">cs.CL</a> · <a href="https://arxiv.org/list/cs.CV/new">cs.CV</a> · <a href="https://arxiv.org/list/cs.MA/new">cs.MA</a></li>
+<li>Policy Forcing：<a href="https://arxiv.org/abs/2612.03240">abs</a> · <a href="https://arxiv.org/html/2612.03240">HTML</a> · <a href="https://jaayeon.github.io/PolicyForcing/">Project</a></li>
+<li>StreamBalance：<a href="https://arxiv.org/abs/2612.02863">abs</a> · <a href="https://arxiv.org/html/2612.02863">HTML</a></li>
+<li>LatentCommBench：<a href="https://arxiv.org/abs/2612.03355">abs</a> · <a href="https://arxiv.org/html/2612.03355">HTML</a></li>
+<li>RLVR old answers：<a href="https://arxiv.org/abs/2612.03956">abs</a> · <a href="https://arxiv.org/html/2612.03956">HTML</a></li>
+<li>CHORD：<a href="https://arxiv.org/abs/2612.02746">abs</a> · <a href="https://arxiv.org/html/2612.02746">HTML</a></li>
+<li>COS：<a href="https://arxiv.org/abs/2612.03504">abs</a> · <a href="https://arxiv.org/html/2612.03504">HTML</a> · <a href="https://github.com/yiranz624/COS">GitHub</a></li>
+<li>昨日下午正式版：<code>AI_Research_Radar_2026-12-03.html</code>（覆盖周四新批次，非 BACKFILL）</li>
+</ul>
+</section>
+
+<section id="sec-audit">
+<h2>Depth Audit（公开）</h2>
+
+<p>公开深度审计按与内部脚本相同的规则计算：只统计 <code>article.paper</code> 内 <code>.analysis</code> 的中文字符，表格与链接文字不计入正文；Tier S 还要求 Method（<code>data-part="method"</code>）不少于 1000、Experiments+Results（<code>data-part="results"</code>）不少于 900，且至少两张表。Tier A 要求正文 1200–2000，Tier B 要求正文 650–1100。下列数字在公式转 MathML 前后保持一致。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Paper</th><th>Tier</th><th>正文 CJK</th><th>Method</th><th>Results</th><th>Tables</th><th>全文</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>Policy Forcing (2612.03240)</td><td>S</td><td>4650</td><td>1056</td><td>912</td><td>2</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+<tr><td>StreamBalance (2612.02863)</td><td>S</td><td>4157</td><td>1160</td><td>930</td><td>2</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+<tr><td>LatentCommBench (2612.03355)</td><td>A</td><td>1288</td><td>—</td><td>—</td><td>0</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+<tr><td>RLVR and Old Answers (2612.03956)</td><td>A</td><td>1318</td><td>—</td><td>—</td><td>0</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+<tr><td>CHORD (2612.02746)</td><td>B</td><td>684</td><td>—</td><td>—</td><td>0</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+<tr><td>COS (2612.03504)</td><td>B</td><td>700</td><td>—</td><td>—</td><td>0</td><td>是（HTML + PDF 全文）</td><td>PASS</td></tr>
+</tbody>
+</table>
+</div>
+<p class="evidence">原文访问：六篇正式论文均读取了 arXiv HTML 与 PDF 全文（work-2026-12-04/html、txt、extracts），没有仅依据摘要的正式条目。结构检查：必需栏目 ID 齐全。数字均回对论文表格或对应段落；设想与实验结果已分开标注。公式经 <code>render_math.py</code> 转为页面内 MathML。</p>
+
+</section>
+
+<section id="sec-pool">
+<h2>Candidate Pool（49）</h2>
+<p>候选池 = 周四（Thursday, 3 December 2026）候选池中昨日下午正式版尚未正式展开的 42 篇遗留论文，加上 7 篇同属周四新公告、未出现在以往任何报告中的论文。标注 Tier 的为今日正式展开条目。</p>
+<ul class="pool">
+<li><a href="https://arxiv.org/abs/2612.03240">2612.03240</a> Policy Forcing: Learning KV Cache Masking Policy for AR Video Generation · Video Acceleration / RL · Tier S</li>
+<li><a href="https://arxiv.org/abs/2612.03269">2612.03269</a> Time Tells Difference: Temporal Mahalanobis-Guided Token Pruning in Large Video-Language Models · Video Acceleration · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02863">2612.02863</a> Remembering What Matters: Balanced Memory for Ultra-Long Streaming Videos · Video Acceleration / Streaming Memory · Tier S</li>
+<li><a href="https://arxiv.org/abs/2612.03576">2612.03576</a> Far, Not Just Long: What Limits Long-Context Speculative Decoding · Efficient Inference · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02985">2612.02985</a> LinearSpec: Drafting from the Target&#x27;s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models · Efficient Inference / Multimodal · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03651">2612.03651</a> AutoCache: Agentic Search for LLM Prefix Cache Compression · Efficient Inference / Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03856">2612.03856</a> AutoCache: Agent-Designed Caching for Image and Video Generation · Video Acceleration / Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03956">2612.03956</a> RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems · RL · Tier A</li>
+<li><a href="https://arxiv.org/abs/2612.02746">2612.02746</a> CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning · RL（机器人扩散策略） · Tier B</li>
+<li><a href="https://arxiv.org/abs/2612.02892">2612.02892</a> AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training · Distillation / Medical VLM · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03511">2612.03511</a> Mixtillation: Few-Step Pixel Generation from Many Teachers in Any Space · Few-step Generation · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04116">2612.04116</a> JudgeJEPA: Outcome-Aware Latent World Modeling via Group-Relative Feedback · World Model / RL · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04174">2612.04174</a> Fast and Adaptive Visual Memory for Video and World Models · Video Memory · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03069">2612.03069</a> From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning · Agent / Reasoning · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02728">2612.02728</a> Hyperparameter Transfer For Reinforcement Learning Post-Training · RL · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04113">2612.04113</a> Reward Optimization Favors Undetected Violations and Motivated Reasoning · RL / Alignment · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03156">2612.03156</a> EventBridgeVLM: Always-On Events, On-Demand RGB for Efficient Video-Language Understanding · Video Acceleration · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04275">2612.04275</a> Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization · Efficient Inference · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02795">2612.02795</a> ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors · Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02927">2612.02927</a> CUAnything: Turning Programmatic Workflows into Computer-Use Environments · Agent / Computer-use · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03504">2612.03504</a> Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts · Agent / Multi-Agent · Tier B</li>
+<li><a href="https://arxiv.org/abs/2612.03711">2612.03711</a> How Far Should Unlearning Go? Reference-Calibrated LLM Unlearning with Retain-Only Proxies · Unlearning · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02745">2612.02745</a> What, Where, and How: Understanding and Unlearning Visual Features in Diffusion Models · Unlearning · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03002">2612.03002</a> UnCommit: Unlearning Overcommitment to Reduce Hallucinations in Large Language Models · Unlearning · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03355">2612.03355</a> LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems · Agent / Multi-Agent · Tier A</li>
+<li><a href="https://arxiv.org/abs/2612.03780">2612.03780</a> DISSENT: Breaking False Consensus in Multi-Agent Debate via Evidence-Grounded Adaptive Control · Multi-Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04220">2612.04220</a> StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL · Reasoning / Model Editing · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03195">2612.03195</a> Target-Entropy Direct Preference Optimization · RL（偏好优化） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03299">2612.03299</a> Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment · RL / Model Merging · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02954">2612.02954</a> Beyond Routing Flips: Asymmetric Silencing, Phase Bifurcation, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning · RL / MoE · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03490">2612.03490</a> Inheriting the Rationality of Profit Sharing in Policy Extraction: Preservation Conditions and Implications for Geometrically Decaying Credit Assignment · RL（理论） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03981">2612.03981</a> From Solving Ability to Solvability: A Two-Stage Verifiable Reward-based Policy Optimization Framework for Math Word Problem Generation · RL · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03029">2612.03029</a> Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error · Efficient Inference · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03959">2612.03959</a> VP-OBS: Visual Token Pruning with Multi-Objective Optimal Brain Surgeon · Efficient Inference · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02684">2612.02684</a> LogicDirector: Enforcing Temporal Composition in Text-to-Video Generation · Video Generation · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03795">2612.03795</a> MotionCast: Motion Forecasting for Dynamic Memory in Real-Time World Models · Video / World Model · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03471">2612.03471</a> Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics · Video Generation Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03381">2612.03381</a> ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers? · Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04106">2612.04106</a> Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning · RL（工业） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03359">2612.03359</a> RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval · RL（工业检索） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03521">2612.03521</a> VideoSGR: Joint Semantic-Geometric Reinforcement for 3D-Consistent Video Generation · Video Generation / RL · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04323">2612.04323</a> Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition · RL（动力学） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.02997">2612.02997</a> Guide as You Go: Experience-Driven Streaming Guidance for Mathematical Reasoning · Reasoning / Agent · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03051">2612.03051</a> CONMAN: Steering LLM Agent Actions via Contrastive World Model Manipulation · Agent Security · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03266">2612.03266</a> DoctorGym: Beyond Complete-Chart Shortcuts---Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution · Agent / RL 环境 · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03626">2612.03626</a> KPG: Kalman Policy Gradient · RL（理论） · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.03803">2612.03803</a> STEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory · Long-horizon Reasoning / Memory · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04036">2612.04036</a> Pessimistic Process Supervision for Medical Reasoning · Reasoning / PRM · Watchlist/候选</li>
+<li><a href="https://arxiv.org/abs/2612.04274">2612.04274</a> What Survives Preregistered Testing in Multi-Agent Handoffs? · Multi-Agent · Watchlist/候选</li>
+</ul>
+
+</section>
+
+<footer>
+<p>Daily AI Research Radar &amp; Idea Miner · 2026-12-04 · 周五早间 BACKFILL · 语料：Thursday, 3 December 2026 新公告遗留论文 · Asia/Shanghai</p>
+</footer>
+</main>
+</body>
+</html>

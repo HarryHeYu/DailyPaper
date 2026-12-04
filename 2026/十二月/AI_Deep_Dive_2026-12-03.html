@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Daily Top Papers Deep Dive · 2026-12-03</title>
+<style>
+:root{--fg:#1a1a1a;--mut:#5b6472;--bg:#fbfaf7;--card:#fff;--ac:#9a3412;--ln:#e5e1d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","Georgia",serif;
+font-size:17px;line-height:1.8;letter-spacing:0}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+header h1{font-size:28px;line-height:1.35;margin:.2em 0;font-weight:700}
+.sub{color:var(--mut);font-size:15px}
+nav.toc{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 20px;margin:22px 0}
+nav.toc ol{margin:.3em 0;padding-left:1.4em}nav.toc li{margin:.15em 0}
+nav.toc details summary{cursor:pointer;font-weight:600}
+nav.toc .secs{columns:2;font-size:14px;gap:12px}
+a{color:#1d4ed8;text-decoration:none;word-break:break-all}a:hover{text-decoration:underline}
+section.paper{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 26px 26px;margin:30px 0}
+#overview,#verify{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 26px 26px;margin:30px 0}
+h2{font-size:23px;border-left:5px solid var(--ac);padding-left:12px;margin-top:1.4em;line-height:1.4}
+h3{font-size:18.5px;margin:1.55em 0 .5em;color:#7c2d12;border-bottom:1px dashed var(--ln);padding-bottom:4px}
+p{margin:.7em 0;text-align:start}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;background:#fff1e6;color:#9a3412;border:1px solid #fdba74;margin-right:6px}
+.tag.bf{background:#eef2ff;color:#3730a3;border-color:#a5b4fc}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--ln);border-radius:8px}
+table{border-collapse:collapse;min-width:640px;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border-bottom:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f6f3ec;white-space:nowrap}tr:nth-child(even) td{background:#fcfbf8}
+.eq{overflow-x:auto;padding:10px 8px;margin:12px 0;background:#faf8f3;border-radius:6px}
+math{font-size:1.05em;font-family:"STIX Two Math","Cambria Math","Latin Modern Math","DejaVu Serif","Noto Serif",math,serif}
+math[display="block"]{display:block;margin:.35em 0}
+li{margin:.3em 0}
+.note{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:10px 16px;font-size:15px}
+footer{color:var(--mut);font-size:14px;margin-top:40px}
+.cite{color:var(--mut);font-size:14px}
+ul,ol{padding-left:1.4em}
+code,kbd{font-family:"SF Mono","Menlo","Consolas",monospace;font-size:0.92em}
+math mi[mathvariant="normal"]{font-style:normal;letter-spacing:0.03em}
+
+.meta{color:var(--mut);font-size:15px;margin:.4em 0 1em}
+caption,.tcaption{caption-side:bottom;font-size:13.5px;color:var(--mut);padding:6px 10px;text-align:left}
+
+math mtext{font-style:normal;font-family:"Noto Serif","DejaVu Serif","Georgia",serif;letter-spacing:0.02em;padding:0 0.04em}
+</style>
+<style>math{font-size:1.08em}.math-display{overflow-x:auto;margin:.8em 0;text-align:center}.math-display math{display:block}code.tex{color:#b45309}</style></head>
+<body>
+<div class="wrap">
+<header>
+<h1>Daily Top Papers Deep Dive · 2026-12-03</h1>
+<p class="sub">Asia/Shanghai（UTC+8）· 星期三 12 月 2 日 arXiv 新公告窗口（检索时尚未切换到 Thursday 3 December）· 非 BACKFILL · 精读 3 篇</p>
+</header>
+<nav class="toc">
+<p><strong>目录</strong></p>
+<ol>
+<li><a href="#overview">今日概览：检索、选题与去重</a></li>
+<li>
+<details open="">
+<summary><a href="#p1">论文 1｜GOCS（Video Acceleration）</a></summary>
+<div class="secs">
+<a href="#p1-s1">1. 基本信息</a><br/>
+<a href="#p1-s2">2. 一句话定位</a><br/>
+<a href="#p1-s3">3. 人话版</a><br/>
+<a href="#p1-s4">4. 背景与缺口</a><br/>
+<a href="#p1-s5">5. 核心 insight</a><br/>
+<a href="#p1-s6">6. 方法逐步拆解</a><br/>
+<a href="#p1-s7">7. 核心公式</a><br/>
+<a href="#p1-s8">8. Toy example</a><br/>
+<a href="#p1-s9">9. Baselines</a><br/>
+<a href="#p1-s10">10. 实验设置</a><br/>
+<a href="#p1-s11">11. 指标教学</a><br/>
+<a href="#p1-s12">12. 可核验结果</a><br/>
+<a href="#p1-s13">13. 真实表图阅读</a><br/>
+<a href="#p1-s14">14. Ablation</a><br/>
+<a href="#p1-s15">15. Claim vs Evidence</a><br/>
+<a href="#p1-s16">16. 贡献</a><br/>
+<a href="#p1-s17">17. 局限</a><br/>
+<a href="#p1-s18">18. 复现要点</a><br/>
+<a href="#p1-s19">19. 研究价值</a><br/>
+<a href="#p1-s20">20. 可执行迁移</a><br/>
+<a href="#p1-s21">21. 方向专用分析</a><br/>
+<a href="#p1-s22">22. Attack / Verification</a><br/>
+<a href="#p1-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="#p2">论文 2｜When to Speculate, When to Learn（Inference Acceleration）</a></summary>
+<div class="secs">
+<a href="#p2-s1">1. 基本信息</a><br/>
+<a href="#p2-s2">2. 一句话定位</a><br/>
+<a href="#p2-s3">3. 人话版</a><br/>
+<a href="#p2-s4">4. 背景与缺口</a><br/>
+<a href="#p2-s5">5. 核心 insight</a><br/>
+<a href="#p2-s6">6. 方法逐步拆解</a><br/>
+<a href="#p2-s7">7. 核心公式</a><br/>
+<a href="#p2-s8">8. Toy example</a><br/>
+<a href="#p2-s9">9. Baselines</a><br/>
+<a href="#p2-s10">10. 实验设置</a><br/>
+<a href="#p2-s11">11. 指标教学</a><br/>
+<a href="#p2-s12">12. 可核验结果</a><br/>
+<a href="#p2-s13">13. 真实表图阅读</a><br/>
+<a href="#p2-s14">14. Ablation</a><br/>
+<a href="#p2-s15">15. Claim vs Evidence</a><br/>
+<a href="#p2-s16">16. 贡献</a><br/>
+<a href="#p2-s17">17. 局限</a><br/>
+<a href="#p2-s18">18. 复现要点</a><br/>
+<a href="#p2-s19">19. 研究价值</a><br/>
+<a href="#p2-s20">20. 可执行迁移</a><br/>
+<a href="#p2-s21">21. 方向专用分析</a><br/>
+<a href="#p2-s22">22. Attack / Verification</a><br/>
+<a href="#p2-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="#p3">论文 3｜KuaFu-Credit（Reinforcement Learning for LLMs / Agents）</a></summary>
+<div class="secs">
+<a href="#p3-s1">1. 基本信息</a><br/>
+<a href="#p3-s2">2. 一句话定位</a><br/>
+<a href="#p3-s3">3. 人话版</a><br/>
+<a href="#p3-s4">4. 背景与缺口</a><br/>
+<a href="#p3-s5">5. 核心 insight</a><br/>
+<a href="#p3-s6">6. 方法逐步拆解</a><br/>
+<a href="#p3-s7">7. 核心公式</a><br/>
+<a href="#p3-s8">8. Toy example</a><br/>
+<a href="#p3-s9">9. Baselines</a><br/>
+<a href="#p3-s10">10. 实验设置</a><br/>
+<a href="#p3-s11">11. 指标教学</a><br/>
+<a href="#p3-s12">12. 可核验结果</a><br/>
+<a href="#p3-s13">13. 真实表图阅读</a><br/>
+<a href="#p3-s14">14. Ablation</a><br/>
+<a href="#p3-s15">15. Claim vs Evidence</a><br/>
+<a href="#p3-s16">16. 贡献</a><br/>
+<a href="#p3-s17">17. 局限</a><br/>
+<a href="#p3-s18">18. 复现要点</a><br/>
+<a href="#p3-s19">19. 研究价值</a><br/>
+<a href="#p3-s20">20. 可执行迁移</a><br/>
+<a href="#p3-s21">21. 方向专用分析</a><br/>
+<a href="#p3-s22">22. Attack / Verification</a><br/>
+<a href="#p3-s23">23. 记忆总结</a>
+</div>
+</details>
+</li>
+<li><a href="#verify">核验说明</a></li>
+</ol>
+</nav>
+<section id="overview">
+<h2>今日概览：检索、选题与去重</h2>
+<p>检索时间：2026-12-03 09:13–09:14 Asia/Shanghai（CST, UTC+8）。对 arXiv <code>cs.LG / cs.AI / cs.CL / cs.CV</code> 的 <code>/list/*/new</code> 做无缓存探测，四类页面均仍显示 <strong>Showing new listings for Wednesday, 2 December 2026</strong>，尚未切换到 Thursday 3 December。主语料因此是星期三 12-02 新公告（新稿 ID 已进入 <code>2612.*</code>，范围约 2612.00002–2612.02457）。这<strong>不是 BACKFILL</strong>：昨日 Deep Dive（2026-12-02）读的是 Tuesday 12-01 批次（<code>2611.40xxx</code>），当时 /new 窗口尚未切到星期三，本批未被覆盖。</p>
+<p>选题依据是重新下载的 PDF 与 arXiv HTML，并用 <code>pdftotext</code> 核对主表与关键附录，而不是雷达摘要。雷达工作目录仅作线索。入选三篇均有可访问全文（PDF + arXiv HTML），主表可逐格核验。</p>
+<p><strong>近 7 日已读、本次禁止重复</strong>（除非实质更新或关键 Collision）：2026-12-02 Δ-OPD（2611.40952，Agent）、Sampler Replay（2611.41862，RL）、ReSQue（2611.41446，Video/Inference）；同日提及并应避开方法线重复的包括 LookAheadOPD、Semantic Forcing、AlignSpan、Screen2Bench、TAE-Bench、Seed-Evolve-X、ViBES、RAR²、AdaTree/JS² 等。2026-12-01 CodecSelect（2611.36681，Video）、DMTP（2611.37561，Inference）、PocketRL（2611.37942，RL）。2026-11-30 Fork（2611.35172，Agent）、Trident（2611.35150，Agent）、TreeOPSD Replication（2611.35156，RL）。2026-11-27 LiveVAE（2611.34912，Video）、Maco-RL（2611.34703，RL）、RankCast（2611.33542，Inference）。2026-11-26 CoT-Proxy（2611.33148，Agent）、U-Statistics-Powered LLM Reasoning（2611.33064，RL）、LoomKV（2611.32954，Inference）。11-25 虽已出 7 日边界，仍避免无实质更新的重读（Harnesses Compositional Generalizers、GaaD、CodecOPSD）。</p>
+<p>方向轮换：12-02 已覆盖 Agent+RL+Video，12-01 覆盖 Video+Inference+RL，11-30 两篇 Agent + RL。今日按质量选三篇，覆盖 Video Acceleration、Inference Acceleration、RL for LLMs/Agents，不强行再塞一篇与昨日 Δ-OPD 同线的 Agent 稿。</p>
+<p><strong>入选（均为 Wednesday 12-02 窗口，非 BACKFILL）：</strong></p>
+<ul>
+<li><strong>GOCS</strong>（2612.01998，Video Acceleration）：块间 stop-gradient 下，单块反向与整窗 DMD 梯度等价，从而把 14B 480p 流式 on-policy 训练从 OOM 做到每卡不足 60GB。硬件是 64× Zhenwu 810E PPU，不是通用 NVIDIA 结果。</li>
+<li><strong>When to Speculate, When to Learn</strong>（2612.00081，Inference Acceleration）：在共享 GPU 上联合决定何时投机解码、给在线 draft 训练多少算力、何时停训。主声称的是跨负载稳健，而不是处处超过先知式日程。</li>
+<li><strong>KuaFu-Credit</strong>（2612.01942，RL / Agent 信用分配）：把长程用户记忆 RL 的优势拆成轨迹基线 + 质量/罚项双轴回合差分，并用反事实差分去掉继承记忆污染。增益是 +1.8 / +3.0 个百分点，短轨迹（T=3）上无差分的 GRPO 反而更好。</li>
+</ul>
+<p><strong>落选要点</strong>（读过主表或全文后再决定，不是只凭摘要）：</p>
+<ul>
+<li><strong>GRACE / Refresh or Reweight</strong>（2612.02058）与昨日 Sampler Replay 同属 RLVR 的 train–inference mismatch / sampler 校正家族，默认不作为主选。</li>
+<li><strong>Sequence-Level Score Centering（SeqSC，2612.02448）</strong>同样处理 rollout 与训练引擎漂移，与上述碰撞，不选。</li>
+<li>大量 OPD 新稿（AdaOPD 2612.00078、Time-Reversal OPD 2612.01875、CP-MOPD、RAVO、Student Decisions Also Matter in OPD）与昨日 Δ-OPD 方法线过近，不作为主选。</li>
+<li><strong>SWAN</strong>（2612.00940）：无损投机工具执行思路清楚，但端到端加速受工具时间占比限制（文中投影约 1.03×–1.07×），今日三席让给问题更完整、表更硬的稿。</li>
+<li><strong>StandIn</strong>（2612.00844）：免训练视觉 token 剪枝后恢复位置与注意力质量；相对 AnchorPrune，在 LLaVA-NeXT-7B 上为负，峰值显存几乎不降，不作为加速主选。</li>
+<li><strong>ARLIFT</strong>（2612.01190）：无 wall-clock / memory 报告，不宜当作已测量的加速结果。</li>
+<li><strong>HybridSpec-CUA</strong>（2612.00870）： irreversibility-aware 投机有想法，但改编基线在 OSWorld 上弱于 Weak-only，比较需非常小心，今日不精读。</li>
+<li>SERA / NOVATE（视频 token 压缩）、Anchor（程序技能 KV 压缩）、SpecRouter、RIVET、CAR-KV 等亦在候选池中看过主表或摘要结构，问题与今日三篇相比或不够独立、或表格/设定完整度不足，故落选。</li>
+</ul>
+</section>
+<section class="paper" id="p1">
+<h2>论文 1｜GOCS（Video Acceleration）</h2>
+<p class="meta"><span class="tag">Video Acceleration</span> 非 BACKFILL · Wednesday 2 December 2026 新公告</p>
+<h3 id="p1-s1">1. 基本信息</h3>
+<p><strong>标题：</strong>GOCS: Gradient Backpropagation of One Chunk is All You Need for Streaming Video Generation</p>
+<p><strong>arXiv：</strong><a href="https://arxiv.org/abs/2612.01998">2612.01998</a> · v1 · 提交于 2026-12-01 · 科目 cs.CV · DOI：<a href="https://doi.org/10.48550/arXiv.2612.01998">10.48550/arXiv.2612.01998</a></p>
+<p><strong>PDF / HTML：</strong><a href="https://arxiv.org/pdf/2612.01998">pdf</a> · <a href="https://arxiv.org/html/2612.01998">arXiv HTML</a>。正文 13 页，含 Appendix A–E。</p>
+<p><strong>作者与单位：</strong>Xingyu Zhang，Yingjie Yin（通讯作者 *，兼 Team leader †），Shihao Wang†，Chenguang Ma†。单位为 Ant Group。邮箱前缀在论文抬头给出（<code>@antgroup.com</code>）。</p>
+<p><strong>代码 / 权重：</strong>Appendix B「Open-source plan」写明计划发布训练代码、训练配方以及 1.3B 与 14B checkpoint。截至本次核验（检索 arXiv abs/HTML 正文，未见 GitHub 或项目页链接），<strong>尚未核实为已公开</strong>。不要把它写成已经开源。</p>
+<h3 id="p1-s2">2. 一句话定位</h3>
+<p>GOCS 不改 Self-Forcing 的整窗 DMD 目标，只改反向实现：在块间 stop-gradient 与精确 cache 重放下，按块回放并立刻反传，证明与整窗同时反向梯度等价，从而把 14B、832×480 的 on-policy 流式训练从单卡 OOM 变成每卡不足 60GB。</p>
+<h3 id="p1-s3">3. 人话版</h3>
+<p>流式视频生成是一块一块往外吐帧。为了让训练分布贴近推理，Self-Forcing 一类方法会让生成器先自己 rollout 一整窗，再拿整窗去做分布匹配蒸馏（DMD）。麻烦在于：即然后面的块不把梯度传回前面的块，标准实现仍会把每个被监督块的计算图一直留到整窗损失算完。激活显存随监督块数线性涨，14B、480p 就会爆。</p>
+<p>GOCS 的做法像把“先算好该往哪走的方向，再分段爬山”拆开。它先无梯度跑完整条轨迹并记下重放所需状态，再用整窗一次算出一个被 detach 的 DMD 目标，然后按时间顺序每次只重建一块的图、反传、立刻释放。因为块与块之间本来就被 stop-gradient 切断，后一块不依赖前一块的可微路径，所以分段加起来的梯度，在参数在累积期间保持固定、cache 重放精确的前提下，等于一次算完。省下来的是峰值图驻留，不是监督信号本身。</p>
+<h3 id="p1-s4">4. 背景与缺口</h3>
+<p>双向视频扩散（CogVideoX、HunyuanVideo、Sora，以及本文骨干 Wan2.1）质量好，但不适合低延迟、边看边生成的增量交互。近年工作把预训练双向模型改成因果、少步流式生成器：CausVid、Causal Forcing、Rolling Forcing，以及 14B 规模的 Helios、AnyFlow。Self-Forcing 用生成器自己的 autoregressive rollout 做视频级 DMD，缩小 train–inference gap；LongLive、Self-Forcing++ 把这一思路往更长生成延伸。</p>
+<p>缺口不在“要不要 on-policy”，而在“多块反向的激活显存”。标准 Self-Forcing 虽已把块间转移 detach，仍为每个监督块保留 exit-step 计算图，直到整窗损失形成。峰值激活因此随监督块数增长。文中写：即便使用 checkpointing 与参数切分，14B、480p 仍不实用。多数流式系统停在 1.3B；已有 14B 系统或降低分辨率（Helios，Table 1 中为 640×384、6 NFE），或在高运动场景出现不连续（文中对 AnyFlow 的观察）。Appendix E 把差异说得更具体：Helios 结合上下文压缩、固定 640×384 训练并显式模拟长视频漂移，但因此放弃了 Wan2.1-T2V-14B 原有的任意分辨率生成；AnyFlow 把端点预测改写成任意区间 flow-map，其“backward simulation”走的是扩散轨迹，并不是梯度反传。GOCS 不改生成器、扩散轨迹、整窗目标或推理图，只改图驻留。Helios 与 AnyFlow 还改了架构或蒸馏形式，并不能用来否定“标准 Self-Forcing DMD 在本文匹配设定下 14B OOM”这一事实（Appendix E）。Helios 声称最多四个 14B 实例可放入 80GB，但未给出实际训练硬件；AnyFlow 的八卡 H100 成本剖析只针对 1.3B，14B 卡数与每卡峰值未披露。</p>
+<h3 id="p1-s5">5. 核心 insight</h3>
+<p>整窗耦合只需要用在<strong>构造被 detach 的分布匹配目标</strong>上，而不需要用在<strong>跨块维持可微路径</strong>上。一旦块入口状态与块间转移都是 stop-gradient，生成器梯度可以写成各块局部项之和，这些项的计算图不必同时存在。GOCS 因此把“全局监督”和“图驻留”分开：score 网络仍对堆叠后的监督窗评估一次，反向则每次只留一块。</p>
+<p>这一点决定了方法的边界。它不是把整窗 DMD 近似成互不相关的块级目标，也不是换一条新的生成轨迹。等价性依赖 Self-Forcing 的 stop-gradient 结构；若有意把梯度穿过块间转移，就会出现跨块导数项，需要另作处理（§5.3 与 Appendix A）。</p>
+<h3 id="p1-s6">6. 方法逐步拆解</h3>
+<p>训练分两阶段（§4.2）。Stage 1 跟随 Causal Forcing：先用 teacher forcing 训练自回归扩散教师，再把它的 PF-ODE 轨迹蒸馏成少步自回归学生，避免 DMD 阶段从不稳定的 rollout 分布起步。具体是教师 6K step、PF-ODE 蒸馏 10K step（§5.1）。Stage 2 才是本文贡献：在学生自己的 rollout 上做 Self-Forcing DMD，但把同时多块反向换成 GOCS 的顺序回放。回放只发生在训练，部署仍是原来的四步自回归路径，不增加参数、cache 操作或去噪步数。</p>
+<p>一次 Stage 2 迭代分三相位（Algorithm 1，Figure 1）：</p>
+<ul>
+<li><strong>Phase 1，无梯度 rollout。</strong>按块调用生成器，记录每块的 exit-step 入口状态（噪声输入、时间、cache）与输出，块输出经 stop-gradient 后再更新 cache。监督块集合 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒢</mi></mrow></math></span> 是落在监督窗 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒲</mi></mrow></math></span> 内的块。</li>
+<li><strong>Phase 2，构造整窗 DMD 目标。</strong>把监督块堆成 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mrow><mi>𝒢</mi></mrow></msup></mrow></math></span>，采样时间与噪声，用 fake / real score 之差得到方向 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>g</mi><mi>t</mi><mrow><mi>𝒢</mi></mrow></msubsup></mrow></math></span>，再定义被 detach 的目标 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo>=</mo><mo>sg</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mrow><mi>𝒢</mi></mrow></msup><mo>−</mo><msubsup><mi>g</mi><mi>t</mi><mrow><mi>𝒢</mi></mrow></msubsup><mo stretchy="false">)</mo></mrow></math></span>。两个 score 网络仍看整窗一次。</li>
+<li><strong>Phase 3，顺序回放与反向。</strong>从空 cache 开始按时间走。若当前块在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒢</mi></mrow></math></span> 中，用记录的入口状态重建局部前向，对应该块的目标切片做二次损失，立刻 <code>backward()</code> 并释放图；否则只做 no-grad 前向。cache 更新一律 no-grad。参数在整段累积期间固定，最后做一次优化器更新。Fake score 的优化步骤在总览图中被省略，正文另有 5:1 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mrow><mtext>fake</mtext></mrow></mrow></msub><mi>:</mi><msub><mi>G</mi><mi>θ</mi></msub></mrow></math></span> 更新比（Appendix B）。</li>
+</ul>
+<p>内存上，标准实现峰值生成器激活按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">|</mo><mi>𝒢</mi><mo stretchy="false">|</mo><mi>M</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span> 增长，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math></span> 是单块激活，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></span> 是 cache；GOCS 变成与监督块数无关的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>M</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span>。代价是 Phase 3 多两次前向：一次 exit-step 评估重建局部图，一次 cache-update。这是训练开销，不是推理开销。</p>
+<h3 id="p1-s7">7. 核心公式</h3>
+<p>先约定符号。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mi>k</mi></msup></mrow></math></span> 是第 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math></span> 块生成结果，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>c</mi><mi>k</mi></msup></mrow></math></span> 是进入该块的 KV / 上下文 cache，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>θ</mi></msub></mrow></math></span> 是生成器，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mrow><mtext>fake</mtext></mrow></mrow></msub></mrow></math></span> 与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mrow><mtext>real</mtext></mrow></mrow></msub></mrow></math></span> 是 fake / real score，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math></span> 是时间权重，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒢</mi></mrow></math></span> 是监督块集合，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math></span> 是堆叠窗的元素个数。</p>
+<p>块间转移被切断，后一块看不到前一块输出的梯度：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>u</mi><mrow><mi>k</mi></mrow></msup><mo>=</mo><mo>sg</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mrow><mi>k</mi></mrow></msup><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><msup><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>=</mo><msub><mrow><mtext>CacheUpdate</mtext></mrow><mrow><mrow><mtext>no</mtext><mtext>-</mtext><mtext>grad</mtext></mrow></mrow></msub><mo stretchy="false">(</mo><msup><mi>c</mi><mrow><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>u</mi><mrow><mi>k</mi></mrow></msup><mo stretchy="false">)</mo></mrow></math></div></div>
+<p>整窗 DMD 仍给出一个方向。直觉是：用两个 score 在加噪后的整窗上估计“生成分布相对真实分布差在哪”，得到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>g</mi><mi>t</mi></msub></mrow></math></span>，再把它变成一个固定的回归目标，而不是在反向时让 score 与生成器缠在一起：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>g</mi><mrow><mi>t</mi></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo fence="true" maxsize="1.2em" minsize="1.2em" stretchy="true">[</mo><msub><mi>s</mi><mrow><mrow><mtext>fake</mtext></mrow></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>x</mi><mrow><mi>t</mi></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>s</mi><mrow><mrow><mtext>real</mtext></mrow></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>x</mi><mrow><mi>t</mi></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo><mo fence="true" maxsize="1.2em" minsize="1.2em" stretchy="true">]</mo><mo>,</mo><mspace width="2em"></mspace><msubsup><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo>=</mo><mo>sg</mo><mo fence="true" maxsize="1.2em" minsize="1.2em" stretchy="true">(</mo><msup><mi>x</mi><mrow><mi>𝒢</mi></mrow></msup><mo>−</mo><msubsup><mi>g</mi><mrow><mi>t</mi></mrow><mrow><mi>𝒢</mi></mrow></msubsup><mo fence="true" maxsize="1.2em" minsize="1.2em" stretchy="true">)</mo></mrow></math></div></div>
+<p>优化目标把整窗二次损失拆成各监督块之和，每块只对自己的目标切片负责：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mrow><mi>L</mi></mrow><mo>~</mo></mover><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mi>𝒢</mi></mrow></munder><msup><mover><mrow><mi>L</mi></mrow><mo>~</mo></mover><mrow><mi>k</mi></mrow></msup><mo>,</mo><mspace width="2em"></mspace><msup><mover><mrow><mi>L</mi></mrow><mo>~</mo></mover><mrow><mi>k</mi></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mi>‖</mi><msup><mi>x</mi><mrow><mi>k</mi></mrow></msup><mo>−</mo><msubsup><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow><mrow><mi>k</mi></mrow></msubsup><msubsup><mi>‖</mi><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math></div></div>
+<p>Appendix A 用链式法则说明：因为入口状态与 cache 在反向路径上是常数，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><msup><mi>q</mi><mrow><mi>k</mi></mrow></msup><mo>/</mo><mi>d</mi><mi>θ</mi><mo>=</mo><mn>0</mn></mrow></math></span>，每块只留下局部 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∂</mo><msub><mi>G</mi><mi>θ</mi></msub><mo>/</mo><mo>∂</mo><mi>θ</mi></mrow></math></span>。于是顺序累积与一次整窗反向给出同一个生成器梯度：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>∇</mo><mrow><mi>θ</mi></mrow></msub><msub><mover><mrow><mi>L</mi></mrow><mo>~</mo></mover><mrow><mrow><mtext>full</mtext></mrow></mrow></msub><mo>=</mo><msub><mo>∇</mo><mrow><mi>θ</mi></mrow></msub><msub><mover><mrow><mi>L</mi></mrow><mo>~</mo></mover><mrow><mrow><mtext>seq</mtext></mrow></mrow></msub></mrow></math></div></div>
+<p>假设是三条：块间 stop-gradient、精确 cache 重放、累积期间参数固定。缺任何一条，等价性都不自动成立。</p>
+<h3 id="p1-s8">8. Toy example</h3>
+<p>假设一窗只有两块，都在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝒢</mi></mrow></math></span> 里。标准 Self-Forcing 会先算出两块的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span>，把计算图都留着，堆成整窗后得到同一个 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow></msub></mrow></math></span>，再对两块损失一起反向。峰值图里同时有块 1 和块 2 的激活。</p>
+<p>GOCS 先无梯度跑出同样的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>1</mn></msup><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span> 并记下各自入口，Phase 2 用完全相同的整窗算出同一个 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow></msub></mrow></math></span>。Phase 3 先只重建块 1，对 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow><mn>1</mn></msubsup></mrow></math></span> 反传后释放；再重建块 2，对 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>x</mi><mrow><mrow><mtext>target</mtext></mrow></mrow><mn>2</mn></msubsup></mrow></math></span> 反传。因为块 2 的入口 cache 来自 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>sg</mtext></mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>1</mn></msup><mo stretchy="false">)</mo></mrow></math></span>，块 2 的损失不会再向块 1 的参数路径回传，两段梯度相加等于原来的整窗梯度。峰值只保留一块的图。如果有人去掉 stop-gradient，让块 2 依赖块 1 的可微输出，这段加法就不成立，必须把跨块项也算进去。</p>
+<h3 id="p1-s9">9. Baselines</h3>
+<ul>
+<li><strong>Self-Forcing</strong>（Huang et al., 2025a）：1.3B 主对比，同为四步、832×480 的因果流式 on-policy DMD，也是显存对照的直接对象。</li>
+<li><strong>Causal Forcing</strong>（Zhu et al., 2026）：1.3B 流式基线，亦是 Stage 1 初始化所跟随的路线；Dynamic Degree 很高。</li>
+<li><strong>AnyFlow / Krea-Realtime / Helios</strong>：14B 流式系统。Helios 是 640×384、6 NFE，且带长视频专项训练标记；AnyFlow 与 Krea-Realtime 在 81 帧设定下为 832×480、4 NFE。Table 3 注明带 † 的方法使用 long-video-specific training，跨制度比较不是训练匹配的。</li>
+<li><strong>LightX2V-Wan2.1-14B</strong>：四步加速的<strong>双向</strong>参考，不是流式基线。Table 1 把这一点写在表注里，阅读时不能把它当成因果流式系统。</li>
+</ul>
+<h3 id="p1-s10">10. 实验设置</h3>
+<p>骨干是 Wan2.1-T2V 的 1.3B 与 14B。训练硬件是 <strong>64 张 Zhenwu 810E PPU</strong>，每卡 96GB HBM2e，有效 batch 64。不要改写成“64×NVIDIA GPU”或未指明的通用 GPU 结论。优化跟 Self-Forcing：AdamW，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math></span>，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0.999</mn></mrow></math></span>，weight decay 0.01；生成器学习率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math></span>，fake score <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow></math></span>；EMA decay 0.99，自 step 100 起；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mrow><mtext>fake</mtext></mrow></mrow></msub><mi>:</mi><msub><mi>G</mi><mi>θ</mi></msub></mrow></math></span> 更新比为 5:1；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>s</mi><mrow><mrow><mtext>real</mtext></mrow></mrow></msub></mrow></math></span> 冻结，两者都从对应规模的 Wan2.1-T2V checkpoint 初始化；CFG 权重 5.0；梯度裁剪 10；常数学习率；BF16；14B 训练 1000 step，chunk size 3（Table 2 / Appendix B）。Stage 2 的 14B 训练大约 50 小时。数据约为 25 万条 VidProM 提示，经 Qwen2.5-7B-Instruct 扩展与过滤，训练分辨率 832×480。同一 14B checkpoint 可在 832×480 与 640×384 上推理。VBench 主评测生成 81 帧；长视频评测（Appendix C / Table 3）生成 321 帧。Appendix D 的系统测量在 1.3B、同一 64 加速器设定上单独进行：对标准 Self-Forcing DMD 与 GOCS 各统计 100 次迭代的相位墙钟，并把标准方法的 rollout、DMD 损失、backward 与 GOCS 的 Phase 1、Phase 2、Phase 3 对齐，以便把多出来的时间归因到回放所需的两次额外前向，而不是优化器或数据加载。14B 的显存结论只在“96GB 设备预算能否放下”这一层给出，没有与标准方法的墙钟对拍，因为后者在该分辨率下无法完成训练。评测提示来自 VBench / VBench-Long 套件，主文没有另报每种方法的抽样随机种子数或误差条。</p>
+<h3 id="p1-s11">11. 指标教学</h3>
+<p><strong>VBench Quality / Semantic / Total</strong> 是聚合分。Quality 刻画视觉与时序质量，Semantic 刻画文本对齐，Total 是二者的综合。Dynamic Degree 是 Quality 的组成维，单独列出是为了看运动是否被“平均掉”。Subject / Background Consistency 在长视频表中单独列出，用来看主体与背景是否漂。NFE 是每帧（或每段）函数评价次数，这里就是去噪步数；分辨率不同则计算量与观感都不可直接当同一设置。峰值设备显存与每迭代 wall-clock 是系统指标：前者决定 14B 能不能训，后者是顺序回放付出的训练时间。论文没有报告用户侧的推理 latency 或 FPS 作为主表，部署路径与四步基线相同，因此加速主张主要在<strong>训练可行性</strong>，而不是推理更快。</p>
+<h3 id="p1-s12">12. 可核验结果</h3>
+<ol>
+<li>Table 1，1.3B、832×480、4 NFE：GOCS Quality 86.12、Semantic 76.68、Total 84.23，三项均列该块最高；Dynamic Degree 83.1，高于 Self-Forcing 的 70.8，低于 Causal Forcing 的 87.7。相对 Self-Forcing，Quality / Semantic / Total 分别 +0.86 / +0.15 / +0.71，Dynamic Degree +12.3（§5.2 叙述与表一致）。</li>
+<li>Table 1，14B、832×480、4 NFE：GOCS Quality 86.08、Total 84.11，为表中该分辨率 14B 最高，超过 AnyFlow 的 85.82 / 84.05、LightX2V 的 83.69 Total、Krea-Realtime 的 83.45 Total。Dynamic Degree 81.11，高于 AnyFlow 的 75.27，接近 LightX2V 的 82.2。Semantic 76.26，<strong>低于</strong>同分辨率的 LightX2V 77.80、AnyFlow 76.97、Krea-Realtime 76.95。</li>
+<li>Table 1，14B、640×384、4 NFE：GOCS Total 83.37，高于 Helios（640×384、6 NFE）的 82.30；Dynamic Degree 87.2 对比 Helios 的 80.83。同一 480p 训练得到的 checkpoint 能在两种分辨率上评测。</li>
+<li>Table 5：1.3B、832×480、匹配设定下，峰值显存从标准 Self-Forcing DMD 的 48.65 GB 降到 27.78 GB，节省 20.87 GB（42.9%）。14B、832×480、96 GB 设备预算下，标准方法 &gt;96 GB（OOM、不可训练），GOCS &lt;60 GB、可训练。14B 没有给出精确峰值，只有上界。</li>
+<li>Table 4：1.3B、64 加速器、100 次迭代平均，单次迭代墙钟从 74.405 s 到 80.675 s，+8.4%。Phase 1（14.485 vs 14.400 s）与 Phase 2（50.160 vs 50.171 s）基本对齐；多出来的时间主要在 Phase 3 replay 6.268 s + backward 9.835 s，对比标准 backward 9.759 s。Appendix D 用 Phase 1 五次前向来交叉检查 replay 约为 43.5% 的 Phase 1 成本，与“每块多两次前向”相符。</li>
+<li>Table 3（321 帧，VBench-Long）：1.3B 上 GOCS Total 82.05，低于带 † 的 Rolling Forcing 82.38，高于 Causal Forcing 81.18；Quality 84.03 略高于 Rolling Forcing 的 83.86，但 Semantic、主体/背景一致性落后（74.13 vs 76.50；88.71 / 92.34 vs 95.18 / 95.84），Dynamic Degree 则高得多（90.27 vs 47.22）。14B、832×480 上 GOCS Total 82.55，高于 Krea-Realtime 79.97 与 Helios 81.61（Helios 为 640×384、6 NFE）。表注明确：跨训练制度不是匹配比较。</li>
+<li>14B Stage 2 约 50 小时、1000 step（§5.1 / Table 2）。推理侧未另报 wall-clock 加速比。定性 Figure 2 称 GOCS 在运动密集提示下场景与身份更稳，这是视觉观察，不是自动指标。</li>
+<li>Appendix E：Helios 未披露实际训练硬件与 14B 峰值；AnyFlow 的 8×H100 profiling 只针对 1.3B，14B 卡数与每卡峰值未披露。两者都不能用来反驳本文在匹配 832×480 设定下标准 Self-Forcing DMD 的 &gt;96 GB OOM。</li>
+</ol>
+<h3 id="p1-s13">13. 真实表图阅读</h3>
+<p>先读 Table 1 的表头约束：分辨率与 NFE 被显式写出，正是因为对手不在同一推理设置里。1.3B 三行可以当作匹配比较；14B 要把 Helios 的 640×384 / 6 NFE 与其余 832×480 / 4 NFE 分开。Total 上 GOCS 14B 832×480 只比 AnyFlow 高 0.06（84.11 vs 84.05），质量领先幅度很小；更硬的差异是 Semantic 落后、以及 Table 5 的可训练性。不要只引用 Total 第一而不提 Semantic。</p>
+<div class="tbl">
+<table>
+<caption>Table 1（论文）：VBench，81 帧。数字与原文一致。Top-2 在原文中加粗，这里不重新加粗以免误导未核对的维。</caption>
+<thead>
+<tr><th>方法</th><th>规模</th><th>分辨率</th><th>NFE</th><th>Dyn. Deg. ↑</th><th>Quality ↑</th><th>Semantic ↑</th><th>Total ↑</th></tr>
+</thead>
+<tbody>
+<tr><td>Self-Forcing</td><td>1.3B</td><td>832×480</td><td>4</td><td>70.8</td><td>85.26</td><td>76.53</td><td>83.52</td></tr>
+<tr><td>Causal Forcing</td><td>1.3B</td><td>832×480</td><td>4</td><td>87.7</td><td>85.70</td><td>76.29</td><td>83.82</td></tr>
+<tr><td>GOCS</td><td>1.3B</td><td>832×480</td><td>4</td><td>83.1</td><td>86.12</td><td>76.68</td><td>84.23</td></tr>
+<tr><td>LightX2V-Wan2.1-14B（双向参考）</td><td>14B</td><td>832×480</td><td>4</td><td>82.2</td><td>85.16</td><td>77.80</td><td>83.69</td></tr>
+<tr><td>Krea-Realtime</td><td>14B</td><td>832×480</td><td>4</td><td>80.5</td><td>84.80</td><td>76.95</td><td>83.45</td></tr>
+<tr><td>Helios</td><td>14B</td><td>640×384</td><td>6</td><td>80.83</td><td>84.98</td><td>71.58</td><td>82.30</td></tr>
+<tr><td>AnyFlow</td><td>14B</td><td>832×480</td><td>4</td><td>75.27</td><td>85.82</td><td>76.97</td><td>84.05</td></tr>
+<tr><td>GOCS</td><td>14B</td><td>640×384</td><td>4</td><td>87.2</td><td>85.64</td><td>74.29</td><td>83.37</td></tr>
+<tr><td>GOCS</td><td>14B</td><td>832×480</td><td>4</td><td>81.11</td><td>86.08</td><td>76.26</td><td>84.11</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 5 是这篇论文真正要守住的表。1.3B 是匹配对照，数字精确到 0.01 GB；14B 只给了“标准方法 OOM、GOCS &lt;60 GB”。作者在局限里承认：正因为标准方法训不起来，他们无法报告对应的 14B 墙钟对比。读图时把这条写成“14B 又快又省”是不准确的，只能写成“在 96GB 设备预算内变得可训，峰值自称不足 60GB”。</p>
+<div class="tbl">
+<table>
+<caption>Table 5（论文）：64 加速器上的训练峰值设备显存。</caption>
+<thead>
+<tr><th>设定</th><th>Self-Forcing DMD</th><th>GOCS</th></tr>
+</thead>
+<tbody>
+<tr><td>1.3B @ 832×480（匹配设定）峰值</td><td>48.65 GB</td><td>27.78 GB</td></tr>
+<tr><td>节省</td><td>—</td><td>↓20.87 GB（42.9%）</td></tr>
+<tr><td>14B @ 832×480（96 GB 预算）峰值</td><td>&gt;96 GB（OOM）</td><td>&lt;60 GB</td></tr>
+<tr><td>训练状态</td><td>不可训练</td><td>可训练</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 4 应用来核对“开销不大”这一说法：8.4% 是 1.3B、该硬件、该协议下的数字，不是 14B 数字。Phase 3 总时间 16.103 s，约为标准 backward 的 1.65 倍，但因为 Phase 2 的 DMD 目标构造占了约 50 s，总迭代只多 6.27 s 量级。Table 3 则提醒：长视频上运动更好、一致性与 Semantic 不一定更好，且 Rolling Forcing / Krea / Helios 带长视频专项训练标记。</p>
+<h3 id="p1-s14">14. Ablation</h3>
+<p>正文没有提供“去掉 stop-gradient / 改用块级独立目标 / 不精确重放”这类组件消融表。系统消融实际上由 Table 4–5 承担：在 1.3B 匹配设定下，把同时整窗反向换成顺序回放，质量主张放到 Table 1，代价与收益用墙钟和显存量化。理论消融在 Appendix A：若取消块间 stop-gradient，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><msup><mi>q</mi><mrow><mi>k</mi></mrow></msup><mo>/</mo><mi>d</mi><mi>θ</mi></mrow></math></span> 不再为 0，等价性失败。作者也没有把 Helios / AnyFlow 的架构改动当作自己方法的消融。缺少组件级消融是一个真实缺口，尤其是“必须整窗构造目标、不能改成完全块级 DMD”这一点只有论证、没有对照实验。一个可补但原文未做的对照是：在 1.3B 短窗上同时保存整窗反向与 GOCS 反向的梯度，报告最大绝对误差；再故意加入 cache 错位或在累积中途更新参数，确认误差按 Appendix A 的假设被放大。没有这些数字时，等价性仍停留在证明层，工程实现是否“精确等价”只能作为待核验项。</p>
+<h3 id="p1-s15">15. Claim vs Evidence</h3>
+<p>站得住的是：在 Self-Forcing 的 stop-gradient 结构下，顺序单块反向与整窗反向梯度等价（有证明与假设）；1.3B 匹配设定峰值显存从 48.65 GB 降到 27.78 GB，迭代时间 +8.4%；14B 480p 在 96GB 卡预算内可训，而标准方法 OOM。VBench 上 1.3B Total 与 14B 832×480 的 Quality / Total 在所列表内领先，但领先幅度小，14B Semantic 并不领先，也没有统计显著性或多种子。</p>
+<p>过满的读法包括：把 14B 写成通用 GPU 或 NVIDIA 结果；把 &lt;60 GB 写成精确峰值；把 Table 1 的 0.06 Total 差距说成质量革命；把 Table 3 跨制度数字当成公平长视频对比；把计划开源写成已经开源。文中“to our knowledge, first … 14B … within this memory envelope”是自我定位，外部是否“第一”此处标为未独立核实。</p>
+<h3 id="p1-s16">16. 贡献</h3>
+<p>把整窗 DMD 的加性块结构写清楚，并证明顺序反向在所述假设下精确恢复整窗梯度；给出可实现的三相位流程，将峰值生成器记忆从 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">|</mo><mi>𝒢</mi><mo stretchy="false">|</mo><mi>M</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span> 降到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>M</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span>；在 Wan2.1 1.3B / 14B 上展示四步、多分辨率流式生成，并使 14B 832×480 on-policy 精炼在单卡 96GB 预算内变得可行。贡献的重心是训练系统与等价性，而不是新的生成器或新的推理算法。</p>
+<h3 id="p1-s17">17. 局限</h3>
+<p>§6 与 Appendix E 自己写了几条：14B 无法做与标准 Self-Forcing DMD 的墙钟对照，因为后者 OOM；14B 峰值只报 &lt;60 GB；等价性不覆盖跨块反传；评测限于 Wan2.1，交互可控性留待后续；缺少跨 rollout 长度与更多硬件的 profiling。此外，VBench 增益偏小且无误差条；长视频比较不匹配训练制度；硬件是 Zhenwu 810E，迁移到 H100 / A100 的绝对显存数字未提供；代码与权重仍是计划发布；Stage 1 本身依赖 Causal Forcing 配方，GOCS 不解释 Stage 1 的质量来源。换言之，Table 1 的质量数字是“Causal-Forcing 式初始化 + GOCS 精炼”的产物，不能单独当成顺序反向算法的质量因果效应。若只替换反向实现、却换掉 Stage 1 或提示过滤流程，Total 上那零点几分的差别很可能先被冲掉，而显存与可训练性结论仍然成立。</p>
+<h3 id="p1-s18">18. 复现要点</h3>
+<p>必须复现 Table 2 与 Appendix B 的优化细节（含 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math></span>、5:1 更新比、CFG=5.0、EMA、chunk size 3、BF16）。Phase 2 必须仍在整窗上算目标，不能改成每块独立 DMD 还声称等价。Cache 重放需要与 Phase 1 记录的入口状态一致，累积期间不能中途改 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi></mrow></math></span>。硬件若不是 96GB HBM2e 的 810E，应重新测量峰值，而不是直接抄 27.78 / &lt;60。数据是约 250K VidProM 提示加 Qwen2.5-7B-Instruct 过滤，过滤脚本未在本次核验中见到公开实现。评测要固定 81 帧 / 321 帧、分辨率与 NFE，并分开报告 Semantic 与 Dynamic Degree。目前没有已核实的公开代码，复现成本高。</p>
+<h3 id="p1-s19">19. 研究价值</h3>
+<p>它把一个常被当作“再买更大显存或再降分辨率”的工程瓶颈，写成一条可证明的分解：监督要全局，图驻留可以局部。对做流式视频 post-training 的人，这意味着 14B 级 on-policy 精炼不再天然等于不可训。它也给其他“轨迹级损失 + 段间 stop-gradient”的模型（不一定是视频）提供了一个可迁移的反向组织方式。价值主要在训练可达规模，而不是新的评测第一。</p>
+<h3 id="p1-s20">20. 可执行迁移</h3>
+<ul>
+<li>若已有 Self-Forcing / DMD 流式训练栈，不要先改目标函数：先把多块图驻留改成“整窗构目标 + 按块 backward 释放”，并写一个与整窗反向的梯度数值对拍（小模型、短窗），确认 cache 重放误差在可接受范围后再上 14B。</li>
+<li>把 profiling 协议写成 Table 4 那样的相位对齐，而不是只报一个总峰值。若要对齐 NVIDIA 设备，用同样的相位分解重测，不要把 27.78 GB 或 &lt;60 GB 直接当作跨硬件承诺。若目标方法需要跨块反传（例如有意学习块间过渡），不要套用 GOCS 的等价性结论，应单独推导跨块项。</li>
+</ul>
+<h3 id="p1-s21">21. 方向专用分析</h3>
+<p>在 Video Acceleration 里，这篇是<strong>训练显存加速 / 规模可达</strong>，不是推理步数或 token 剪枝。它与昨日 ReSQue（推理期 KV / 视觉表示压缩）和 12-01 CodecSelect（编码选择）不在同一层。和 Causal Forcing、TSD、Self-Forcing 有家族碰撞，但碰撞点是初始化与目标，GOCS 声称不改目标、只改反向。14B Semantic 仍落后于部分 832×480 基线，说明“训得动”没有自动变成“语义更准”。少步四 NFE 与流式因果是保留条件：若把 NFE 拉到双向多步，比较就失效。</p>
+<h3 id="p1-s22">22. Attack / Verification</h3>
+<p>最需要独立核验的是梯度等价：在可控小设定上同时跑整窗反向与 GOCS，比较 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>∇</mo><mi>θ</mi></msub></mrow></math></span> 的最大绝对误差，并故意注入 cache 错位或中途更新 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi></mrow></math></span>，看误差是否按理论变大。其次核验 Table 5：同一 64 卡设定、同一 batch 与分辨率，报告 14B 的真实峰值而不是 &lt;60 上界，并在至少一种 NVIDIA 80/96GB 设备上重复 1.3B 对照。第三，VBench 应多种子、报告 Semantic 分维，避免只盯 Total。第四，核对开源计划是否兑现。定性 Figure 2 不能代替自动指标。若复现时关闭 stop-gradient 仍宣称“等价且省显存”，应视为实现错误。</p>
+<h3 id="p1-s23">23. 记忆总结</h3>
+<p>GOCS 的关键不是新的视频目标，而是：整窗 DMD 目标仍算一次，生成器反向可以按块做完就扔图。块间 stop-gradient、精确 cache 重放、累积期参数固定，是等价性的三根支柱。1.3B 上峰值显存 48.65→27.78 GB，迭代时间 +8.4%；14B 832×480 从 OOM 变为每卡 &lt;60 GB。VBench 81 帧上 1.3B Total 84.23、14B 84.11，Total 领先很薄，14B Semantic 并不高。硬件是 64× Zhenwu 810E，不是通用 NVIDIA。长视频表跨训练制度，不能当公平对比。代码仍是计划发布。记住这句话：能把 14B 流式 on-policy 训起来，不等于已经在语义上压过 AnyFlow。</p>
+</section>
+<section class="paper" id="p2">
+<h2>论文 2｜When to Speculate, When to Learn（Inference Acceleration）</h2>
+<p class="meta"><span class="tag">Inference Acceleration</span> 非 BACKFILL · Wednesday 2 December 2026 新公告（abs 标注 Submitted on 30 Nov 2026）</p>
+<h3 id="p2-s1">1. 基本信息</h3>
+<p><strong>标题：</strong>When to Speculate, When to Learn: Workload-Aware Control for Online Self-Evolving Speculative Decoding</p>
+<p><strong>arXiv：</strong><a href="https://arxiv.org/abs/2612.00081">2612.00081</a> · v1 · 提交于 2026-11-30 · 科目 cs.AI · DOI：<a href="https://doi.org/10.48550/arXiv.2612.00081">10.48550/arXiv.2612.00081</a></p>
+<p><strong>PDF / HTML：</strong><a href="https://arxiv.org/pdf/2612.00081">pdf</a> · <a href="https://arxiv.org/html/2612.00081">arXiv HTML</a>。正文加附录共 31 页。</p>
+<p><strong>作者与单位：</strong>He Liang（ETH Zurich），Jingbo Wen（The University of Sydney），Yue Yang（Stanford University）。抬头未另标通讯作者。</p>
+<p><strong>代码：</strong>论文给出冻结实验的文件 SHA-256 前 16 位（Table 6），并描述在 vLLM 0.27.1 上的补丁与 SGLang 移植，但 abs / HTML / 正文中<strong>未见已核实的公开仓库或项目页</strong>。代码是否开源：Not Verified。不要把哈希表当成已经发布的 GitHub。</p>
+<h3 id="p2-s2">2. 一句话定位</h3>
+<p>当 draft 模型的在线训练与推理共享同一张 GPU 时，这篇论文把“开不开投机解码、给训练多少 duty cycle、何时停训”写成同一个以输出 token 计价的调度问题，目标不是把 drafter 一直训得更好，而是只在预期能收回成本时才学。</p>
+<h3 id="p2-s3">3. 人话版</h3>
+<p>投机解码用小模型先猜一串 token，大模型再并行验证。流量一变，drafter 可能不准，于是有人想在服务过程中继续训练它。可是训练也要占这张 GPU。你多给训练一秒，当前请求就少被服务一秒；而训练的好处要等新权重热替换之后才出现，还取决于负载、接受长度上得去多少、这段流量还能持续多久。</p>
+<p>更麻烦的是：有的负载上，投机本身在高并发下是亏的。文中测到 Qwen3-8B、短输出时，并发 1 投机比普通解码快 59%，并发 256 反而慢 14%；中文负载上工厂 drafter 的接受长度天花板只有 1.45，跨不过饱和负载的盈亏线 2.28。这时正确动作可能是把投机关掉，而不是继续训。另一些负载（MoE 代码）上，投机在高并发仍快 50%，训练才值得买。</p>
+<p>控制器因此做三件事：用一张随负载变化的“接受长度→吞吐”前沿决定现在该不该投机；用校准过的学习曲线估计再训能把接受长度抬到哪；再把未来多吐出的 token 和现在被训练挤掉的 token 写成同一个单位，算回本。轻载用延迟余量去训；争用时只有净收益为正才训。</p>
+<h3 id="p2-s4">4. 背景与缺口</h3>
+<p>投机解码（Leviathan et al., 2023；Chen et al., 2023）和 EAGLE / Medusa 这类 drafter 结构已经很成熟。运行时控制方面，TurboSpec 用估计 goodput 选择投机长度（含 0），AdaSpec、Nightjar、FASER 处理延迟约束与亏本投机，也有在线选择 drafter 的工作。MoESD、MagicDec 说明架构、batch、长度会改变加速比。在线适应则有 OSD、TIDE 等，在服务过程中更新 drafter。</p>
+<p>缺口是：多数系统要么决定“怎么用现有 drafter”，要么决定“按触发器去训”，较少把二者放在<strong>同一张共享 GPU 的机会成本</strong>里一起算。共享资源上的持续学习（如 Ekya）有干扰与未来收益的概念，但没有把“接受长度改进 → 该负载下的吞吐”这条投机解码特有的链路接上。本文要连的三个量是：一次更新能提高多少接受长度、这个提高在当前负载能换来多少吞吐、以及完成更新需要多久。</p>
+<h3 id="p2-s5">5. 核心 insight</h3>
+<p>把未来的服务收益和当下的训练干扰都表示成<strong>输出 token</strong>，适应就不再按“接受长度有没有涨”来决策，而按“这段流量窗口里净增多吐出多少 token”来决策。同一条负载相关的吞吐前沿，既用于现在的解码模式选择，也用于对训练后可达接受长度的估值。于是会出现几种反直觉但自洽的动作：drafter 现在亏本，也可能该训，只要它很快能跨过盈亏线；drafter 已经赚钱，也可能该停训，因为剩余提升不够回本；中文这种结构天花板低于盈亏线的域，正确动作是关投机，而不是继续学。</p>
+<h3 id="p2-s6">6. 方法逐步拆解</h3>
+<p>执行被切成 workload regime：同一操作员提供的域标签 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi></mrow></math></span>，结束时间未知。每秒一个 tick，控制器看到并发 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></span>、队列、平滑接受长度 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>a</mi><mo>^</mo></mover></mrow></math></span>、训练进度，输出</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mrow><mtext>next</mtext></mrow></mrow></msub><mo>,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>z</mi><mrow><mrow><mtext>next</mtext></mrow></mrow></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo><mo>,</mo><mtext> </mtext><mi>d</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>0.1</mn><mo>,</mo><mn>0.25</mn><mo>,</mo><mn>0.5</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math></div></div>
+<p><span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>z</mi><mrow><mrow><mtext>next</mtext></mrow></mrow></msub><mo>=</mo><mn>1</mn></mrow></math></span> 表示请求投机解码，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math></span> 是训练 duty cycle。对 EAGLE-3、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math></span>，接受长度计的是每步验证发出的 1–4 个 token。目标是该 regime 内累计输出 token <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>∑</mo><mi>t</mi></msub><msubsup><mi>Y</mi><mi>t</mi><mi>π</mi></msubsup></mrow></math></span>。延迟约束用 TPOT，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mrow><mrow><mtext>SLO</mtext></mrow></mrow></msub></mrow></math></span> 取单请求普通解码时间的两倍：Qwen3-8B 为 16.7 ms，Qwen3-30B-A3B 为 10.6 ms（§3.1）。</p>
+<p><strong>负载相关前沿（§3.2）。</strong>在每个剖面并发上，投机/普通吞吐比近似随接受长度线性变化，拟合 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mi>a</mi><mo>+</mo><msub><mi>β</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span>，盈亏接受长度为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>a</mi><mi>ℓ</mi><mo>*</mo></msubsup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>/</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span>。用当前 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>a</mi><mo>^</mo></mover></mrow></math></span> 估计现在投机值不值；用学习曲线上的可达 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math></span> 估计训练值不值。</p>
+<p><strong>推理控制（§3.3）。</strong>当预测吞吐比大于 1，并且投机满足 SLO 或普通解码已经超 SLO 时，才希望开投机。模式切换有滞后：需连续 3 个 tick 同意，且距上次切换至少 10 s。</p>
+<p><strong>训练分配（§3.4）。</strong>先筛：若天花板仍使 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><msubsup><mi>a</mi><mi>ℓ</mi><mrow><mo>max</mo></mrow></msubsup><mo>,</mo><mi>C</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>1</mn></mrow></math></span>，或没有校准曲线，或 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>a</mi><mi>ℓ</mi><mrow><mo>max</mo></mrow></msubsup><mo>−</mo><mover accent="true"><mi>a</mi><mo>^</mo></mover><mo>≤</mo><mn>0.02</mn></mrow></math></span>，则 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow></math></span>。轻载（TPOT 在目标内、队列空、并发低于 batch 上限的 95%）用延迟余量，选仍使预测 TPOT <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>≤</mo><mn>0.9</mn><mspace width="0.167em"></mspace><msub><mi>T</mi><mrow><mrow><mtext>SLO</mtext></mrow></mrow></msub></mrow></math></span> 的最大正 duty。争用时，把目标接受长度定为补上剩余差距的 80%，由学习曲线得到所需 token 预算 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math></span>，完成时间 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mo>/</mo><mo>min</mo><mo stretchy="false">(</mo><mi>r</mi><mi>d</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false">)</mo></mrow></math></span>，其中 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span> 是满 duty 训练速率，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi></mrow></math></span> 是训练数据供给（到达 plus 缓冲，摊到 10 s）。规划地平线 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover></mrow></math></span> 用已持续时间，裁剪到 [90, 600] s。净效用为</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Δ</mi><mi>Θ</mi><mo>max</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mover accent="true"><mi>H</mi><mo>^</mo></mover><mo>−</mo><mi>τ</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mo>−</mo><msub><mi>Θ</mi><mrow><mrow><mtext>cur</mtext></mrow></mrow></msub><mi>κ</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mspace width="0.167em"></mspace><mover><mi>b</mi><mo stretchy="false">~</mo></mover><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mspace width="0.167em"></mspace><mi>τ</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math></div></div>
+<p>第一项是更新完成后相对当前模式的吞吐增益，第二项是训练挤掉的服务量。在该干扰模型里，对固定 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math></span>，累积训练成本与正 duty 无关，回本规则主要决定“要不要做”；若要做，则偏向更短完成时间的 duty，候选正 duty 上限为 0.5。</p>
+<p><strong>反馈（§3.5）。</strong>一个 regime 内学满 100 个请求后第一次导出 drafter，之后导间隔倍增；热替换后测量接受长度，改进低于 0.02 则停训。若投机处于关闭，会开 8 秒探测。域标签变化则清空训练缓冲并重启导出日程。</p>
+<p>系统实现在 vLLM 0.27.1 V1：在 EAGLE-3 路径把辅助隐状态拷到 pinned host memory，写入共享内存环；同 GPU 上另进程用交叉熵训练（相对目标自己的 next token），用睡眠实现 duty；集体 RPC 热替换权重（冻结实验中位时延：Qwen3-8B 0.71 s，MoE 0.31 s），另一 RPC 开关投机（中位 22 ms）。前缀缓存必须关掉，因为缓存位置没有隐状态。</p>
+<h3 id="p2-s7">7. 核心公式</h3>
+<p>变量：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math></span> 是接受长度，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi></mrow></math></span> 是并发，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ℓ</mi></mrow></math></span> 是域，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math></span> 是训练时间占比，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>κ</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span> 是干扰系数（剖面里大约 0.41–0.58），<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Θ</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></span> 是无训练干扰时、模式 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi></mrow></math></span> 下的预测吞吐。</p>
+<p>盈亏线把“drafter 好不好”翻译成“在这个负载下投机能不能快过普通解码”：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>α</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mspace width="0.167em"></mspace><mi>a</mi><mo>+</mo><msub><mi>β</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><msubsup><mi>a</mi><mi>ℓ</mi><mrow><mo>*</mo></mrow></msubsup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>β</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>α</mi><mi>ℓ</mi></msub><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div></div>
+<p>训练完成时间同时受 GPU 配额和数据供给限制，避免“分配了 50% 算力但没数据”的空转被算成很快完成：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mo>min</mo><mo stretchy="false">(</mo><mi>r</mi><mi>d</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mover><mi>b</mi><mo stretchy="false">~</mo></mover><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mo>min</mo><mo stretchy="false">(</mo><mi>d</mi><mo>,</mo><mi>ρ</mi><mo>/</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></math></div></div>
+<p><span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math></span> 的直觉是：只有地平线长过完成时间，增益项才为正；否则训练还没结束流量已经走了，再好的天花板也不该买。作者承认，瞬态下当前模式可能因滞后而不同于模型偏好的模式，因而 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></math></span> 可能暂时计入“只靠切模式就能得到的增益”（Appendix C.1）。</p>
+<h3 id="p2-s8">8. Toy example</h3>
+<p>设想三种饱和服务。第一种是 8B 中文：工厂接受长度 1.18，天花板 1.45，低于饱和盈亏线（文中 2.28 这一校准数字）。控制器应几乎关掉投机，也不该为了那点到不了线的提升去训。Table 2 里它在 Phase B 只有 2% 时间开投机，97% 的 tick 判为 structural ceiling。第二种是 8B 代码：接受长度能从约 2.12 长到 2.72，可跨过盈亏线，但 duty 0.5 会吃掉 22–29% 吞吐。控制器应小剂量训练并在回本后停下。Table 2 记录平均 duty 0.067，77% 的 tick 因价值 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>≤</mo><mn>0</mn></mrow></math></span> 不训。第三种是 MoE 代码：投机在高并发仍快，drafter 一开始就在较低盈亏线（1.27）之上，训练仍能把接受长度 2.68→2.97，值得中等投入。这三种情况下“最好的单一策略”分别是普通解码、事先知道停点的 Informed 日程、以及同样的 Informed；没有一种非自适应策略能同时接近三者。</p>
+<h3 id="p2-s9">9. Baselines</h3>
+<ul>
+<li><strong>STATIC</strong>：工厂 drafter，投机常开，与评测引擎配置一致，是所有差值的参照；Table 1 给出绝对吞吐 14,282 / 8,526 / 13,859 tok/s。</li>
+<li><strong>PRODUCTION</strong>：同样常开投机，但不预留训练显存、不导出。</li>
+<li><strong>PLAIN</strong>：不用 drafter 的普通解码。中文上是最好策略，MoE 上最差之一（−46.1%）。</li>
+<li><strong>SWITCH</strong>：只用公式 (4) 做模式选择，从不训练。</li>
+<li><strong>THRESHOLD</strong>：饱和就关投机，TPOT 在 SLO 内则以 duty 0.5 训练（OSD 闲时规则加负载阈）。</li>
+<li><strong>TIDE-style</strong>：复现 TIDE 的训练触发（漂移重启的 200 请求、duty 0.5，接受长度上升则保留），投机规则同 SWITCH。这是共享 GPU 上的再实现，不是原部署。</li>
+<li><strong>ALWAYS</strong>：从第一请求起 duty 0.5，按 100、200、400… 请求换 drafter。</li>
+<li><strong>INFORMED</strong>：Phase B 起以 duty 0.5 训到 800 个请求再停，停点读自 Figure 1c，是“知道何时该停”的参考，不是可部署策略。</li>
+</ul>
+<h3 id="p2-s10">10. 实验设置</h3>
+<p>主矩阵冻结在第一次运行之前：控制器、训练器、harness、六个引擎补丁、两份校准、工厂 drafter、目标权重、提示池、种子与软件环境，均用哈希记录（Table 6）。引擎为 vLLM 0.27.1 V1，<strong>每 run 一张 H100</strong>，max num seqs 256，最大模型长度 4,096，关闭前缀缓存，贪心解码，输出最多 512 token 或自然结束。工作负载分三相：A1 为 200 条 chat、并发 16；B 为 16,000 条未见过的新域请求、并发 256，使 GPU 饱和 258–600 s；A2 为另外 200 条 chat。三个情景是 Qwen3-8B 的代码或中文作为 B，以及 Qwen3-30B-A3B（MoE）的代码作为 B。九种策略、三种情景、三次成对重复共 81 次 run，使用 7 个同类型节点、27.4 GPU-hours。主指标是 Phase-B 输出吞吐，同时报 TPOT；差值为成对均值 ± 标准差。发现异常吞吐下降后，作者定义统一干扰筛查并回溯全部 81 次，5 个基线 run 在不同节点重跑，附录提供与原跑对照。额外实验包括：逐项去掉控制器测试的消融、代码/中文与 chat 的 50/50 混合（含过期标签与无标签）、SGLang 0.5.10 移植，以及用冻结校准搭建的流体模拟器在未见 traces 上测一步 goodput 策略（Appendix H）。</p>
+<h3 id="p2-s11">11. 指标教学</h3>
+<p><strong>Phase-B 吞吐相对 STATIC 的百分比</strong>是主指标，因为饱和段才真正打满 GPU。括号里的分数是该情景最佳策略的比例，Worst Case 是三个情景中这个最小比例，用来惩罚“在一个域狂赢、在另一个域崩盘”的策略。接受长度不是最终目标，只是前沿的输入。Duty 是训练占用的时间份额；Swaps 是热替换次数。TPOT 是每输出 token 时间，用于 SLO，但控制器用的是<strong>预测</strong> TPOT 与吞吐，而不是直接闭环实测延迟（局限节明确写出）。模拟器里的 goodput 是延迟约束下的有效吞吐，与 live 主表不是同一列数字，不能混引。</p>
+<h3 id="p2-s12">12. 可核验结果</h3>
+<ol>
+<li>Table 1：FULL 相对 STATIC 的 Phase-B 吞吐为 +18.0±1.6%（8B 代码）、+87.7±8.5%（8B 中文）、+8.0±0.4%（MoE 代码），Worst Case 比例 0.953，是唯一在每一情景都落到最佳策略 5% 以内的策略。摘要与 §5.2 把这一点写成“在每一情景距最佳不超过 4.7%”。</li>
+<li>同一张表：PLAIN 在中文是最佳（+97.0±1.4%），但在 MoE 为 −46.1±0.1%（比例 0.493）。INFORMED 在 8B 代码（+19.7±0.5%）与 MoE（+9.3±0.7%）最佳，中文只有 +13.8±0.4%（比例 0.578）。ALWAYS 接近 STATIC（+2.4%、−1.2%、−3.6%），说明不停训几乎把收益吃光。PRODUCTION 的 Worst Case 仅 0.517。</li>
+<li>相对 INFORMED，FULL 在 8B 代码低 1.5%、在 MoE 低 1.2%，且三次重复符号相同；作者不声称胜过这个事先看好停点的参考（§5.2）。</li>
+<li>Table 2：8B 代码上投机 100% 开启，平均 duty 0.067（对比文中提到的无回本规则时 0.16），接受长度 2.50→2.66，训练 0.64M token；8B 中文投机仅 2%，duty 0.016，接受长度 1.18→1.18；MoE 代码投机 100%，duty 0.084，2.68→2.97，训练 0.81M token。</li>
+<li>校准事实（§5.1 / Figure 1）：Qwen3-8B 短输出，C=1 投机快 59%，C=256 慢 14%；长输出在 C=96 仍快 71%。MoE 在 C=64 快 66%，C=256 仍快 50%，因其投机一步只是普通一步的 1.36×，而 dense 为 2.20×。Duty 0.5 耗掉 22–29% 吞吐，一直训耗掉 50–61%。中文天花板 1.45 的原因是目标输出 token 里只有 42.6% 落在 32k draft 词表。</li>
+<li>Table 3 消融：去掉投机开关，8B 中文 Phase-B 吞吐相对 FULL 为 −43.8±2.2%；去掉回本规则，8B 代码为 −2.5±2.6%（与 run 间波动同量级）。各测试的重要性随负载而变，不是每个开关在每个域都关键。</li>
+<li>Table 4 混合流量：代码+chat 上 PLAIN +21.7±0.6% 仍为最佳，FULL +16.0±2.1%（比例 0.953）；中文+chat 上 FULL +50.4±0.3%（0.978），接近 PLAIN 的 +53.7%。过期标签与无标签会掉一点，但没有崩盘。正文指出：代码混合里天花板虽高于盈亏线，但在观测窗口内成本收不回来。</li>
+<li>Table 5（SGLang）：FULL 为 +15.8±1.0%、+37.0±6.6%、+7.7±0.5%，Worst 比例 0.716，<strong>略低于 SWITCH 的 0.721</strong>，且中文增益远小于 vLLM 上的 +87.7%。原因在讨论节：关掉投机时 drafter 仍占显存，不能完全回到 PLAIN 的表现。Appendix H：一步 goodput 策略在 35 个未见 trace 窗上从不比最佳简单策略差超过 0.6%，并在 25 窗取得最佳；但训练量准则在 4 个 Azure chat 窗上失败。这是模拟器结果，不是 live 主表。</li>
+</ol>
+<h3 id="p2-s13">13. 真实表图阅读</h3>
+<p>Table 1 要从右往左读：先看 Worst Case，再看各列是否真的接近该列冠军。INFORMED 在两列代码上是 1.000，但中文只有 0.578，作为“不能部署的先知”它揭示了策略必须随域切换。FULL 在代码上略输 INFORMED，在中文上略输 PLAIN，但它把最差比例从 0.49–0.58 拉到 0.953。百分比是相对 STATIC 的绝对吞吐，STATIC 的中文基数只有 8,526 tok/s，所以 +87.7% 很大一部分其实是“别做亏本投机”，SWITCH 已经能拿到 +90.9%。读表时不要把 +87.7% 理解成“训练让中文 drafter 飞起”——Table 2 显示接受长度根本没变。</p>
+<div class="tbl">
+<table>
+<caption>Table 1（论文）：Phase-B 饱和吞吐相对 STATIC 的成对均值 ± 标准差（%）。STATIC 行是绝对吞吐；括号是相对该情景最佳策略的比例。</caption>
+<thead>
+<tr><th>策略</th><th>8B Code</th><th>8B Chinese</th><th>MoE Code</th><th>Worst Case</th></tr>
+</thead>
+<tbody>
+<tr><td>Production speculation</td><td>+2.2±0.9（0.854）</td><td>+1.8±0.8（0.517）</td><td>+1.0±0.1（0.923）</td><td>0.517</td></tr>
+<tr><td>Static speculation</td><td>14,282 tok/s（0.835）</td><td>8,526 tok/s（0.508）</td><td>13,859 tok/s（0.915）</td><td>0.508</td></tr>
+<tr><td>Plain decoding</td><td>+18.1±0.9（0.986）</td><td>+97.0±1.4（1.000）</td><td>−46.1±0.1（0.493）</td><td>0.493</td></tr>
+<tr><td>Switch only</td><td>+12.9±2.5（0.943）</td><td>+90.9±2.2（0.969）</td><td>−0.3±0.3（0.912）</td><td>0.912</td></tr>
+<tr><td>Threshold rule</td><td>+14.8±0.8（0.959）</td><td>+86.9±4.7（0.949）</td><td>−46.0±0.0（0.494）</td><td>0.494</td></tr>
+<tr><td>TIDE-style triggers</td><td>+13.8±3.5（0.950）</td><td>+54.5±3.6（0.784）</td><td>+6.0±4.0（0.970）</td><td>0.784</td></tr>
+<tr><td>Always train</td><td>+2.4±1.9（0.855）</td><td>−1.2±0.7（0.502）</td><td>−3.6±0.3（0.882）</td><td>0.502</td></tr>
+<tr><td>Informed schedule</td><td>+19.7±0.5（1.000）</td><td>+13.8±0.4（0.578）</td><td>+9.3±0.7（1.000）</td><td>0.578</td></tr>
+<tr><td>Full controller</td><td>+18.0±1.6（0.985）</td><td>+87.7±8.5（0.953）</td><td>+8.0±0.4（0.988）</td><td>0.953</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 3 说明中文情景的大增益几乎全部来自“能关投机”，而不是回本规则或学习曲线。Table 5 则是必须并排看的对照：换到 SGLang，正确决策仍受引擎开销约束，FULL 不再拥有最稳健的 Worst 比例。把 vLLM 主表的 0.953 写成跨引擎普遍成立，与 Table 5 不符。</p>
+<div class="tbl">
+<table>
+<caption>Table 3（论文）：在 FULL 上逐项去掉一个测试，Phase-B 吞吐相对完整 FULL（%）。</caption>
+<thead>
+<tr><th>变体</th><th>8B Code</th><th>8B Chinese</th><th>MoE Code</th></tr>
+</thead>
+<tbody>
+<tr><td>No payback rule</td><td>−2.5±2.6</td><td>+2.4±4.2</td><td>+0.4±1.7</td></tr>
+<tr><td>No stop tests</td><td>−0.2±1.1</td><td>+1.8±2.5</td><td>−0.9±0.3</td></tr>
+<tr><td>No speculation switch</td><td>+0.2±1.6</td><td>−43.8±2.2</td><td>+0.1±0.6</td></tr>
+<tr><td>No label or curve</td><td>−0.6±2.7</td><td>−0.1±6.6</td><td>−0.9±1.5</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="p2-s14">14. Ablation</h3>
+<p>Table 3 是主消融：一次去掉回本、停训测试、投机开关、或标签/学习曲线。中文对投机开关极度敏感；代码对回本规则有中等、且与方差重叠的影响；MoE 上去掉停训测试为 −0.9±0.3%，三次同号，说明那里需要适时停下。Table 4 把“标签过期 / 无标签”当作鲁棒性消融，损失存在但有限。作者没有声称每个模块在所有域都有大贡献，这与数据一致。TIDE 参数敏感性另有附录文件哈希，主文未把那些数字当作核心表。</p>
+<h3 id="p2-s15">15. Claim vs Evidence</h3>
+<p>站得住的声称是：在冻结的 81-run vLLM 矩阵上，FULL 是唯一在三个情景都接近该情景最佳策略的可部署控制器；接受长度提高不等于吞吐提高；共置训练有接近线性的干扰。证据有成对重复和标准差，并报告了异常 run 的重跑协议，这比很多系统文更完整。</p>
+<p>需要收窄的是：它并不打败 INFORMED；中文大增益主要来自关投机，SWITCH 已经很接近；SGLang 上 Worst 比例不再领先；模拟器 0.6% 不能当成 live 结论；依赖操作员域标签与事先按域校准；流量是合成的 chat–新域–chat 或固定混合，不是持续漂移的真实生产迹。TIDE 是触发逻辑的再实现。前缀缓存关闭、贪心解码、两种 Qwen3 + EAGLE-3 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math></span>，外推要谨慎。</p>
+<h3 id="p2-s16">16. 贡献</h3>
+<p>一条把可达接受长度映射到负载相关吞吐的共享前沿；一个在共享 GPU 与延迟目标下协调投机、训练强度与停训的效用调度算法，显式计入数据供给与完成时间；vLLM 实现与 SGLang 移植，并与含 INFORMED、TIDE-style 在内的八个基线比较。贡献的核心是调度目标的改写，而不是一个新的 drafter 结构。</p>
+<h3 id="p2-s17">17. 局限</h3>
+<p>§6 写得很直：控制器需要操作员域标签和按域校准，没有校准就不启动训练；固定混合覆盖了过期/缺失标签，但不覆盖持续漂移；关掉投机若 drafter 仍驻留显存，不能完全回到 PLAIN；决策用预测吞吐和 TPOT，不直接强制实测延迟；live 只覆盖两种引擎、H100、两个 Qwen3 目标、EAGLE-3 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math></span>、贪心且无前缀缓存；自适应策略之间的小差异仍在 run 间波动内；打乱开发池提示并不等于对未见提示的泛化。代码仓库未核实公开，尽管有文件哈希。</p>
+<h3 id="p2-s18">18. 复现要点</h3>
+<p>先按 Appendix A / Table 6 冻结代码、校准与权重，再跑矩阵，避免边跑边改控制器。必须关闭前缀缓存，否则没有隐状态可训。训练器与服务共置、预留训练显存（除 PRODUCTION 外）。报告要同时给相对 STATIC 的差值、相对最佳策略的比例、以及 duty / 接受长度轨迹，否则中文那种“关投机”会被误读成“学会了中文”。换引擎必须重新校准，不能把 vLLM 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>κ</mi></mrow></math></span> 直接搬到 SGLang。若无法复现 27.4 GPU-hour 的 81-run，至少应按情景复现 PLAIN / SWITCH / ALWAYS / FULL 的符号关系。</p>
+<h3 id="p2-s19">19. 研究价值</h3>
+<p>它把在线投机解码从“把 drafter 持续对准流量”改成“只在服务账本上说得通时才对准”。对推理系统研究，这提供了一个可复用的计价单位和一组会拆穿单一策略的负载（亏本投机、可回本训练、始终值得投机）。它也提醒：接受率、接受长度、墙上吞吐必须分开报，只报接受率不够。</p>
+<h3 id="p2-s20">20. 可执行迁移</h3>
+<ul>
+<li>在已有投机服务里先做两张校准图：吞吐比随并发与接受长度的变化，以及共置训练的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>κ</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></math></span>。若某域的接受长度天花板跨不过高并发盈亏线，优先加“关投机”开关，再考虑在线训练。这一条对词表覆盖不足的语言尤其直接。</li>
+<li>不要用固定 duty 0.5 做默认在线学习。至少加一个回本测试：用剩余窗口（保守地截断到数分钟）估计净 token 收益，收益非正则 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow></math></span>。把“训练了多少 token”从 KPI 里拿掉，改成饱和吞吐与 SLO 违约。</li>
+</ul>
+<h3 id="p2-s21">21. 方向专用分析</h3>
+<p>在 Inference Acceleration 里，这篇是服务调度，不是新的验证算法或 KV 压缩，与 12-01 的 DMTP、11-26 的 LoomKV 不重复。它与投机解码家族（EAGLE-3、TIDE、OSD）有碰撞，但问题从“如何训 drafter”换成“训与不训如何和当前负载共账”。MoE 与 dense 的相反负载行为（高并发下投机一步成本 1.36× vs 2.20×）说明加速器结论必须按架构拆开。词表天花板把“中文训不动”从一个优化问题变成结构约束，这比再调学习率更重要。</p>
+<h3 id="p2-s22">22. Attack / Verification</h3>
+<p>应独立复现三条符号结果：中文上 FULL≈SWITCH≫STATIC，且接受长度几乎不变；代码上 FULL 接近 INFORMED 且 duty 明显小于 0.5；MoE 上 PLAIN 大幅为负而 FULL 为正。核对 Table 6 哈希与软件版本（torch 2.13.0、vLLM 0.27.1 等）。检查 5 次重跑是否改变主表排序（附录已给对照，复现时应重新计算）。模拟器结果必须与 live 分开报告。若生产流量没有域标签，Table 4 的无标签数字是目前仅有的证据，需要更多漂移实验才能上线。警惕用接受长度当成功标准来“攻击”这篇论文的目标——那正好是它反对的 KPI。</p>
+<h3 id="p2-s23">23. 记忆总结</h3>
+<p>共享 GPU 上，在线改进 drafter 会立刻抢走当前服务容量。把收益和成本都写成输出 token，才能决定何时投机、训多少、何时停。vLLM、H100、81 次冻结 run 上，FULL 相对 STATIC 为 +18.0%、+87.7%、+8.0%，Worst Case 0.953，但不打败先知式 INFORMED。中文的大增益主要是关掉亏本投机，接受长度 1.18 不变，天花板受 42.6% 词表覆盖限制。代码上 duty 从 0.16 降到 0.067 仍能接近最佳。SGLang 上同样决策无法完全恢复 PLAIN，Worst 比例也不再领先。依赖域标签与事先校准。目标不是把 drafter 永远训得更好，而是服务账本为正则训。</p>
+</section>
+<section class="paper" id="p3">
+<h2>论文 3｜KuaFu-Credit（Reinforcement Learning for LLMs / Agents）</h2>
+<p class="meta"><span class="tag">RL for LLMs / Agents</span> 非 BACKFILL · Wednesday 2 December 2026 新公告</p>
+<h3 id="p3-s1">1. 基本信息</h3>
+<p><strong>标题：</strong>KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory</p>
+<p><strong>arXiv：</strong><a href="https://arxiv.org/abs/2612.01942">2612.01942</a> · v1 · 提交于 2026-12-01 · 科目 cs.LG（交叉 cs.CL, cs.IR）· DOI：<a href="https://doi.org/10.48550/arXiv.2612.01942">10.48550/arXiv.2612.01942</a>。Comments：22 pages, 11 figures。</p>
+<p><strong>PDF / HTML：</strong><a href="https://arxiv.org/pdf/2612.01942">pdf</a> · <a href="https://arxiv.org/html/2612.01942">arXiv HTML</a></p>
+<p><strong>作者与单位：</strong>Lin Zhu<sup>*</sup>（通讯，techzhu@tencent.com），Jiahao Hui<sup>*</sup>，Junxiu Chen<sup>*</sup>，Xining Ran<sup>*</sup>，Qiujia Ji，Yishen Hu，Siyuan Zhang，Jingdong Shu，Zetai Jiang，Yiyi Chen，Tian Tian，Yeshou Cai，Gong Chen，Haijie Gu，Jie Jiang。单位为 Tencent。前四位 equal contribution。</p>
+<p><strong>项目页：</strong><a href="https://china10s.github.io/KuaFu-Credit-Reward-Penalty-Decoupling-and-Turn-Level-Differencing-for-Credit-Assignment/">KuaFu-Credit project page</a>（论文 Comments 与抬头均给出；本次打开该页，可见方法说明与指向 arXiv 的链接）。项目页上<strong>未见 GitHub 代码仓库链接</strong>。代码是否开源：Not Verified。不要把项目页写成代码已发布。</p>
+<h3 id="p3-s2">2. 一句话定位</h3>
+<p>在终身用户记忆的多回合 RL 里，KuaFu-Credit 不把一条轨迹的标量奖励广播到每一回合，而是用轨迹级基线加上质量和罚项两条轴上的回合差分——必要时用“同一输入下重评上一轮记忆”的反事实差分——来做信用分配，并可用 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 课程避免模型为了少挨罚而写空记忆。</p>
+<h3 id="p3-s3">3. 人话版</h3>
+<p>广告、推荐和商业助手要把用户的视频、文章、转化之类零碎行为，逐步蒸馏成可复用的用户理解。文中的流水线是：原始行为 L0 → 可追溯事实 L1 → 按窗口聚合的结构化情景记忆 L2（兴趣、任务、场景、实体、角色）。本文优化的是 L2 构造模型：每来一批新事实，就要更新或新增记忆对象。</p>
+<p>若直接套 GRPO，常把 T 个回合拼成一条长序列，只给一个轨迹级奖励。三个问题随之出现。第一，好回合和坏回合分不清。第二，当前分里混着上一轮留下的记忆质量：上一轮写得差，这一轮即使更新对了也会被连坐；上一轮写得好，这一轮摸鱼也能沾光。普通差分 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></span> 还掺了“这一轮输入事实变了”的噪声。第三，质量 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math></span> 和罚项 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math></span> 被收成一个 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></mrow></math></span>。训练早期违规多，罚项容易压过质量，模型发现“什么都不写就没有违规”，于是塌向空 L2。</p>
+<p>KuaFu-Credit 的对策是把优势写成“整条轨迹相对组内好不好”加上“这一轮在质量轴上真好了多少、在罚项轴上真坏了多少”，两轴分开标准化。为了去掉继承记忆和输入变化，质量增量在需要时改成：用这一轮的输入重新给上一轮 L2 打一遍分，再减。罚项权重还可以从弱到强排课程，先允许探索，再收紧违规。</p>
+<h3 id="p3-s4">4. 背景与缺口</h3>
+<p>相关工作覆盖 RLHF 与过程监督、长程 agent 的信用分配（包括 GiGPO、ProxMO），以及终身/个性化记忆。作者的定位是：他们比较的是信用分配机制，而不是另做一套记忆格式。RUDDER 一类回报分解把延迟奖励 redistributed 到时间步，但用户记忆还有“状态被继承、输入每轮在变”的污染，普通一阶差分不够。GRPO 的组内相对比较是横向的（同一 prompt 的多条 rollout），记忆写入还需要纵向的（同一条 rollout 里哪一轮该被奖励）。缺口就是把横向组相对与纵向回合差分、以及质量/罚项解耦，同时接到可增量更新的 L2 记忆任务上。</p>
+<h3 id="p3-s5">5. 核心 insight</h3>
+<p>轨迹级广播解决不了“谁在这一轮做了功”。要回答这个问题，必须把增量从遗产里拆出来，并且不要把“写得更好”和“少违规”记在同一本账上——因为后一本账会鼓励少写。反事实差分的关键是<strong>固定评价输入</strong>：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msubsup><mi>q</mi><mi>t</mi><mrow><mrow><mtext>cf</mtext></mrow></mrow></msubsup><mo>=</mo><msub><mi>q</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub><mo stretchy="false">[</mo><mi>t</mi><mo stretchy="false">]</mo><mo>−</mo><msub><mi>q</mi><mrow><mrow><mtext>old_at_t</mtext></mrow></mrow></msub></mrow></math></span>，用当前输入重评旧 L2，剩下的才是这一轮可控的改动。文中给了一个语义检查：原始 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>q</mi></mrow></math></span> 与当前轮更新操作数的相关为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>0.054</mn></mrow></math></span>（几乎为零）；在 ops=0、L2 完全没改的回合上，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">|</mo><mi>Δ</mi><mi>q</mi><mo stretchy="false">|</mo><mo>=</mo><mn>0.150</mn></mrow></math></span>，相当于总体均值的 84%。也就是说，看起来像质量变化的东西，大部分其实是评价输入在变。</p>
+<h3 id="p3-s6">6. 方法逐步拆解</h3>
+<p>任务被写成 MDP（§3.1）：状态含至今消费的 L1、当前 L2 快照与当前输入块；动作在全历史回合是 objects，在增量回合是 updates + new_objects；转移由确定性 merge 层完成，方法不改这一层。奖励拆成 CSQ（语义一致、关键信息保留、抽象等）与 CSP（对象违规、幻觉引用、去重等），<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></mrow></math></span> 但两轴分账（§3.2）。</p>
+<p>训练两阶段（§4.1 / Figure 3）。Stage 1 用更大模型的教师沿 L1 流逐轮生成监督样本，学生对齐输入输出契约；学生是 Qwen3.5-4B + LoRA。作者写明 SFT 不是本文贡献。教师的具体型号 <strong>Not Reported</strong>（只写 “a larger model”）。Stage 2 才是重点：在 SFT 策略上做 GRPO，每用户采样多条无梯度轨迹，逐轮 merge 与 judge，按下面公式组成 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub></mrow></math></span>，再按回合回放更新。回放时每回合独立前向/反向并累积梯度，DeepSpeed 在最后一回合才 step 一次，峰值显存按单回合最大序列长度计（Appendix B）。</p>
+<p>奖励组件不是随便堆的。三个候选池共 75 项（去重后 73），用五条标准筛成 15 个有效信号：8 个 CSP 成本项（多数进入 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span>，幻觉与纯文本等作否决门）、5 个 CSQ 增益项、2 个轨迹级 judge 叠加（critique 与 listwise）。相关溯源会丢掉可被间接操纵的下游计数，保留更原子的格式异常检测，以减少靠增减对象数 hack 奖励（§4.2）。</p>
+<p>轨迹基线（§4.3）：对一条轨迹的终态 L2 分别打 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>q</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup></mrow></math></span>、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>p</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup></mrow></math></span>，在组内非空输出子集上对两轴各自做稳健 z 分数，再组成 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>base</mtext></mrow><mo>=</mo><msub><mi>z</mi><mi>q</mi></msub><mo>−</mo><msub><mi>z</mi><mi>p</mi></msub></mrow></math></span>。空 L2 被从均值/方差估计中排除，避免“全写空”污染统计。回合差分在合成前再做组内、同回合的 z 标准化，以与 base 同尺度；若该回合组内标准差 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>≤</mo><mn>0.05</mn></mrow></math></span>，该轴差分全部置零，防止近常数轴放大噪声。对 L1 锚点随回合变化的通道，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msub><mi>q</mi><mi>t</mi></msub></mrow></math></span> 用反事实差分；固定锚点或纯 L2 分量用普通一阶差分；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math></span> 轴也用普通一阶差分（§4.4）。</p>
+<p>可选的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 课程（RQ4 / Appendix A）：实现里叫 <code>gp</code>，从约 0.27 单调升到 1.0，约在 step 130 到顶。完整方法 exp3 则把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 固定为 1.0。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>q</mi></msub></mrow></math></span> 的数值默认值在正文与附录符号表中<strong>未给出精确数</strong>，此处记为 Not Reported，只知道它是质量差分的混合权重。</p>
+<p>摘要还提到 span credit，可把回合优势再分到该轮更新的各个记忆对象。主实验的五模式表（Table 1）比较的是回合级公式，对象级分配不是主表变量。</p>
+<h3 id="p3-s7">7. 核心公式</h3>
+<p>策略梯度仍是带优势的回合和。本文要设计的是 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub></mrow></math></span> 而不是新的梯度估计器：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>∇</mo><mi>J</mi><mo>=</mo><mi>𝔼</mi><mo maxsize="1.623em" minsize="1.623em">[</mo><munder><mo>∑</mo><mrow><mi>t</mi></mrow></munder><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub><mspace width="0.167em"></mspace><mo>∇</mo><mi>log</mi><mi>π</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mrow><mi>t</mi></mrow></msub><mo>∣</mo><msub><mi>s</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mo maxsize="1.623em" minsize="1.623em">]</mo></mrow></math></div></div>
+<p>完整方法把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub></mrow></math></span> 写成三部分：组内轨迹方向、质量轴边际、罚项轴边际。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo stretchy="false">(</mo><mo>·</mo><mo stretchy="false">)</mo></mrow></math></span> 是同回合、组内的 z 分数：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><mrow><mtext>base</mtext></mrow><mo>+</mo><msub><mi>γ</mi><mrow><mi>q</mi></mrow></msub><mspace width="0.167em"></mspace><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><msub><mi>q</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>γ</mi><mrow><mi>p</mi></mrow></msub><mspace width="0.167em"></mspace><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><msub><mi>p</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><mrow><mtext>base</mtext></mrow><mo>=</mo><msub><mi>z</mi><mrow><mi>q</mi></mrow></msub><mo>−</mo><msub><mi>z</mi><mrow><mi>p</mi></mrow></msub></mrow></math></div></div>
+<p>质量增量在反事实定义下不再是时间上的相邻相减，而是“同一输入下，新 L2 比旧 L2 好多少”：</p>
+<div class="eq"><div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msubsup><mi>q</mi><mrow><mi>t</mi></mrow><mrow><mrow><mtext>cf</mtext></mrow></mrow></msubsup><mo>=</mo><msub><mi>q</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub><mo stretchy="false">[</mo><mi>t</mi><mo stretchy="false">]</mo><mo>−</mo><msub><mi>q</mi><mrow><mrow><mtext>old_at_t</mtext></mrow></mrow></msub></mrow></math></div></div>
+<p>直觉：base 决定这条轨迹该不该整体加强；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>q</mi></mrow></math></span> 把功劳留给真正改进记忆的回合；减 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>p</mi></mrow></math></span> 单独惩罚新增违规，避免与质量信号对冲后逼出空输出。第一回合从空记忆出发，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math></span>，即绝对增量。</p>
+<h3 id="p3-s8">8. Toy example</h3>
+<p>用户已有一轮写好的 L2，这一轮新来 100 条事实。假设旧记忆本身质量一般，但当前输入变难，普通差分 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></span> 是 −0.15，即便模型正确地补了两个高价值事实。反事实做法是：把旧 L2 拿到<strong>这一轮的输入</strong>上再打分，得到 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mrow><mrow><mtext>old_at_t</mtext></mrow></mrow></msub></mrow></math></span>。若旧记忆在新输入下更差，而更新后的 L2 回升，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><msup><mi>q</mi><mrow><mrow><mtext>cf</mtext></mrow></mrow></msup></mrow></math></span> 为正，这一轮应被奖励。若模型什么都没改（ops=0），反事实差应接近 0；原始差分仍可能出现约 0.15 的虚假波动，这正是文中 84% 均值的检查所揭示的。</p>
+<p>再看罚项。若模型为了提高覆盖而复制对象、触发去重罚，质量分上升、罚项也上升。单轴差分 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>r</mi><mo>=</mo><mi>Δ</mi><mo stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></span> 可能接近 0 甚至为负，模型会学成少写。双轴则允许 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><mi>q</mi><mo stretchy="false">)</mo></mrow></math></span> 为正的同时 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><mi>p</mi><mo stretchy="false">)</mo></mrow></math></span> 也为正，优势里一项加一项减，而不是在进入优势之前就互相抵消到不可见。</p>
+<h3 id="p3-s9">9. Baselines</h3>
+<ul>
+<li><strong>no_diff / GRPO（w/o Diff）</strong>：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>=</mo><mrow><mtext>base</mtext></mrow></mrow></math></span>，标准轨迹级广播，是去掉回合差分的直接对照（exp1）。</li>
+<li><strong>single_axis / w/o Axis</strong>：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>=</mo><mrow><mtext>base</mtext></mrow><mo>+</mo><mi>γ</mi><mo>·</mo><mi>Δ</mi><msub><mi>r</mi><mi>t</mi></msub></mrow></math></span>，有差分但不拆 q/p（exp2）。</li>
+<li><strong>ProxMO</strong>（Fang et al., 2026）：外部 SOTA 对照而非消融（exp5）。复现超参为 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi><mo>=</mo><mn>4.0</mn><mo>,</mo><mi>β</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mi>τ</mi><mo>=</mo><mn>0.1</mn><mo>,</mo><mi>γ</mi><mo>=</mo><mn>0.95</mn><mo>,</mo><mi>ω</mi><mo>=</mo><mn>1.0</mn></mrow></math></span>（§5.2）。</li>
+<li><strong>GiGPO</strong>：只出现在 WebShop 泛化实验（§5.6），作为长程 agent 信用分配的公认强基线，不进入主记忆任务的五模式表。</li>
+<li>课程变体 <strong>KuaFu-Credit+Cur</strong> 是完整方法上把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 改为日程，不是外部基线。它不能被当成“又一个更强算法”，而应看成对固定强罚项的敏感性分析：当轨迹变长、违规累积风险上升时，是否需要先弱后强。</li>
+</ul>
+<h3 id="p3-s10">10. 实验设置</h3>
+<p>主任务起点是 SFT 后的 L2 构造模型 Qwen3.5-4B，不从预训练直接 RL。GRPO 学习率 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math></span>，<code>num_generations=8</code>，<code>max_grad_norm=1.0</code>，硬件为 <strong>8×H20</strong>。唯一实验变量是信用分配模式。难度用回合数 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>3</mn></mrow></math></span>–<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>9</mn></mrow></math></span> 分层。数据源是带人工标注的 1,000 用户 L1 事实集；按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 分层抽取 294 条轨迹（<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>3</mn></mrow></math></span> 10%，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>4</mn></mrow></math></span> 15%，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>5</mn></mrow></math></span>–6 30%，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>7</mn></mrow></math></span>–8 45%，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>9</mn></mrow></math></span>–20 100%，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>&gt;</mo><mn>20</mn></mrow></math></span> 丢弃）。输入规模：全历史回合 300 条事实，之后每增量回合 100 条。课程排序按（回合数，事实数）升序，训练步与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 的对应为 T=3@0–7，T=4@8–19，T=5@20–47，T=6@48–74，T=7@75–101，T=8@102–128，T=9@129+。因而后半段训练自然更难，全程均值会被长轨迹拉动。过程指标在全部 139 个训练 step 上汇总；与 ProxMO 对齐时截到最短 run 的 step <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>≤</mo><mn>139</mn></mrow></math></span>。行为价值分层呈长尾：文中一个代表性用户有 412 条事实，其中 M1=233、M2=107、M3=69、M4=3，高价值转化极少，这是把 0.30 的高权重赋给 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mi>e</mi><mi>y</mi><mi>_</mi><mi>r</mi><mi>e</mi><mi>t</mi><mi>_</mi><mi>p</mi><mi>o</mi></mrow></math></span> 一类关键信息项的原因。下游增量评测：内部基准 50 个用户、每用户 10 条人工金标准事实，12 项检查权重和为 96，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>w</mi><mrow><mrow><mtext>score</mtext></mrow></mrow></msub></mrow></math></span> 对 96 归一化；裁判是 Qwen3.8-27B，温度 0。协议是先用 300 条行为做全历史构造，再跟 7 个 100 条行为的增量回合。WebShop 泛化：Qwen2.5-1.5B 与 7B，四算法共享基座与超参，训练 400 step，1.5B 设定含 <code>use_small=True</code>。</p>
+<h3 id="p3-s11">11. 指标教学</h3>
+<p>过程指标里，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span> 是训练中的总奖励，但作者警告：从 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>=</mo><mn>7</mn></mrow></math></span> 起，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span> 可能因压制 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span> 而上升，未必代表质量更好，必须同时看 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span>、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span> 和关键信息。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span> 是质量轴读数；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span> 是罚项，越低越好。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mi>e</mi><mi>y</mi><mi>_</mi><mi>r</mi><mi>e</mi><mi>t</mi><mi>_</mi><mi>p</mi><mi>o</mi></mrow></math></span> 按行为价值层加权并按对象数归一，抑制靠堆对象刷覆盖；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mi>o</mi><mi>v</mi><mi>_</mi><mi>k</mi><mi>e</mi><mi>y</mi></mrow></math></span> 是未加权关键事实覆盖，二者接近且排序相同被当作稳健性互证（Table 2 注）。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>t</mi><mi>t</mi><mi>r</mi><mi>_</mi><mi>c</mi><mn>1</mn></mrow></math></span> 是语义一致。Sign agreement（SA）检查 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>sign</mtext></mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></span> 与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>sign</mtext></mrow><mo stretchy="false">(</mo><mi>Δ</mi><msub><mi>q</mi><mi>t</mi></msub><mo>−</mo><mi>Δ</mi><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></span> 是否同向，衡量优势有没有指对“这一轮到底该奖该罚”。下游 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>w</mi><mrow><mrow><mtext>score</mtext></mrow></mrow></msub></mrow></math></span> 与训练奖励组件独立。WebShop 的 sr 是 win=+10 的硬成功比例，score 是连续 task_score，两者一起看是为了防止软分虚高。</p>
+<h3 id="p3-s12">12. 可核验结果</h3>
+<ol>
+<li>Table 2，139 step 总体均值：KuaFu-Credit 在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span>（0.534）、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span>（0.738）、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mi>e</mi><mi>y</mi><mi>_</mi><mi>r</mi><mi>e</mi><mi>t</mi><mi>_</mi><mi>p</mi><mi>o</mi></mrow></math></span>（0.204）、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mi>o</mi><mi>v</mi><mi>_</mi><mi>k</mi><mi>e</mi><mi>y</mi></mrow></math></span>（0.203）、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span>（0.043，最低最好）上排第一。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>t</mi><mi>t</mi><mi>r</mi><mi>_</mi><mi>c</mi><mn>1</mn></mrow></math></span> 则是 w/o Axis 0.608 最高，KuaFu-Credit 0.604，差异很小。w/o Diff 在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span>（0.463）和 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mrow><mrow><mtext>turn</mtext></mrow></mrow></msub></mrow></math></span>（0.078）上最差。</li>
+<li>Table 3，按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 分层：T=3 上 w/o Diff 的 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span> 最好（0.509），ProxMO 的 key_ret 最好（0.209），完整方法并不是短轨迹冠军。T=5–7 上 KuaFu-Credit 包揽 Best r / key_ret / q_turn（例如 T=7 的 r=0.543）。T=8–9 上 +Cur 在 r 与 key_ret 上超过完整方法（T=9：r 0.587，key_ret 0.234，q_turn 0.751）。</li>
+<li>文中补充：GRPO 从 T=7 起 r 塌到 0.391；w/o Axis 在 T=8 的 key_ret 仅 0.143，为最弱；ProxMO 总体 struct 最好（0.848），但 T=8 的 key_ret 降到 0.146。完整方法的 r 从 T=3 的 0.476 升到 T=7 的 0.543，是唯一随中等难度上升的模式（§5.4.3）。</li>
+<li>Table 4，下游增量评测相对 SFT 基线 0.7880：+Cur 0.8180（+3.0 pp），KuaFu-Credit 0.8060（+1.8 pp），ProxMO 0.8000（+1.2 pp），no_diff 0.7951（+0.7 pp），<strong>single_axis 0.7810（−0.7 pp）</strong>。单轴差分不仅不增益，还低于 SFT。</li>
+<li>Table 5，854 条对齐的回合观察：SA 上 GRPO 仅 45.1%（469/854 方向不一致，接近抛硬币），w/o Axis 90.1%，KuaFu-Credit 99.4%（仅 5/854 不一致），+Cur 96.4%，ProxMO 96.0%。Figure 8：完整方法 SA 从一开始就接近 1.0；+Cur 从约 0.94 升到 0.99，拐点出现在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 越过 0.5 之后；GRPO 全程靠近 0.5。</li>
+<li>反事实必要性的相关检查（§4.4）：<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>corr</mtext></mrow><mo stretchy="false">(</mo><mi>Δ</mi><mi>q</mi><mo>,</mo><mrow><mtext>ops</mtext></mrow><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.054</mn></mrow></math></span>；ops=0 时 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">|</mo><mi>Δ</mi><mi>q</mi><mo stretchy="false">|</mo><mo>=</mo><mn>0.150</mn></mrow></math></span>（总体均值的 84%）。这是机制证据，不是下游主指标。</li>
+<li>Table 6，WebShop、Qwen2.5-1.5B、400 step：KuaFu-Credit sr 0.805 / score 0.899，GiGPO 0.773 / 0.876，GRPO 0.766 / 0.872，ProxMO 0.758 / 0.846。相对 GiGPO，sr +3.2 pp，score +2.3 pp。</li>
+<li>Table 7，Qwen2.5-7B：KuaFu-Credit sr 0.844 / score 0.908，GiGPO 0.828 / 0.887，GRPO 0.797 / 0.842，ProxMO 0.789 / 0.859。相对 GiGPO，sr +1.6 pp，score +2.1 pp。GiGPO 自身从 1.5B 的 0.773 升到 0.828，说明更大基座会抬高所有方法；优势变窄但仍为正，排序仍是 KuaFu-Credit &gt; GiGPO &gt; GRPO。作者强调优势幅度会随基线强度与 run 方差变化，稳定的是顶名次而不是某一个百分点。</li>
+</ol>
+<h3 id="p3-s13">13. 真实表图阅读</h3>
+<p>Table 2 的“全程第一”会被 Table 3 拆开：平均值混合了短轨迹上 GRPO 并不差、中等轨迹上完整方法最好、长轨迹上课程更好这三件事。读记忆 RL 的表，必须按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 分层，否则会把不该用强差分的短任务也纳入“全面胜利”。<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>t</mi><mi>t</mi><mi>r</mi><mi>_</mi><mi>c</mi><mn>1</mn></mrow></math></span> 的微小落后也说明双轴优化的不是所有质量子维。</p>
+<div class="tbl">
+<table>
+<caption>Table 2（论文）：全部 139 个训练 step 的总体均值排序。</caption>
+<thead>
+<tr><th>指标</th><th>排序（优 → 劣）</th></tr>
+</thead>
+<tbody>
+<tr><td>r</td><td>KuaFu-Credit（0.534）&gt; +Cur（0.509）&gt; w/o Axis（0.503）&gt; ProxMO（0.498）&gt; w/o Diff（0.463）</td></tr>
+<tr><td>q_turn</td><td>KuaFu-Credit（0.738）&gt; +Cur（0.727）&gt; w/o Axis（0.720）&gt; ProxMO（0.717）&gt; w/o Diff（0.703）</td></tr>
+<tr><td>key_ret_po</td><td>KuaFu-Credit（0.204）&gt; +Cur（0.200）&gt; ProxMO（0.163）&gt; w/o Axis（0.156）&gt; w/o Diff（0.154）</td></tr>
+<tr><td>cov_key</td><td>KuaFu-Credit（0.203）&gt; +Cur（0.199）&gt; ProxMO（0.162）&gt; w/o Axis（0.156）&gt; w/o Diff（0.154）</td></tr>
+<tr><td>attr_c1</td><td>w/o Axis（0.608）&gt; ProxMO（0.605）&gt; KuaFu-Credit（0.604）&gt; +Cur（0.598）&gt; w/o Diff（0.594）</td></tr>
+<tr><td>p_turn ↓</td><td>KuaFu-Credit（0.043）&lt; +Cur（0.056）&lt; w/o Axis（0.057）&lt; ProxMO（0.059）&lt; w/o Diff（0.078）</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 4 是对“最终有没有用”的硬证据，也是最需要保留意见的地方：增量只有 1.8 / 3.0 个百分点；单轴差分是负的。内部基准 50 用户、单一裁判模型、未报置信区间或多次划分。WebShop 表更干净，因为协议写明唯一变量是算法，且硬软指标同向。</p>
+<div class="tbl">
+<table>
+<caption>Table 4（论文）：下游增量评测最佳 w_score，相对 SFT 基线 0.7880。</caption>
+<thead>
+<tr><th>实验</th><th>模式</th><th>最佳增量分</th><th>相对 SFT（pp）</th></tr>
+</thead>
+<tbody>
+<tr><td>exp4</td><td>γ curriculum</td><td>0.8180</td><td>+3.0</td></tr>
+<tr><td>exp3</td><td>dual_axis（完整方法）</td><td>0.8060</td><td>+1.8</td></tr>
+<tr><td>exp5</td><td>proxmo</td><td>0.8000</td><td>+1.2</td></tr>
+<tr><td>exp1</td><td>no_diff</td><td>0.7951</td><td>+0.7</td></tr>
+<tr><td>exp2</td><td>single_axis</td><td>0.7810</td><td>−0.7</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table 5 与 Figure 8 适合当作机制图来读：GRPO 的 SA≈0.5 几乎是在说，轨迹广播给出的符号与回合边际对不上。这比“平均 r 高一点”更能解释为什么长轨迹会退化。不要把 99.4% 的 SA 直接等同于下游 1.8 pp，两者量纲不同。</p>
+<h3 id="p3-s14">14. Ablation</h3>
+<p>五模式本身就是递进消融：去掉差分、去掉双轴、完整方法、再加 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 课程，外加 ProxMO。关键阴性结果是 single_axis 在下游为负，说明“只做差分、不拆轴”可以有害。T=3 上 no_diff 更好，说明差分不是无条件加成。课程在 T=8–9 才反超，与“先弱罚、后强罚”的假设一致，但也说明固定 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub><mo>=</mo><mn>1.0</mn></mrow></math></span> 不是所有长度的最优。对象级 span credit 没有进入这五模式对照，其独立贡献 Not Verified。</p>
+<h3 id="p3-s15">15. Claim vs Evidence</h3>
+<p>站得住的是：在这个终身记忆构造任务上，回合双轴差分改善了过程指标、符号一致性和下游增量分；单轴有害；短轨迹不需要同样强的差分；课程对更长任务有用；WebShop 上排序可迁移到 1.5B / 7B。证据链比很多行业记忆论文完整，尤其是 SA 与反事实相关检查。</p>
+<p>需要收窄的是：主任务数据与增量基准是内部的 1,000 / 50 用户，不可外部复现除非放数据；裁判是单一 Qwen3.8-27B；无置信区间与多种子；+1.8 / +3.0 pp 幅度有限；教师型号未报；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>q</mi></msub></mrow></math></span> 数值未报；主实验是 4B LoRA，不是从零训练的大模型；WebShop 迁移说明结构可转移，但不能把 3.2 pp 说成已在生产广告系统验证。代码未核实公开。</p>
+<h3 id="p3-s16">16. 贡献</h3>
+<p>双轴回合优势分解 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>=</mo><mrow><mtext>base</mtext></mrow><mo>+</mo><msub><mi>γ</mi><mi>q</mi></msub><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><msub><mi>q</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>γ</mi><mi>p</mi></msub><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></span>；用同输入反事实差分去除继承记忆与输入噪声；<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 课程对抗空输出塌缩；在记忆构造与 WebShop 上提供按难度分层的实验，并诚实报告短轨迹和单轴的失败。贡献属于长程 LLM RL 的信用分配，而不是新的记忆架构本身（L2 流水线来自作者先前的 KuaFu 系统工作）。</p>
+<h3 id="p3-s17">17. 局限</h3>
+<p>结论节把未来工作写成诊断–修复闭环、随新数据滚动 RL、以及更严的可验证约束来防对象数膨胀，这反过来说明当前奖励仍可能被 hack。正文对短轨迹失败、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span> 在 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><mo>≥</mo><mn>7</mn></mrow></math></span> 可能误导、内部基准与单一裁判，没有全部提升为“局限小节”，但这些都是真实限制。教师型号、<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>q</mi></msub></mrow></math></span>、完整超参表与训练墙钟/显存（除 Appendix B 的定性 O(turn) 论述）大多 Not Reported。项目页无代码。主任务难以被实验室按原数据复现。另外，过程指标与下游增量评测的用户集合并不相同：前者来自按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 分层的 294 条训练轨迹，后者是 50 用户的内部基准，因此不能把 Table 2 的排序直接读成 Table 4 的因果分解。没有交叉验证划分或置信区间时，+1.8 与 +3.0 个百分点更适合当作点估计，而不是已经标定过的生产提升。</p>
+<h3 id="p3-s18">18. 复现要点</h3>
+<p>若只有 WebShop 可公开复现，应严格保持“唯一变量是信用分配”、400 step、同一基座，并同时报 sr 与 score。实现反事实差分时必须重评旧 L2 而非做 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></span>；z 分数要按组、按回合，空输出要排除出基线统计，标准差地板 0.05 要保留。课程若使用，应记录 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub><mi>:</mi><mn>0.27</mn><mo>→</mo><mn>1.0</mn></mrow></math></span> 约在 step 130 到顶，并按 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 分层报告，避免只报全程均值。主记忆任务缺少公开数据与教师细节，外部只能做协议级而不是数字级复现。裁判温度要固定为 0，并尽可能换裁判做敏感性，原文未做这一步。</p>
+<h3 id="p3-s19">19. 研究价值</h3>
+<p>它把“过程奖励已经很密、但信用仍然脏”的问题写清楚了：脏来自遗产状态、变化的评价输入、以及质量与罚项的对冲。对做记忆 agent、多回合工具 agent、或任何“状态被下一轮继承”的 RL，反事实重评和双轴分账是可迁移的设计动作。它也提供了一个有用的阴性结果：差分不是免费的，短地平线可能有害，拆轴失败可能比不拆更差。</p>
+<h3 id="p3-s20">20. 可执行迁移</h3>
+<ul>
+<li>在已有多回合 GRPO 上，先不要换算法全家桶：把 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></mrow></math></span> 拆成两本账，分别做组内 z，再进入优势。若出现空输出上升或“少写就加分”，优先检查是否在标量阶段就让 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math></span> 压过 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math></span>。用一个 ops=0 的探测集检查 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>q</mi></mrow></math></span> 是否仍大幅度波动，若是，就改成同输入反事实差分。</li>
+<li>按地平线调差分强度：短任务先关差分或降低 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi></mrow></math></span>，长任务再启用 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>p</mi></msub></mrow></math></span> 课程（弱到强），并用 SA（优势符号与边际符号一致率）做训练中诊断，不要只看平均 reward。若 SA 长期接近 0.5，说明仍在做轨迹广播。</li>
+</ul>
+<h3 id="p3-s21">21. 方向专用分析</h3>
+<p>在 RL for LLMs 里，这是信用分配，不是昨日 Sampler Replay 那种 train–inference 数值失配，也不是 OPD。Agent 色彩来自多回合记忆写入与 WebShop 泛化，但主任务是商业用户记忆而不是通用计算机使用。与 GiGPO / ProxMO 的比较说明：组内结构和邻近度方法没有自动解决“继承状态污染”。奖励设计里用相关溯源丢掉对象计数，是对 reward hacking 的预防，仍需像作者自己规划的那样加可验证约束。H20 上的 4B LoRA 结果，外推到更大模型和不同记忆 schema 时要重新分层，而不是直接复制 +1.8 pp。</p>
+<h3 id="p3-s22">22. Attack / Verification</h3>
+<p>最优先的独立核验是 Table 4 的符号：dual_axis 正、single_axis 负、课程更高，以及 Table 3 在 T=3 上 no_diff 不差。若复现时单轴反而最好，应先查 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>−</mo><mi>p</mi></mrow></math></span> 是否在差分前就被合并。第二，复现 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>corr</mtext></mrow><mo stretchy="false">(</mo><mi>Δ</mi><mi>q</mi><mo>,</mo><mrow><mtext>ops</mtext></mrow><mo stretchy="false">)</mo><mo>≈</mo><mn>0</mn></mrow></math></span> 与 ops=0 时原始差分仍大，这是反事实动机的支点。第三，WebShop 数字应在公开环境对拍。第四，换裁判或把 50 用户重划分，看 +1.8 / +3.0 pp 是否稳定——原文未提供，属于未闭合验证。注意内部事实标注与行为价值分层（文中一例 412 条事实里 M4 仅 3 条）会强烈影响 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mi>e</mi><mi>y</mi><mi>_</mi><mi>r</mi><mi>e</mi><mi>t</mi><mi>_</mi><mi>p</mi><mi>o</mi></mrow></math></span>，外部数据分布不同则排序可能变。</p>
+<h3 id="p3-s23">23. 记忆总结</h3>
+<p>终身用户记忆的多回合 RL 里，GRPO 的轨迹广播会分不清哪一轮出了力，普通差分又会把旧记忆和输入变化算到当前轮，<span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>−</mo><mi>p</mi></mrow></math></span> 合成则可能逼出空输出。KuaFu-Credit 用 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mtext>base</mtext></mrow><mo>+</mo><msub><mi>γ</mi><mi>q</mi></msub><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><mi>q</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>γ</mi><mi>p</mi></msub><mi>z</mi><mo stretchy="false">(</mo><mi>Δ</mi><mi>p</mi><mo stretchy="false">)</mo></mrow></math></span>，质量增量在需要时改为同输入反事实重评。Qwen3.5-4B、8×H20 上，完整方法在中等 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math></span> 领先，课程在 T=8–9 更好，T=3 上无差分的 GRPO 反而好。下游相对 SFT +1.8 / +3.0 pp，单轴是 −0.7 pp。SA：GRPO 45.1%，完整方法 99.4%。WebShop 1.5B / 7B 上相对 GiGPO 为 +3.2 / +1.6 pp sr。主数据与代码未完全公开，教师和 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>q</mi></msub></mrow></math></span> 数值 Not Reported。不要把小幅内部增益写成通用长程 RL 的终结答案。</p>
+</section>
+<section id="verify">
+<h2>核验说明</h2>
+<p>全文来源为本次重新下载的 arXiv PDF 与 HTML（2612.01998、2612.00081、2612.01942），主表数字与 PDF/HTML 交叉核对。检索窗口在 2026-12-03 09:13–09:14 Asia/Shanghai 仍为 Wednesday 2 December 2026 新公告，三篇均属该窗口，非 BACKFILL。公式由 latex2mathml 离线转为 MathML，页面无外部字体、脚本或 CDN。表格置于可横向滚动容器。CSS 未使用会误伤 HTML <code>&lt;s&gt;</code> 的全局选择器 <code>s</code>。</p>
+<p>代码状态按正文与项目页核实：GOCS 为计划发布，未核实已公开；When to Speculate 仅有冻结文件哈希，未核实公开仓库；KuaFu-Credit 有项目页，页上未见代码仓库。硬件名称按原文保留（Zhenwu 810E PPU、H100、H20），未改写为未出现的设备。未知量标记为 Not Reported / Not Verified，包括 GOCS 14B 精确峰值、WhenSpec 生产真实迹、KuaFu 教师型号与 <span class="math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>γ</mi><mi>q</mi></msub></mrow></math></span> 数值等。</p>
+</section>
+<footer>
+<p>Daily Top Papers Deep Dive · 2026-12-03 · Asia/Shanghai（UTC+8）· 单文件 UTF-8 HTML，离线 MathML。</p>
+</footer>
+</div>
+</body>
+</html>
